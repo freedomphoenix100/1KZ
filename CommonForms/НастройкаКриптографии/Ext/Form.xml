@@ -1,0 +1,619 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Настройки криптографической библиотеки</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandBarLocation>Bottom</CommandBarLocation>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<HorizontalAlign>Right</HorizontalAlign>
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="ФормаОК" id="80">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ОК</CommandName>
+				<ExtendedTooltip name="ФормаОКРасширеннаяПодсказка" id="81"/>
+			</Button>
+			<Button name="ФормаПрименить" id="82">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Применить</CommandName>
+				<ExtendedTooltip name="ФормаПрименитьРасширеннаяПодсказка" id="83"/>
+			</Button>
+			<Button name="ФормаОтмена" id="84">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<ExtendedTooltip name="ФормаОтменаРасширеннаяПодсказка" id="85"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаБиблиотекаУстановленаНЦА" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Компонента для работы со средствами криптографии НУЦ РК</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<ExtendedTooltip name="ГруппаБиблиотекаУстановленаНЦАРасширеннаяПодсказка" id="30"/>
+			<ChildItems>
+				<PictureDecoration name="КартинкаКомпонентаНЦАУстановлена" id="31">
+					<Width>7</Width>
+					<Height>3</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Картинка соединение вопрос</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КриптографияКомпонентаУстановлена</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="КартинкаКомпонентаНЦАУстановленаКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="КартинкаКомпонентаНЦАУстановленаРасширеннаяПодсказка" id="33"/>
+				</PictureDecoration>
+				<PictureDecoration name="КартинкаКомпонентаНЦАНеОбновлена" id="34">
+					<Width>7</Width>
+					<Height>3</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Картинка соединение вопрос</v8:content>
+						</v8:item>
+					</Title>
+					<Zoomable>true</Zoomable>
+					<Picture>
+						<xr:Ref>CommonPicture.КриптографияКомпонентаНеОбновлена</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="КартинкаКомпонентаНЦАНеОбновленаКонтекстноеМеню" id="35"/>
+					<ExtendedTooltip name="КартинкаКомпонентаНЦАНеОбновленаРасширеннаяПодсказка" id="36"/>
+				</PictureDecoration>
+				<UsualGroup name="ГруппаВерсииБиблиотеки1" id="37">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Требуется установка/обновление</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаВерсииБиблиотеки1РасширеннаяПодсказка" id="38"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаДанныеБД1" id="39">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Данные БД</v8:content>
+								</v8:item>
+							</Title>
+							<Height>1</Height>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаДанныеБД1РасширеннаяПодсказка" id="40"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьВерсияКриптобиблиотекиБД2" id="41">
+									<Width>20</Width>
+									<MaxWidth>30</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<VerticalStretch>false</VerticalStretch>
+									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Версия в информационной базе:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьВерсияКриптобиблиотекиБД2КонтекстноеМеню" id="42"/>
+									<ExtendedTooltip name="НадписьВерсияКриптобиблиотекиБД2РасширеннаяПодсказка" id="43"/>
+								</LabelDecoration>
+								<LabelField name="ВерсияКриптобиблиотекиБД1" id="44">
+									<DataPath>ВерсияКомпонентыНЦАВБД</DataPath>
+									<TitleLocation>None</TitleLocation>
+									<Width>5</Width>
+									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ContextMenu name="ВерсияКриптобиблиотекиБД1КонтекстноеМеню" id="45"/>
+									<ExtendedTooltip name="ВерсияКриптобиблиотекиБД1РасширеннаяПодсказка" id="46"/>
+								</LabelField>
+								<LabelDecoration name="Надпись2" id="47">
+									<Width>1</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ContextMenu name="Надпись2КонтекстноеМеню" id="48"/>
+									<ExtendedTooltip name="Надпись2РасширеннаяПодсказка" id="49"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаВерсияБиблиотеки1" id="50">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Версия библиотеки</v8:content>
+								</v8:item>
+							</Title>
+							<Height>1</Height>
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВерсияБиблиотеки1РасширеннаяПодсказка" id="51"/>
+							<ChildItems>
+								<LabelDecoration name="НадписьВерсияКомпонентыНЦА" id="52">
+									<Width>20</Width>
+									<MaxWidth>30</MaxWidth>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Font ref="sys:DefaultGUIFont" kind="WindowsFont"/>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Версия на клиенте:</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="НадписьВерсияКомпонентыНЦАКонтекстноеМеню" id="53"/>
+									<ExtendedTooltip name="НадписьВерсияКомпонентыНЦАРасширеннаяПодсказка" id="54"/>
+								</LabelDecoration>
+								<LabelField name="ВерсияКомпонентыНЦА" id="55">
+									<DataPath>ВерсияКомпонентыНЦА</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Версия</v8:content>
+										</v8:item>
+									</Title>
+									<TitleLocation>None</TitleLocation>
+									<Width>5</Width>
+									<ContextMenu name="ВерсияКомпонентыНЦАКонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="ВерсияКомпонентыНЦАРасширеннаяПодсказка" id="57"/>
+								</LabelField>
+								<LabelDecoration name="Надпись3" id="58">
+									<Width>1</Width>
+									<HorizontalStretch>false</HorizontalStretch>
+									<Font ref="sys:DefaultGUIFont" bold="true" italic="false" underline="false" strikeout="false" kind="WindowsFont"/>
+									<ContextMenu name="Надпись3КонтекстноеМеню" id="59"/>
+									<ExtendedTooltip name="Надпись3РасширеннаяПодсказка" id="60"/>
+								</LabelDecoration>
+							</ChildItems>
+						</UsualGroup>
+						<LabelDecoration name="НадписьБиблиотекаНЦАУстановлена" id="61">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Библиотека получена и готова к использованию</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="НадписьБиблиотекаНЦАУстановленаКонтекстноеМеню" id="62"/>
+							<ExtendedTooltip name="НадписьБиблиотекаНЦАУстановленаРасширеннаяПодсказка" id="63"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаКомандыУправления2" id="64">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа команды управления</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа команды управления</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаКомандыУправления2РасширеннаяПодсказка" id="65"/>
+					<ChildItems>
+						<Button name="ПроверитьРаботуКомпонентыНЦА" id="66">
+							<Type>UsualButton</Type>
+							<Representation>PictureAndText</Representation>
+							<CommandName>Form.Command.ПроверитьРаботуНЦА</CommandName>
+							<Picture>
+								<xr:Ref>StdPicture.Information</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Проверить работу</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ПроверитьРаботуКомпонентыНЦАРасширеннаяПодсказка" id="67"/>
+						</Button>
+						<Button name="ОбновитьКомпонентуНЦА" id="68">
+							<Type>UsualButton</Type>
+							<Representation>PictureAndText</Representation>
+							<CommandName>Form.Command.ОбновитьКомпонентуНЦА</CommandName>
+							<Font ref="style:NormalTextFont" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem"/>
+							<Picture>
+								<xr:Ref>StdPicture.Refresh</xr:Ref>
+								<xr:LoadTransparent>true</xr:LoadTransparent>
+							</Picture>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Установить компоненту</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="ОбновитьКомпонентуНЦАРасширеннаяПодсказка" id="69"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаВнешняяКриптография" id="70">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа внешняя криптография</v8:content>
+				</v8:item>
+			</Title>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаВнешняяКриптографияРасширеннаяПодсказка" id="71"/>
+			<ChildItems>
+				<RadioButtonField name="ПровайдерКриптографии" id="88">
+					<DataPath>ПровайдерКриптографии</DataPath>
+					<TitleLocation>Top</TitleLocation>
+					<RadioButtonType>Auto</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипПровайдераКриптографии.EnumValue.NCALayer</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation/>
+								<Value xsi:type="xr:DesignTimeRef">Enum.ТипПровайдераКриптографии.EnumValue.Kalkan</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ПровайдерКриптографииКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ПровайдерКриптографииРасширеннаяПодсказка" id="90"/>
+				</RadioButtonField>
+				<CheckBoxField name="ИспользоватьВнешнююКриптографиюДляКомпоненты" id="72">
+					<DataPath>ИспользоватьВнешнююКриптографиюДляКомпоненты</DataPath>
+					<Visible>false</Visible>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Tumbler</CheckBoxType>
+					<EditFormat>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>БЛ=NCALayer; БИ=Kalkan</v8:content>
+						</v8:item>
+					</EditFormat>
+					<ContextMenu name="ИспользоватьВнешнююКриптографиюДляКомпонентыКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ИспользоватьВнешнююКриптографиюДляКомпонентыРасширеннаяПодсказка" id="74"/>
+					<Events>
+						<Event name="OnChange">ИспользоватьВнешнююКриптографиюДляКомпонентыПриИзменении</Event>
+					</Events>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаКоманды" id="86">
+			<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомандыРасширеннаяПодсказка" id="87"/>
+		</UsualGroup>
+		<RadioButtonField name="МестоУстановкиБиблиотеки" id="91">
+			<DataPath>МестоУстановкиБиблиотеки</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место выполнения криптографических операций</v8:content>
+				</v8:item>
+			</Title>
+			<RadioButtonType>RadioButtons</RadioButtonType>
+			<ColumnsCount>1</ColumnsCount>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>На сервере 1С:Предприятие</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.МестаВыполненияКриптографическихОпераций.EnumValue.НаСервере</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>На компьютерах пользователей</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xr:DesignTimeRef">Enum.МестаВыполненияКриптографическихОпераций.EnumValue.НаКлиенте</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="МестоУстановкиБиблиотекиКонтекстноеМеню" id="92"/>
+			<ExtendedTooltip name="МестоУстановкиБиблиотекиРасширеннаяПодсказка" id="93"/>
+			<Events>
+				<Event name="OnChange">МестоУстановкиБиблиотекиПриИзменении</Event>
+			</Events>
+		</RadioButtonField>
+		<UsualGroup name="ГруппаКомментарийМестоУстановкиБиблиотекиНаСервере" id="94">
+			<Visible>false</Visible>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>false</VerticalStretch>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<BackColor>#FBD4D4</BackColor>
+			<ExtendedTooltip name="ГруппаКомментарийМестоУстановкиБиблиотекиНаСервереРасширеннаяПодсказка" id="95"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияМестоУстановкиБиблиотекиНаСервере" id="96">
+					<Width>2</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация место установки библиотеки на сервере</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КриптографияПредупреждение</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="ДекорацияМестоУстановкиБиблиотекиНаСервереКонтекстноеМеню" id="97"/>
+					<ExtendedTooltip name="ДекорацияМестоУстановкиБиблиотекиНаСервереРасширеннаяПодсказка" id="98"/>
+				</PictureDecoration>
+				<LabelDecoration name="КомментарийМестоУстановкиБиблиотекиНаСервере" id="99">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<ContextMenu name="КомментарийМестоУстановкиБиблиотекиНаСервереКонтекстноеМеню" id="100"/>
+					<ExtendedTooltip name="КомментарийМестоУстановкиБиблиотекиНаСервереРасширеннаяПодсказка" id="101"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаКомментарийМестоУстановкиБиблиотекиНаКлиенте" id="102">
+			<Visible>false</Visible>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Комментарий места установки библиотеки на клиенте</v8:content>
+				</v8:item>
+			</Title>
+			<HorizontalStretch>true</HorizontalStretch>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКомментарийМестоУстановкиБиблиотекиНаКлиентеРасширеннаяПодсказка" id="103"/>
+			<ChildItems>
+				<PictureDecoration name="ДекорацияМестоУстановкиБиблиотекиНаКлиенте" id="104">
+					<Width>2</Width>
+					<Height>1</Height>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Декорация место установки библиотеки на клиенте</v8:content>
+						</v8:item>
+					</Title>
+					<Picture>
+						<xr:Ref>CommonPicture.КриптографияИнформация</xr:Ref>
+						<xr:LoadTransparent>false</xr:LoadTransparent>
+					</Picture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="ДекорацияМестоУстановкиБиблиотекиНаКлиентеКонтекстноеМеню" id="105"/>
+					<ExtendedTooltip name="ДекорацияМестоУстановкиБиблиотекиНаКлиентеРасширеннаяПодсказка" id="106"/>
+				</PictureDecoration>
+				<LabelDecoration name="КомментарийМестоУстановкиБиблиотекиНаКлиенте" id="107">
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<AutoMaxHeight>false</AutoMaxHeight>
+					<ContextMenu name="КомментарийМестоУстановкиБиблиотекиНаКлиентеКонтекстноеМеню" id="108"/>
+					<ExtendedTooltip name="КомментарийМестоУстановкиБиблиотекиНаКлиентеРасширеннаяПодсказка" id="109"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="ВерсияКомпонентыНЦА" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Версия компоненты НЦА</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВерсияКомпонентыНЦАВБД" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Версия компоненты НЦАВБД</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьВнешнююКриптографиюДляКомпоненты" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать внешнюю криптографию (Kalkan) для компоненты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьКомпонентуНЦАДляПодписиДокументов" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Использовать NCA Layer для подписи документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользуетсяРазделениеДанных" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Используется разделение данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОткрыватьСессиюСПодписью" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открывать сессию с подписью</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИнформационнаяБазаФайловая" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Информационная база файловая</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПровайдерКриптографии" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Провайдер криптографии для компоненты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.ТипПровайдераКриптографии</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="МестоУстановкиБиблиотеки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место установки библиотеки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.МестаВыполненияКриптографическихОпераций</v8:Type>
+			</Type>
+			<SavedData>true</SavedData>
+			<FillCheck>ShowError</FillCheck>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПроверитьРаботуНЦА" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить работу НЦА</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПроверитьРаботуНЦА</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОбновитьКомпонентуНЦА" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить компоненту НЦА</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбновитьКомпонентуНЦА</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ОК" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ОК</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОК</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Применить" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Применить</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="Закрыть" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Закрыть</v8:content>
+				</v8:item>
+			</ToolTip>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

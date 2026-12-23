@@ -1,0 +1,645 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаОткрытьПродажи" id="59">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОткрытьПродажи</CommandName>
+				<ExtendedTooltip name="ФормаОткрытьПродажиРасширеннаяПодсказка" id="68"/>
+			</Button>
+			<Button name="ФормаОткрытьЗаказы" id="60">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОткрытьЗаказы</CommandName>
+				<ExtendedTooltip name="ФормаОткрытьЗаказыРасширеннаяПодсказка" id="69"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<UsualGroup name="ГруппаНомерДата" id="50">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа номер дата</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаНомерДатаРасширеннаяПодсказка" id="70"/>
+			<ChildItems>
+				<InputField name="Номер" id="1">
+					<DataPath>Объект.Number</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="71"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>от</v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="72"/>
+				</InputField>
+				<InputField name="СостояниеОбращенияВСервис" id="23">
+					<DataPath>Объект.СостояниеОбращенияВСервис</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СостояниеОбращенияВСервисКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СостояниеОбращенияВСервисРасширеннаяПодсказка" id="73"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа1" id="51">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="74"/>
+			<ChildItems>
+				<InputField name="НомерТелефона" id="11">
+					<DataPath>Объект.НомерТелефона</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НомерТелефонаКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="НомерТелефонаРасширеннаяПодсказка" id="75"/>
+				</InputField>
+				<Button name="ПозвонитьНомерТелефона" id="55">
+					<Type>UsualButton</Type>
+					<Visible>false</Visible>
+					<CommandName>Form.Command.ПозвонитьНомерТелефона</CommandName>
+					<ExtendedTooltip name="ПозвонитьНомерТелефонаРасширеннаяПодсказка" id="76"/>
+				</Button>
+				<InputField name="ФИО" id="9">
+					<DataPath>Объект.ФИО</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ФИОКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ФИОРасширеннаяПодсказка" id="77"/>
+				</InputField>
+				<InputField name="АдресПочты" id="5">
+					<DataPath>Объект.АдресПочты</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="АдресПочтыКонтекстноеМеню" id="6"/>
+					<ExtendedTooltip name="АдресПочтыРасширеннаяПодсказка" id="78"/>
+				</InputField>
+				<Button name="ОтправитьПисьмоАдрес" id="57">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтправитьПисьмоАдрес</CommandName>
+					<ExtendedTooltip name="ОтправитьПисьмоАдресРасширеннаяПодсказка" id="79"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="52">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="80"/>
+			<ChildItems>
+				<InputField name="Контрагент" id="25">
+					<DataPath>Объект.Контрагент</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КонтрагентКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="81"/>
+				</InputField>
+				<Button name="ПозвонитьКонтрагент" id="56">
+					<Type>UsualButton</Type>
+					<Visible>false</Visible>
+					<CommandName>Form.Command.ПозвонитьКонтрагент</CommandName>
+					<ExtendedTooltip name="ПозвонитьКонтрагентРасширеннаяПодсказка" id="82"/>
+				</Button>
+				<Button name="ОтправитьПисьмоКонтрагент" id="58">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтправитьПисьмоКонтрагент</CommandName>
+					<ExtendedTooltip name="ОтправитьПисьмоКонтрагентРасширеннаяПодсказка" id="83"/>
+				</Button>
+				<InputField name="ЗаказПокупателя" id="27">
+					<DataPath>Объект.ЗаказПокупателя</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ЗаказПокупателяКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="ЗаказПокупателяРасширеннаяПодсказка" id="84"/>
+				</InputField>
+				<Button name="ОтправитьДокументы" id="67">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ОтправитьДокументы</CommandName>
+					<ExtendedTooltip name="ОтправитьДокументыРасширеннаяПодсказка" id="85"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Комментарий" id="7">
+			<DataPath>Объект.Комментарий</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КомментарийКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="86"/>
+		</InputField>
+		<UsualGroup name="ГруппаНапоминание" id="53">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Напоминание</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа напоминание</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаНапоминаниеРасширеннаяПодсказка" id="87"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаНапоминание1" id="66">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа напоминание1</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа напоминание1</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНапоминание1РасширеннаяПодсказка" id="88"/>
+					<ChildItems>
+						<InputField name="ДатаНапоминания" id="17">
+							<DataPath>Объект.ДатаНапоминания</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДатаНапоминанияКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ДатаНапоминанияРасширеннаяПодсказка" id="89"/>
+							<Events>
+								<Event name="OnChange">ДатаНапоминанияПриИзменении</Event>
+							</Events>
+						</InputField>
+						<Button name="ПеренестиНапоминаниеНа15Минут" id="61">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПеренестиНапоминаниеНа15Минут</CommandName>
+							<ExtendedTooltip name="ПеренестиНапоминаниеНа15МинутРасширеннаяПодсказка" id="90"/>
+						</Button>
+						<Button name="ПеренестиНапоминаниеНа30Минут" id="63">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПеренестиНапоминаниеНа30Минут</CommandName>
+							<ExtendedTooltip name="ПеренестиНапоминаниеНа30МинутРасширеннаяПодсказка" id="91"/>
+						</Button>
+						<Button name="ПеренестиНапоминаниеНа1час" id="62">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПеренестиНапоминаниеНа1час</CommandName>
+							<ExtendedTooltip name="ПеренестиНапоминаниеНа1часРасширеннаяПодсказка" id="92"/>
+						</Button>
+						<Button name="ПеренестиНапоминаниеНа3часа" id="64">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПеренестиНапоминаниеНа3часа</CommandName>
+							<ExtendedTooltip name="ПеренестиНапоминаниеНа3часаРасширеннаяПодсказка" id="93"/>
+						</Button>
+						<InputField name="КомуНапомнить" id="21">
+							<DataPath>Объект.КомуНапомнить</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="КомуНапомнитьКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="КомуНапомнитьРасширеннаяПодсказка" id="94"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаНапоминание2" id="65">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа напоминание2</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа напоминание2</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Horizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаНапоминание2РасширеннаяПодсказка" id="95"/>
+					<ChildItems>
+						<InputField name="ТекстНапоминания" id="19">
+							<DataPath>Объект.ТекстНапоминания</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ТекстНапоминанияКонтекстноеМеню" id="20"/>
+							<ExtendedTooltip name="ТекстНапоминанияРасширеннаяПодсказка" id="96"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаРешение" id="54">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Решение</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Группа решение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Horizontal</Group>
+			<Representation>StrongSeparation</Representation>
+			<ExtendedTooltip name="ГруппаРешениеРасширеннаяПодсказка" id="97"/>
+			<ChildItems>
+				<InputField name="ДатаРешения" id="13">
+					<DataPath>Объект.ДатаРешения</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаРешенияКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ДатаРешенияРасширеннаяПодсказка" id="98"/>
+				</InputField>
+				<InputField name="РезультатРешенияПоОбращениюВСервис" id="15">
+					<DataPath>Объект.РезультатРешенияПоОбращениюВСервис</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="РезультатРешенияПоОбращениюВСервисКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="РезультатРешенияПоОбращениюВСервисРасширеннаяПодсказка" id="99"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Страницы" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыРасширеннаяПодсказка" id="100"/>
+			<ChildItems>
+				<Page name="ГруппаПроблемыПриОбращенииВСервис" id="30">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проблемы при обращении в сервис</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаПроблемыПриОбращенииВСервисРасширеннаяПодсказка" id="101"/>
+					<ChildItems>
+						<Table name="ПроблемыПриОбращенииВСервис" id="31">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ПроблемыПриОбращенииВСервис</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ПроблемыПриОбращенииВСервисКонтекстноеМеню" id="32"/>
+							<AutoCommandBar name="ПроблемыПриОбращенииВСервисКоманднаяПанель" id="33">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ПроблемыПриОбращенииВСервисРасширеннаяПодсказка" id="102"/>
+							<SearchStringAddition name="ПроблемыПриОбращенииВСервисСтрокаПоиска" id="103">
+								<AdditionSource>
+									<Item>ПроблемыПриОбращенииВСервис</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроблемыПриОбращенииВСервисСтрокаПоискаКонтекстноеМеню" id="104"/>
+								<ExtendedTooltip name="ПроблемыПриОбращенииВСервисСтрокаПоискаРасширеннаяПодсказка" id="105"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ПроблемыПриОбращенииВСервисСостояниеПросмотра" id="106">
+								<AdditionSource>
+									<Item>ПроблемыПриОбращенииВСервис</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроблемыПриОбращенииВСервисСостояниеПросмотраКонтекстноеМеню" id="107"/>
+								<ExtendedTooltip name="ПроблемыПриОбращенииВСервисСостояниеПросмотраРасширеннаяПодсказка" id="108"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ПроблемыПриОбращенииВСервисУправлениеПоиском" id="109">
+								<AdditionSource>
+									<Item>ПроблемыПриОбращенииВСервис</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ПроблемыПриОбращенииВСервисУправлениеПоискомКонтекстноеМеню" id="110"/>
+								<ExtendedTooltip name="ПроблемыПриОбращенииВСервисУправлениеПоискомРасширеннаяПодсказка" id="111"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ПроблемыПриОбращенииВСервисНомерСтроки" id="34">
+									<DataPath>Объект.ПроблемыПриОбращенииВСервис.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроблемыПриОбращенииВСервисНомерСтрокиКонтекстноеМеню" id="35"/>
+									<ExtendedTooltip name="ПроблемыПриОбращенииВСервисНомерСтрокиРасширеннаяПодсказка" id="112"/>
+								</LabelField>
+								<InputField name="ПроблемыПриОбращенииВСервисПроблемаПриОбращенииВСервис" id="36">
+									<DataPath>Объект.ПроблемыПриОбращенииВСервис.ПроблемаПриОбращенииВСервис</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ПроблемыПриОбращенииВСервисПроблемаПриОбращенииВСервисКонтекстноеМеню" id="37"/>
+									<ExtendedTooltip name="ПроблемыПриОбращенииВСервисПроблемаПриОбращенииВСервисРасширеннаяПодсказка" id="113"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаИсторияСменыСостояния" id="38">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>История смены состояния</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаИсторияСменыСостоянияРасширеннаяПодсказка" id="114"/>
+					<ChildItems>
+						<Table name="ИсторияСменыСостояния" id="39">
+							<Representation>List</Representation>
+							<ReadOnly>true</ReadOnly>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Объект.ИсторияСменыСостояния</DataPath>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ИсторияСменыСостоянияКонтекстноеМеню" id="40"/>
+							<AutoCommandBar name="ИсторияСменыСостоянияКоманднаяПанель" id="41">
+								<Autofill>false</Autofill>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ИсторияСменыСостоянияРасширеннаяПодсказка" id="115"/>
+							<SearchStringAddition name="ИсторияСменыСостоянияСтрокаПоиска" id="116">
+								<AdditionSource>
+									<Item>ИсторияСменыСостояния</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИсторияСменыСостоянияСтрокаПоискаКонтекстноеМеню" id="117"/>
+								<ExtendedTooltip name="ИсторияСменыСостоянияСтрокаПоискаРасширеннаяПодсказка" id="118"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ИсторияСменыСостоянияСостояниеПросмотра" id="119">
+								<AdditionSource>
+									<Item>ИсторияСменыСостояния</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ИсторияСменыСостоянияСостояниеПросмотраКонтекстноеМеню" id="120"/>
+								<ExtendedTooltip name="ИсторияСменыСостоянияСостояниеПросмотраРасширеннаяПодсказка" id="121"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ИсторияСменыСостоянияУправлениеПоиском" id="122">
+								<AdditionSource>
+									<Item>ИсторияСменыСостояния</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ИсторияСменыСостоянияУправлениеПоискомКонтекстноеМеню" id="123"/>
+								<ExtendedTooltip name="ИсторияСменыСостоянияУправлениеПоискомРасширеннаяПодсказка" id="124"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="ИсторияСменыСостоянияНомерСтроки" id="42">
+									<DataPath>Объект.ИсторияСменыСостояния.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИсторияСменыСостоянияНомерСтрокиКонтекстноеМеню" id="43"/>
+									<ExtendedTooltip name="ИсторияСменыСостоянияНомерСтрокиРасширеннаяПодсказка" id="125"/>
+								</LabelField>
+								<InputField name="ИсторияСменыСостоянияДатаУстановкиСостояния" id="44">
+									<DataPath>Объект.ИсторияСменыСостояния.ДатаУстановкиСостояния</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИсторияСменыСостоянияДатаУстановкиСостоянияКонтекстноеМеню" id="45"/>
+									<ExtendedTooltip name="ИсторияСменыСостоянияДатаУстановкиСостоянияРасширеннаяПодсказка" id="126"/>
+								</InputField>
+								<InputField name="ИсторияСменыСостоянияСостояниеОбращенияВСервис" id="46">
+									<DataPath>Объект.ИсторияСменыСостояния.СостояниеОбращенияВСервис</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИсторияСменыСостоянияСостояниеОбращенияВСервисКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="ИсторияСменыСостоянияСостояниеОбращенияВСервисРасширеннаяПодсказка" id="127"/>
+								</InputField>
+								<InputField name="ИсторияСменыСостоянияКтоУстановилСостояние" id="48">
+									<DataPath>Объект.ИсторияСменыСостояния.КтоУстановилСостояние</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ИсторияСменыСостоянияКтоУстановилСостояниеКонтекстноеМеню" id="49"/>
+									<ExtendedTooltip name="ИсторияСменыСостоянияКтоУстановилСостояниеРасширеннаяПодсказка" id="128"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject._ОбращениеВСервис</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Объект.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПозвонитьНомерТелефона" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Позвонить номер телефона</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Позвонить номер телефона</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ТелефонныйЗвонок</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="8" y="1"/>
+			</Picture>
+			<Action>ПозвонитьНомерТелефона</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ПозвонитьКонтрагент" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Позвонить контрагент</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Позвонить контрагент</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ТелефонныйЗвонок</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="8" y="1"/>
+			</Picture>
+			<Action>ПозвонитьКонтрагент</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ОтправитьПисьмоАдрес" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить письмо адрес</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить письмо адрес</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЭлектронноеПисьмо</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="11" y="0"/>
+			</Picture>
+			<Action>ОтправитьПисьмоАдрес</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ОтправитьПисьмоКонтрагент" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить письмо контрагент</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить письмо контрагент</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.ЭлектронноеПисьмо</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="11" y="0"/>
+			</Picture>
+			<Action>ОтправитьПисьмоКонтрагент</Action>
+			<Representation>Picture</Representation>
+		</Command>
+		<Command name="ОткрытьПродажи" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть продажи</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть продажи</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьПродажи</Action>
+		</Command>
+		<Command name="ОткрытьЗаказы" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть заказы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть заказы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьЗаказы</Action>
+		</Command>
+		<Command name="ПеренестиНапоминаниеНа15Минут" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>+15мин</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести напоминание на15 минут</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиНапоминаниеНа15Минут</Action>
+		</Command>
+		<Command name="ПеренестиНапоминаниеНа30Минут" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>+30мин</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести напоминание на30 минут</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиНапоминаниеНа30Минут</Action>
+		</Command>
+		<Command name="ПеренестиНапоминаниеНа1час" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>+1час</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести напоминание на1час</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиНапоминаниеНа1час</Action>
+		</Command>
+		<Command name="ПеренестиНапоминаниеНа3часа" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>+3часа</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перенести напоминание на3часа</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПеренестиНапоминаниеНа3часа</Action>
+		</Command>
+		<Command name="ОтправитьДокументы" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить документы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить документы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Picture>
+				<xr:Ref>CommonPicture.СправкаОбщая</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+				<xr:TransparentPixel x="1" y="2"/>
+			</Picture>
+			<Action>ОтправитьДокументы</Action>
+			<Representation>Picture</Representation>
+		</Command>
+	</Commands>
+</Form>

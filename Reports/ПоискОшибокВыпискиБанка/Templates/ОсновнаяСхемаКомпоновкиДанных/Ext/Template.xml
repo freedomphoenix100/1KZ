@@ -1,0 +1,649 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Документ</dataPath>
+			<field>Документ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИзменятьСостояние</dataPath>
+			<field>ИзменятьСостояние</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Изменять состояние</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Оплачено</dataPath>
+			<field>Оплачено</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаПриход</dataPath>
+			<field>СуммаПриход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма приход</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Контрагент</dataPath>
+			<field>Контрагент</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидОперации</dataPath>
+			<field>ВидОперации</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаРасход</dataPath>
+			<field>СуммаРасход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма расход</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаОборотДт</dataPath>
+			<field>СуммаОборотДт</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КорСчет</dataPath>
+			<field>КорСчет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+			<role>
+				<dcscom:periodNumber>1</dcscom:periodNumber>
+				<dcscom:periodType>Main</dcscom:periodType>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Валюта</dataPath>
+			<field>Валюта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто2</dataPath>
+			<field>Субконто2</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаОборотКт</dataPath>
+			<field>СуммаОборотКт</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Счет</dataPath>
+			<field>Счет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто1</dataPath>
+			<field>Субконто1</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто3</dataPath>
+			<field>Субконто3</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктурноеПодразделение</dataPath>
+			<field>СтруктурноеПодразделение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КорСубконто1</dataPath>
+			<field>КорСубконто1</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КорСубконто2</dataPath>
+			<field>КорСубконто2</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КорСубконто3</dataPath>
+			<field>КорСубконто3</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВалютаКор</dataPath>
+			<field>ВалютаКор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктурноеПодразделениеКор</dataPath>
+			<field>СтруктурноеПодразделениеКор</field>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ВложенныйЗапрос.Документ КАК Документ,
+	ВложенныйЗапрос1.Регистратор КАК Регистратор
+ИЗ
+	(ВЫБРАТЬ
+		ПлатежноеПоручениеИсходящее.Ссылка КАК Документ,
+		ПлатежноеПоручениеИсходящее.ВидОперации КАК ВидОперации,
+		ВЫБОР
+			КОГДА ПлатежноеПоручениеИсходящее.ВидОперации = &amp;Перевод
+				ТОГДА ПлатежноеПоручениеИсходящее.Организация.Представление
+			ИНАЧЕ ПлатежноеПоручениеИсходящее.Контрагент.Представление
+		КОНЕЦ КАК Контрагент,
+		ПлатежноеПоручениеИсходящее.Оплачено КАК Оплачено,
+		ИСТИНА КАК ИзменятьСостояние,
+		0 КАК СуммаПриход,
+		ЕСТЬNULL(ПлатежноеПоручениеИсходящее.СуммаДокумента, 0) + ЕСТЬNULL(ПлатежноеПоручениеИсходящее.СуммаКомиссии, 0) КАК СуммаРасход
+	ИЗ
+		Документ.ПлатежноеПоручениеИсходящее КАК ПлатежноеПоручениеИсходящее
+	ГДЕ
+		ПлатежноеПоручениеИсходящее.СчетОрганизации = &amp;СчетОрганизации
+		И ПлатежноеПоручениеИсходящее.Организация = &amp;Организация
+		И НЕ ПлатежноеПоручениеИсходящее.ПометкаУдаления
+		И (ПлатежноеПоручениеИсходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеИсходящее.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+				ИЛИ НЕ ПлатежноеПоручениеИсходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеИсходящее.Дата, ДЕНЬ) &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ))
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ДенежныйЧек.Ссылка,
+		0,
+		ДенежныйЧек.Организация.Представление,
+		ДенежныйЧек.Оплачено,
+		ИСТИНА,
+		0,
+		ДенежныйЧек.СуммаДокумента
+	ИЗ
+		Документ.ДенежныйЧек КАК ДенежныйЧек
+	ГДЕ
+		ДенежныйЧек.СчетОрганизации = &amp;СчетОрганизации
+		И ДенежныйЧек.Организация = &amp;Организация
+		И НЕ ДенежныйЧек.ПометкаУдаления
+		И (ДенежныйЧек.Оплачено
+					И КОНЕЦПЕРИОДА(ДенежныйЧек.ДатаОплаты, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+				ИЛИ НЕ ДенежныйЧек.Оплачено
+					И КОНЕЦПЕРИОДА(ДенежныйЧек.Дата, ДЕНЬ) &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ))
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ОбъявлениеНаВзнос.Ссылка,
+		0,
+		ОбъявлениеНаВзнос.Организация.Представление,
+		ОбъявлениеНаВзнос.Оплачено,
+		ИСТИНА,
+		ОбъявлениеНаВзнос.СуммаДокумента,
+		0
+	ИЗ
+		Документ.ОбъявлениеНаВзносНаличными КАК ОбъявлениеНаВзнос
+	ГДЕ
+		ОбъявлениеНаВзнос.СчетОрганизации = &amp;СчетОрганизации
+		И ОбъявлениеНаВзнос.Организация = &amp;Организация
+		И НЕ ОбъявлениеНаВзнос.ПометкаУдаления
+		И (ОбъявлениеНаВзнос.Оплачено
+					И КОНЕЦПЕРИОДА(ОбъявлениеНаВзнос.ДатаОплаты, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+				ИЛИ НЕ ОбъявлениеНаВзнос.Оплачено
+					И КОНЕЦПЕРИОДА(ОбъявлениеНаВзнос.Дата, ДЕНЬ) &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ))
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПлатежноеПоручениеВходящее.Ссылка,
+		ПлатежноеПоручениеВходящее.ВидОперации,
+		ПлатежноеПоручениеВходящее.Контрагент.Представление,
+		ПлатежноеПоручениеВходящее.Оплачено,
+		ИСТИНА,
+		ЕСТЬNULL(ПлатежноеПоручениеВходящее.СуммаДокумента, 0),
+		0
+	ИЗ
+		Документ.ПлатежноеПоручениеВходящее КАК ПлатежноеПоручениеВходящее
+	ГДЕ
+		ПлатежноеПоручениеВходящее.СчетОрганизации = &amp;СчетОрганизации
+		И ПлатежноеПоручениеВходящее.Организация = &amp;Организация
+		И НЕ ПлатежноеПоручениеВходящее.ПометкаУдаления
+		И (ПлатежноеПоручениеВходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеВходящее.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+				ИЛИ НЕ ПлатежноеПоручениеВходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеВходящее.Дата, ДЕНЬ) &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ))
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПлатежныйОрдерВходящий.Ссылка,
+		ПлатежныйОрдерВходящий.ВидОперации,
+		ВЫБОР
+			КОГДА ПлатежныйОрдерВходящий.ВидОперации = &amp;Инкассация
+				ТОГДА ПлатежныйОрдерВходящий.Организация.Представление
+			ИНАЧЕ ПлатежныйОрдерВходящий.Контрагент.Представление
+		КОНЕЦ,
+		ИСТИНА,
+		ЛОЖЬ,
+		ЕСТЬNULL(ПлатежныйОрдерВходящий.СуммаДокумента, 0),
+		0
+	ИЗ
+		Документ.ПлатежныйОрдерПоступлениеДенежныхСредств КАК ПлатежныйОрдерВходящий
+	ГДЕ
+		ПлатежныйОрдерВходящий.СчетОрганизации = &amp;СчетОрганизации
+		И ПлатежныйОрдерВходящий.Организация = &amp;Организация
+		И ПлатежныйОрдерВходящий.Проведен
+		И КОНЕЦПЕРИОДА(ПлатежныйОрдерВходящий.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПлатежныйОрдерИсходящий.Ссылка,
+		ПлатежныйОрдерИсходящий.ВидОперации,
+		ПлатежныйОрдерИсходящий.Контрагент.Представление,
+		ИСТИНА,
+		ЛОЖЬ,
+		0,
+		ЕСТЬNULL(ПлатежныйОрдерИсходящий.СуммаДокумента, 0) + ЕСТЬNULL(ПлатежныйОрдерИсходящий.СуммаКомиссии, 0)
+	ИЗ
+		Документ.ПлатежныйОрдерСписаниеДенежныхСредств КАК ПлатежныйОрдерИсходящий
+	ГДЕ
+		ПлатежныйОрдерИсходящий.СчетОрганизации = &amp;СчетОрганизации
+		И ПлатежныйОрдерИсходящий.Организация = &amp;Организация
+		И ПлатежныйОрдерИсходящий.Проведен
+		И КОНЕЦПЕРИОДА(ПлатежныйОрдерИсходящий.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПлатежноеПоручениеИсходящее.Ссылка,
+		ПлатежноеПоручениеИсходящее.ВидОперации,
+		ПлатежноеПоручениеИсходящее.Организация.Представление,
+		ПлатежноеПоручениеИсходящее.Оплачено,
+		ИСТИНА,
+		ПлатежноеПоручениеИсходящее.СуммаДокумента,
+		0
+	ИЗ
+		Документ.ПлатежноеПоручениеИсходящее КАК ПлатежноеПоручениеИсходящее
+	ГДЕ
+		ПлатежноеПоручениеИсходящее.СчетКонтрагента = &amp;СчетОрганизации
+		И ПлатежноеПоручениеИсходящее.Организация = &amp;Организация
+		И ПлатежноеПоручениеИсходящее.ВидОперации = &amp;Перевод
+		И НЕ ПлатежноеПоручениеИсходящее.ПометкаУдаления
+		И (ПлатежноеПоручениеИсходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеИсходящее.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+				ИЛИ НЕ ПлатежноеПоручениеИсходящее.Оплачено
+					И КОНЕЦПЕРИОДА(ПлатежноеПоручениеИсходящее.Дата, ДЕНЬ) &lt;= КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ))
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПлатежныйОрдерИсходящийПеревод.Ссылка,
+		ПлатежныйОрдерИсходящийПеревод.ВидОперации,
+		ПлатежныйОрдерИсходящийПеревод.Организация.Представление,
+		ИСТИНА,
+		ЛОЖЬ,
+		ЕСТЬNULL(ПлатежныйОрдерИсходящийПеревод.СуммаДокумента, 0) + ЕСТЬNULL(ПлатежныйОрдерИсходящийПеревод.СуммаКомиссии, 0),
+		0
+	ИЗ
+		Документ.ПлатежныйОрдерСписаниеДенежныхСредств КАК ПлатежныйОрдерИсходящийПеревод
+	ГДЕ
+		ПлатежныйОрдерИсходящийПеревод.СчетКонтрагента = &amp;СчетОрганизации
+		И ПлатежныйОрдерИсходящийПеревод.Организация = &amp;Организация
+		И ПлатежныйОрдерИсходящийПеревод.Проведен
+		И КОНЕЦПЕРИОДА(ПлатежныйОрдерИсходящийПеревод.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		ПриходныйКассовыйОрдер.Ссылка,
+		ПриходныйКассовыйОрдер.ВидОперации,
+		ПриходныйКассовыйОрдер.Организация.Представление,
+		ИСТИНА,
+		ЛОЖЬ,
+		0,
+		ПриходныйКассовыйОрдер.СуммаДокумента
+	ИЗ
+		Документ.ПриходныйКассовыйОрдер КАК ПриходныйКассовыйОрдер
+	ГДЕ
+		ПриходныйКассовыйОрдер.ВидОперации = &amp;ПолучениеНаличности
+		И ПриходныйКассовыйОрдер.ДенежныйЧек = &amp;ПустойДенежныйЧек
+		И ПриходныйКассовыйОрдер.СчетОрганизации = &amp;СчетОрганизации
+		И ПриходныйКассовыйОрдер.Организация = &amp;Организация
+		И ПриходныйКассовыйОрдер.Проведен
+		И КОНЕЦПЕРИОДА(ПриходныйКассовыйОрдер.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)
+	
+	ОБЪЕДИНИТЬ ВСЕ
+	
+	ВЫБРАТЬ
+		РасходныйКассовыйОрдер.Ссылка,
+		РасходныйКассовыйОрдер.ВидОперации,
+		РасходныйКассовыйОрдер.Организация.Представление,
+		ИСТИНА,
+		ЛОЖЬ,
+		РасходныйКассовыйОрдер.СуммаДокумента,
+		0
+	ИЗ
+		Документ.РасходныйКассовыйОрдер КАК РасходныйКассовыйОрдер
+	ГДЕ
+		РасходныйКассовыйОрдер.ВидОперации = &amp;ВзносНаличными
+		И РасходныйКассовыйОрдер.ОбъявлениеНаВзносНаличными = &amp;ПустоеОбъявление
+		И РасходныйКассовыйОрдер.СчетОрганизации = &amp;СчетОрганизации
+		И РасходныйКассовыйОрдер.Организация = &amp;Организация
+		И РасходныйКассовыйОрдер.Проведен
+		И КОНЕЦПЕРИОДА(РасходныйКассовыйОрдер.Дата, ДЕНЬ) = КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ)) КАК ВложенныйЗапрос
+		ПОЛНОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ТиповойОбороты.Регистратор КАК Регистратор,
+			ТиповойОбороты.СуммаОборотДт КАК СуммаОборотДт,
+			ТиповойОбороты.СуммаОборотКт КАК СуммаОборотКт
+		ИЗ
+			РегистрБухгалтерии.Типовой.Обороты(НАЧАЛОПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ), КОНЕЦПЕРИОДА(&amp;ДатаОплаты, ДЕНЬ), Регистратор, Счет В ИЕРАРХИИ (&amp;Счет), &amp;Субконто, Субконто1 = &amp;СчетОрганизации, , ) КАК ТиповойОбороты) КАК ВложенныйЗапрос1
+		ПО ВложенныйЗапрос.Документ = ВложенныйЗапрос1.Регистратор
+ГДЕ
+	(ВложенныйЗапрос.Документ ЕСТЬ NULL
+			ИЛИ ВложенныйЗапрос1.Регистратор ЕСТЬ NULL)</query>
+	</dataSet>
+	<parameter>
+		<name>ВзносНаличными</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Взнос наличными</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийРКО</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийРКО.ВзносНаличнымиВБанк</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаОплаты</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата оплаты</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Инкассация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Инкассация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийПоступлениеБезналичныхДенежныхСредств</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийПоступлениеБезналичныхДенежныхСредств.ИнкассацияДенежныхСредств</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Перевод</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Перевод</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийППИсходящее</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийППИсходящее.ПереводНаДругойСчет</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПолучениеНаличности</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Получение наличности</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыОперацийПКО</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыОперацийПКО.ПолучениеНаличныхДенежныхСредствВБанке</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПустоеОбъявление</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пустое объявление</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОбъявлениеНаВзносНаличными</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Документ.ОбъявлениеНаВзносНаличными.ПустаяСсылка</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПустойДенежныйЧек</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пустой денежный чек</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ДенежныйЧек</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Документ.ДенежныйЧек.ПустаяСсылка</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СчетОрганизации</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Счет организации</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОплатаОтПокупателяПлатежнойКартой</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ВозвратТоваровПоставщикуИзНТТ</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РегистрацияПрочихОперацийПоРеализованнымТоварамВЦеляхНДС</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.КассыККМ</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.СтатьиЗатрат</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПриходныйКассовыйОрдер</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПлатежныйОрдерСписаниеДенежныхСредств</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РасходныйОрдерНаТовары</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ПодразделенияОрганизаций</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПриходныйОрдерНаТовары</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РеализацияТоваровУслуг</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.НоменклатурныеГруппы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ТребованиеНакладная</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.Партия</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.НематериальныеАктивы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ВозвратТоваровПоставщику</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ЦенныеБумаги</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПоступлениеТоваровУслугВНТТ</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.БанковскиеСчета</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПлатежноеПоручениеВходящее</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыДвиженияСтоимостиФА</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.БиологическиеАктивы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОтчетКомитентуОПродажах</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ФизическиеЛица</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыИзмененийВСобственномКапитале</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОтчетПроизводстваЗаСмену</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОприходованиеТоваров</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПоступлениеДопРасходов</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ДокументРасчетовСКонтрагентом</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.АктОбОказанииПроизводственныхУслуг</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыЗадолженностиПодотчетныхЛиц</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.КомплектацияНоменклатуры</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РасходныйКассовыйОрдер</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыПлатежейВБюджетИФонды</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПоступлениеНМА</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.РасходыБудущихПериодов</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ОбъектыСтроительства</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.КорректировкаДолга</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПлатежныйОрдерПоступлениеДенежныхСредств</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Номенклатура</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ВозвратТоваровОтПокупателя</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.СтатьиДвиженияДенежныхСредств</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Резервы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ГТДИмпорт</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Кассы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыЗатратПоУвеличениюСтоимостиФА</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ВидыРемонтаВА</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПоступлениеТоваровУслуг</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПлатежноеПоручениеИсходящее</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПеремещениеТоваров</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.СписаниеОС</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.АвансовыйОтчет</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПередачаНМА</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РеализацияУслугПоПереработке</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.РегистрацияПрочихОперацийПоПриобретеннымТоварамВЦеляхНДС</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Субконто</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПередачаОС</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ВводНачальныхОстатковПоВзаиморасчетам</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОтчетОРозничныхПродажах</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ОсновныеСредства</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.СписаниеТоваров</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ОтчетКомиссионераОПродажах</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.НалогиСборыОтчисления</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПоступлениеИзПереработки</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Доходы</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ДоговорыКонтрагентов</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:DocumentRef.ПередачаТоваров</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Склады</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ДоходыБудущихПериодов</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.БанковскиеСчета.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Субконто</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Субконто</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:ChartOfCharacteristicTypesRef.ВидыСубконтоТиповые</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">ПланВидовХарактеристик.ВидыСубконтоТиповые.ДенежныеСредства</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Счет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Счет</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:ChartOfAccountsRef.Типовой</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">ПланСчетов.Типовой.ДенежныеСредстваНаТекущихБанковскихСчетах</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Документ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Регистратор</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ДатаОплаты</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

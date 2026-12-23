@@ -1,0 +1,558 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИнформационнаяБаза</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидЗанятости</dataPath>
+			<field>ВидЗанятости</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВидРасчета</dataPath>
+			<field>ВидРасчета</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПриема</dataPath>
+			<field>ДатаПриема</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПриказаНаУвольнение</dataPath>
+			<field>ДатаПриказаНаУвольнение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаПриказаОПриеме</dataPath>
+			<field>ДатаПриказаОПриеме</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДатаУвольнения</dataPath>
+			<field>ДатаУвольнения</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Должность</dataPath>
+			<field>Должность</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерПриказаНаУвольнение</dataPath>
+			<field>НомерПриказаНаУвольнение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерПриказаОПриеме</dataPath>
+			<field>НомерПриказаОПриеме</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказНаПрием</dataPath>
+			<field>ПриказНаПрием</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПриказНаУвольнение</dataPath>
+			<field>ПриказНаУвольнение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Размер</dataPath>
+			<field>Размер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Состояние</dataPath>
+			<field>Состояние</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатьяЗаконаОТрудеРК</dataPath>
+			<field>СтатьяЗаконаОТрудеРК</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТабельныйНомер</dataPath>
+			<field>ТабельныйНомер</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Подразделение</dataPath>
+			<field>Подразделение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктурноеПодразделение</dataPath>
+			<field>СтруктурноеПодразделение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сотрудник</dataPath>
+			<field>Сотрудник</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФизЛицо</dataPath>
+			<field>ФизЛицо</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Работник</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ИсчислятьОППВ</dataPath>
+			<field>ИсчислятьОППВ</field>
+		</field>
+		<dataSource>ИнформационнаяБаза</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	РаботникиОрганизации.Сотрудник КАК Сотрудник,
+	РаботникиОрганизации.Сотрудник.ФизЛицо КАК ФизЛицо,
+	ПриемНаРаботуВОрганизацию.Ссылка КАК ПриказНаПрием,
+	ПриемНаРаботуВОрганизацию.Ссылка.Номер КАК НомерПриказаОПриеме,
+	ПриемНаРаботуВОрганизацию.Ссылка.Дата КАК ДатаПриказаОПриеме,
+	РаботникиОрганизации.Сотрудник.ВидЗанятости КАК ВидЗанятости,
+	РаботникиОрганизации.ПодразделениеОрганизации КАК Подразделение,	
+	РаботникиОрганизации.ОбособленноеПодразделение КАК Организация,
+	РаботникиОрганизации.Должность КАК Должность,
+	РаботникиОрганизации.Сотрудник.Код КАК ТабельныйНомер,
+	ПлановыеНачисленияРаботниковСрез.ВидРасчета КАК ВидРасчета,
+	ПлановыеНачисленияРаботниковСрез.Размер КАК Размер,
+	ДатыПриемаУвольненияРаботниковОрганизации.ДатаПриема КАК ДатаПриема,
+	ДатыПриемаУвольненияРаботниковОрганизации.ДатаУвольнения КАК ДатаУвольнения,
+	РаботникиОрганизации.СтатьяЗаконаОТрудеРК КАК СтатьяЗаконаОТрудеРК,
+	РаботникиОрганизации.ИсчислятьОППВ КАК ИсчислятьОППВ,
+	УвольнениеИзОрганизации.Ссылка КАК ПриказНаУвольнение,
+	УвольнениеИзОрганизации.Ссылка.Номер КАК НомерПриказаНаУвольнение,
+	УвольнениеИзОрганизации.Ссылка.Дата КАК ДатаПриказаНаУвольнение,
+	ВЫБОР
+		КОГДА РаботникиОрганизации.ПричинаИзмененияСостояния = &amp;Уволен
+			ТОГДА "Уволен"
+		ИНАЧЕ "Работает"
+	КОНЕЦ КАК Состояние,
+	РаботникиОрганизации.СтруктурноеПодразделение
+	//ДАННЫЕ О ФИЗЛИЦЕ: ПОЛЯ
+	//КОНТАКТНАЯ ИНФОРМАЦИЯ: ПОЛЯ
+{ВЫБРАТЬ
+	Сотрудник.*,
+	Подразделение.* КАК Подразделение,
+	Организация.*}
+ИЗ
+	РегистрСведений.РаботникиОрганизаций.СрезПоследних({(&amp;КонецПериода)}, ) КАК РаботникиОрганизации
+		//ДАННЫЕ О ФИЗЛИЦЕ: СОЕДИНЕНИЯ
+		//КОНТАКТНАЯ ИНФОРМАЦИЯ: СОЕДИНЕНИЯ
+		{ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			РаботникиОрганизации.Сотрудник КАК Сотрудник,
+			РаботникиОрганизации.Организация КАК Организация,
+			МАКСИМУМ(ПлановыеНачисления.Период) КАК ПериодНазначений
+		ИЗ
+			РегистрСведений.РаботникиОрганизаций.СрезПоследних({(&amp;КонецПериода)}, ) КАК РаботникиОрганизации
+				ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПлановыеНачисленияРаботниковОрганизаций КАК ПлановыеНачисления
+				ПО РаботникиОрганизации.Сотрудник = ПлановыеНачисления.Сотрудник
+					И РаботникиОрганизации.Организация = ПлановыеНачисления.Организация
+					И (ПлановыеНачисления.ВидРасчетаИзмерение.Код ЕСТЬ NULL )
+					И (ПлановыеНачисления.Размер &lt;&gt; 0)
+		
+		СГРУППИРОВАТЬ ПО
+			РаботникиОрганизации.Сотрудник,
+			РаботникиОрганизации.Организация) КАК ПоследниеДатыПлановыхНачислений
+		ПО РаботникиОрганизации.Сотрудник = ПоследниеДатыПлановыхНачислений.Сотрудник
+			И РаботникиОрганизации.Организация = ПоследниеДатыПлановыхНачислений.Организация
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.ПлановыеНачисленияРаботниковОрганизаций КАК ПлановыеНачисленияРаботниковСрез
+		ПО (ПоследниеДатыПлановыхНачислений.Сотрудник = ПлановыеНачисленияРаботниковСрез.Сотрудник)
+			И (ПоследниеДатыПлановыхНачислений.Организация = ПлановыеНачисленияРаботниковСрез.Организация)
+			И (ПоследниеДатыПлановыхНачислений.ПериодНазначений = ПлановыеНачисленияРаботниковСрез.Период)
+			И (ПлановыеНачисленияРаботниковСрез.ВидРасчетаИзмерение.Код ЕСТЬ NULL )}
+		{ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			РаботникиОрганизации.Сотрудник КАК Сотрудник,
+			РаботникиОрганизации.Организация КАК Организация,
+			МАКСИМУМ(ВЫБОР
+					КОГДА РаботникиОрганизации.ПричинаИзмененияСостояния = &amp;ПриемНаРаботу
+						ТОГДА РаботникиОрганизации.Период
+					ИНАЧЕ ДАТАВРЕМЯ(1, 1, 1)
+				КОНЕЦ) КАК ДатаПриема,
+			ВЫБОР
+				КОГДА МАКСИМУМ(ВЫБОР
+							КОГДА РаботникиОрганизации.ПричинаИзмененияСостояния = &amp;Уволен
+								ТОГДА ДОБАВИТЬКДАТЕ(РаботникиОрганизации.Период, ДЕНЬ, -1)
+							ИНАЧЕ ДАТАВРЕМЯ(1, 1, 1)
+						КОНЕЦ) &gt; МАКСИМУМ(ВЫБОР
+							КОГДА РаботникиОрганизации.ПричинаИзмененияСостояния = &amp;ПриемНаРаботу
+								ТОГДА РаботникиОрганизации.Период
+							ИНАЧЕ ДАТАВРЕМЯ(1, 1, 1)
+						КОНЕЦ)
+					ТОГДА МАКСИМУМ(ВЫБОР
+								КОГДА РаботникиОрганизации.ПричинаИзмененияСостояния = &amp;Уволен
+									ТОГДА ДОБАВИТЬКДАТЕ(РаботникиОрганизации.Период, ДЕНЬ, -1)
+								ИНАЧЕ ДАТАВРЕМЯ(1, 1, 1)
+							КОНЕЦ)
+				ИНАЧЕ ДАТАВРЕМЯ(1, 1, 1)
+			КОНЕЦ КАК ДатаУвольнения
+		ИЗ
+			РегистрСведений.РаботникиОрганизаций КАК РаботникиОрганизации
+		ГДЕ
+			РаботникиОрганизации.Период &lt;= &amp;КонецПериода
+			И РаботникиОрганизации.ПричинаИзмененияСостояния В (&amp;ПриемНаРаботу, &amp;Уволен)
+		
+		СГРУППИРОВАТЬ ПО
+			РаботникиОрганизации.Сотрудник,
+			РаботникиОрганизации.Организация) КАК ДатыПриемаУвольненияРаботниковОрганизации
+		ПО РаботникиОрганизации.Сотрудник = ДатыПриемаУвольненияРаботниковОрганизации.Сотрудник
+			И РаботникиОрганизации.Организация = ДатыПриемаУвольненияРаботниковОрганизации.Организация
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ПриемНаРаботуВОрганизацию.РаботникиОрганизации КАК ПриемНаРаботуВОрганизацию
+			ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+				Организации.Ссылка КАК Организация,
+				ЕСТЬNULL(УчетнаяПолитика.ВестиУчетПоГоловнойОрганизации, ИСТИНА) КАК ВедениеУчетаПоГоловнойОрганизации
+			ИЗ
+				Справочник.Организации КАК Организации
+					ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+						УчетнаяПолитикаПоПерсоналуОрганизаций.Организация КАК Организация,
+						УчетнаяПолитикаПоПерсоналуОрганизаций.ВестиУчетПоГоловнойОрганизации КАК ВестиУчетПоГоловнойОрганизации
+					ИЗ
+						РегистрСведений.УчетнаяПолитикаПоПерсоналуОрганизаций КАК УчетнаяПолитикаПоПерсоналуОрганизаций
+							ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.УчетнаяПолитикаПоПерсоналуОрганизаций КАК УчетнаяПолитикаПоГолове
+							ПО (ВЫБОР
+									КОГДА УчетнаяПолитикаПоПерсоналуОрганизаций.ВестиУчетПоГоловнойОрганизации
+										ТОГДА ВЫБОР
+												КОГДА УчетнаяПолитикаПоПерсоналуОрганизаций.Организация.ГоловнаяОрганизация = &amp;ПустаяОрганизация
+													ТОГДА УчетнаяПолитикаПоПерсоналуОрганизаций.Организация.Ссылка
+												ИНАЧЕ УчетнаяПолитикаПоПерсоналуОрганизаций.Организация.ГоловнаяОрганизация
+											КОНЕЦ
+									ИНАЧЕ УчетнаяПолитикаПоПерсоналуОрганизаций.Организация
+								КОНЕЦ = УчетнаяПолитикаПоГолове.Организация)) КАК УчетнаяПолитика
+					ПО Организации.Ссылка = УчетнаяПолитика.Организация.Ссылка) КАК ВТ_УчетнаяПолитикаПоПерсоналуОрганизации
+			ПО ПриемНаРаботуВОрганизацию.Ссылка.Организация = ВТ_УчетнаяПолитикаПоПерсоналуОрганизации.Организация
+		ПО (ДатыПриемаУвольненияРаботниковОрганизации.Сотрудник = ПриемНаРаботуВОрганизацию.Сотрудник)
+			//И (ДатыПриемаУвольненияРаботниковОрганизации.ДатаПриема = ПриемНаРаботуВОрганизацию.ДатаПриема)
+			И (ВЫБОР
+				КОГДА ВТ_УчетнаяПолитикаПоПерсоналуОрганизации.ВедениеУчетаПоГоловнойОрганизации
+					ТОГДА ВЫБОР
+							КОГДА ПриемНаРаботуВОрганизацию.Ссылка.Организация.ГоловнаяОрганизация = &amp;ПустаяОрганизация
+								ТОГДА ПриемНаРаботуВОрганизацию.Ссылка.Организация
+							ИНАЧЕ ПриемНаРаботуВОрганизацию.Ссылка.Организация.ГоловнаяОрганизация
+						КОНЕЦ
+				ИНАЧЕ ПриемНаРаботуВОрганизацию.Ссылка.Организация
+			КОНЕЦ = ДатыПриемаУвольненияРаботниковОрганизации.Организация)
+			//И (ВЫБОР
+			//	КОГДА ДатыПриемаУвольненияРаботниковОрганизации.Приказ.Ссылка ЕСТЬ NULL 
+			//		ТОГДА ИСТИНА
+			//	ИНАЧЕ ДатыПриемаУвольненияРаботниковОрганизации.Приказ = ПриемНаРаботуВОрганизацию.Ссылка
+			//КОНЕЦ)
+			И (ПриемНаРаботуВОрганизацию.Ссылка.Проведен)}
+		{ЛЕВОЕ СОЕДИНЕНИЕ Документ.УвольнениеИзОрганизаций.РаботникиОрганизации КАК УвольнениеИзОрганизации
+		ПО РаботникиОрганизации.Сотрудник = УвольнениеИзОрганизации.Сотрудник
+			И РаботникиОрганизации.Регистратор = УвольнениеИзОрганизации.Ссылка}
+{ГДЕ
+	РаботникиОрганизации.Сотрудник.*,
+	РаботникиОрганизации.ПодразделениеОрганизации.* КАК Подразделение,
+	РаботникиОрганизации.ОбособленноеПодразделение.* КАК Организация}
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ФизическиеЛица)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ФизическиеЛица)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ДолжностиОрганизаций)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ДолжностиОрганизаций)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ПодразделенияОрганизаций)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ПодразделенияОрганизаций)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.Организации)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_Организации)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ФизическиеЛица)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ФизическиеЛица)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ДолжностиОрганизаций)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ДолжностиОрганизаций)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ПодразделенияОрганизаций)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ПодразделенияОрганизаций)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.Организации)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_Организации)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }</query>
+	</dataSet>
+	<parameter>
+		<name>ПриемНаРаботу</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Прием на работу</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ПричиныИзмененияСостояния</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ПричиныИзмененияСостояния.ПриемНаРаботу</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ПустаяОрганизация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Пустая организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Уволен</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Уволен</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.ПричиныИзмененияСостояния</v8:Type>
+		</valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Перечисление.ПричиныИзмененияСостояния.Увольнение</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Организация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection/>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:presentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделять отрицательные</v8:content>
+						</v8:item>
+					</dcsset:presentation>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:ChartType">StackedColumn3D</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Списки работников организаций</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Организация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Подразделение</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ТабельныйНомер</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Сотрудник</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

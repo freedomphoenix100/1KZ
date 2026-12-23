@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Enum uuid="912fe990-8e7b-4f7a-b768-e77f960166e0">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.ПорядокПрисвоенияPLU" category="Ref">
+				<xr:TypeId>9c271c0b-a1bf-4177-a7af-d79b4b4eaf9f</xr:TypeId>
+				<xr:ValueId>82bdb79e-35de-4148-bb00-3dc7d7644427</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.ПорядокПрисвоенияPLU" category="Manager">
+				<xr:TypeId>4cbd57a9-5e2c-41ea-8e8e-b76088210db7</xr:TypeId>
+				<xr:ValueId>ac831714-46b8-49d7-9c5e-7ca2586a1937</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.ПорядокПрисвоенияPLU" category="List">
+				<xr:TypeId>72969f9b-8765-4387-a6d0-d8618f85018e</xr:TypeId>
+				<xr:ValueId>c65b4ddb-a8a9-4ea4-93b5-e53e0f94616e</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>ПорядокПрисвоенияPLU</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Порядок присвоения PLU</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment>Значения перечисления соответствуют способам назначения PLU новым товарным позициям, подлежащим выгрузке в ККМ Off-line</Comment>
+			<UseStandardCommands>true</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>QuickChoice</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="27707ba3-a96a-4bfb-bfb5-01444bd0a4fc">
+				<Properties>
+					<Name>ПоПорядку</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>По порядку</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Новой позиции назначается код, превосходящий максимальное заданное значение на 1</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="5a92f298-7676-4aff-8936-d1df2cdec4d2">
+				<Properties>
+					<Name>ПоКодуНоменклатуры</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>По коду номенклатуры</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Новой позиции назначается код, совпадающий с кодом номенклатуры в соответствующей позиции</Comment>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>

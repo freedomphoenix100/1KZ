@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Enum uuid="1a459b55-1a68-492f-b534-85e4bc866321">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.ТООшибкиФР" category="Ref">
+				<xr:TypeId>aed3ef82-b245-4791-9bdc-7dd62f21d2cf</xr:TypeId>
+				<xr:ValueId>e2e2d593-f836-4f78-bbf9-dd6e1bd2da51</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.ТООшибкиФР" category="Manager">
+				<xr:TypeId>a1f48019-bb72-448e-b14e-633d5244ae5b</xr:TypeId>
+				<xr:ValueId>42dd103f-a134-4ef0-aabb-9d24cbb6ed67</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.ТООшибкиФР" category="List">
+				<xr:TypeId>4f256287-b453-4974-bc94-943c14736c58</xr:TypeId>
+				<xr:ValueId>3af6795b-a605-4638-b827-f2bef356ca53</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>ТООшибкиФР</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТООшибки ФР</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<UseStandardCommands>true</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>QuickChoice</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="eaeeb6e1-3990-4527-8b9a-2d198a31274a">
+				<Properties>
+					<Name>ОшибкаНеобходимПарольАдминистратора</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Для выполнения данной операции необходим корректный пароль администратора</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Убедитесь, что в настройках пользователя задан корректный пароль администратора</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="f1e53f99-b78d-4803-bd50-249d349f63b4">
+				<Properties>
+					<Name>ОшибкаНеобходимПарольКассира</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Для выполнения данной операции необходим корректный пароль кассира</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Убедитесь, что в настройках пользователя задан корректный пароль кассира</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="77196ad1-b7aa-4e31-a310-444794459f46">
+				<Properties>
+					<Name>ОшибкаНетВозможностиПечатиПКО</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данный фискальный регистратор не имеет возможности отражать в чеке факт наличных расчетов с юридическими лицами</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>В случае, если данная возможность предусмотрена фискальным регистратором, рекомендуется проверить его настройки в форме обработки "Настройка торгового оборудования".</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="809c9054-d946-460f-b15d-7d5f27961e68">
+				<Properties>
+					<Name>ОшибкаНетНаличных</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Недостаточно наличных средств в кассе для выполнения операции</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Выполнение операции в данный момент невозможно. В случае, если данная ошибка возникает при попытке закрыть чек необходимо уменьшить сумму сдачи.</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="bb7ec3b7-e9c6-4957-be1a-d1e15af400c7">
+				<Properties>
+					<Name>ОшибкаРежимПечатиЧека</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполнение данного действия невозможно в режиме печати чека</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Необходимо закрыть или аннулировать чек и повторить попытку ещё раз.</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="0539fb8b-a030-4b92-a5fb-fd9dcaf064a7">
+				<Properties>
+					<Name>ОшибкаСуммыНедостаточно</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Переданной суммы недостаточно для оплаты</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>

@@ -1,0 +1,1129 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаказПокупателя</dataPath>
+			<field>ЗаказПокупателя</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказ покупателя</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ГруппаКлиентов</dataPath>
+			<field>ГруппаКлиентов</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВозвратТМЗ</dataPath>
+			<field>ВозвратТМЗ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Возврат ТМЗ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДокументОплаты</dataPath>
+			<field>ДокументОплаты</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ оплаты</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ФактическаяДата</dataPath>
+			<field>ФактическаяДата</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НомерСайта</dataPath>
+			<field>НомерСайта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Перевозчик</dataPath>
+			<field>Перевозчик</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатусЗаказа</dataPath>
+			<field>СтатусЗаказа</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейПросрочкиПлатежа</dataPath>
+			<field>ДнейПросрочкиПлатежа</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дней просрочки платежа</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СпособДоставки</dataPath>
+			<field>СпособДоставки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сделка</dataPath>
+			<field>Сделка</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Претензия</dataPath>
+			<field>Претензия</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Претензия</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ВзаиморасчетОстаток</dataPath>
+			<field>ВзаиморасчетОстаток</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Взаиморасчет остаток</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДоговорКонтрагента</dataPath>
+			<field>ДоговорКонтрагента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Контрагент</dataPath>
+			<field>Контрагент</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Комментарий</dataPath>
+			<field>Комментарий</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Комментарий</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктурноеПодразделение</dataPath>
+			<field>СтруктурноеПодразделение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Баланс1210</dataPath>
+			<field>Баланс1210</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Баланс1210</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Счет</dataPath>
+			<field>Счет</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто1</dataPath>
+			<field>Субконто1</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Валюта</dataPath>
+			<field>Валюта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто2</dataPath>
+			<field>Субконто2</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Субконто3</dataPath>
+			<field>Субконто3</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДнейПрошлоСМоментаПодачиПретензии</dataPath>
+			<field>ДнейПрошлоСМоментаПодачиПретензии</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дней прошло с момента подачи претензии</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КоличествоДопустимыхДнейНаРешениеПретензии</dataPath>
+			<field>КоличествоДопустимыхДнейНаРешениеПретензии</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество допустимых дней на решение претензии</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сумма</dataPath>
+			<field>Сумма</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистратор</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ЗаказПокупателя.Ссылка КАК ЗаказПокупателя,
+	ЗаказПокупателя.ГруппаКлиентов КАК ГруппаКлиентов,
+	ЗаказПокупателя.СпособДоставки КАК СпособДоставки,
+	ЗаказПокупателя.Перевозчик КАК Перевозчик,
+	РеализацияТоваровУслуг.Ссылка КАК РеализацияТМЗ,
+	РасходныйОрдерНаТовары.Ссылка КАК РасходныйОрдерНаТовары,
+	РасходныйОрдерНаТовары.ФактическаяДата КАК ФактическаяДата,
+	ВЫБОР
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = ""
+			ТОГДА 1
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "KASPI KZ"
+			ИЛИ ЗаказПокупателя.ГруппаКлиентов = "PANASONIC"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+							И ЗаказПокупателя.Перевозчик = &amp;YANDEX
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.KaspiПостомат)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "KAZ-SHINA"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+							И ЗаказПокупателя.Перевозчик = &amp;YANDEX
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.KaspiПостомат)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = &amp;ТекГруппа
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+							И ЗаказПокупателя.ДокументОснование.СпособОплаты = ЗНАЧЕНИЕ(Перечисление.СпособыОПлатыЗаказовССайта.ОнлайнОплатаКартой)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 1
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+							И ЗаказПокупателя.Перевозчик = &amp;YANDEX
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстануЭкспресс)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстануЭконом)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "FORTE KZ"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "HALYK KZ"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.HalykПостомат)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.HalykПВЗ)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "TOPSHOP"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.HalykПостомат)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.HalykПВЗ)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "JMART KZ"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 5
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.JmartПостомат)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "OZON"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 20
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "V-OZON"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 20
+				КОНЕЦ				
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "Прочие клиенты"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 1
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+							И ЗаказПокупателя.Перевозчик = &amp;YANDEX
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстануЭкспресс)
+						ТОГДА 3
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстануЭконом)
+						ТОГДА 10
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.ОтправкаПоКазахстану)
+						ТОГДА 10
+				КОНЕЦ
+		КОГДА ЗаказПокупателя.ГруппаКлиентов = "Сотрудники"
+			ТОГДА ВЫБОР
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.Самовывоз)
+						ТОГДА 1
+					КОГДА ЗаказПокупателя.СпособДоставки = ЗНАЧЕНИЕ(Перечисление.СпособыДоставкиТовара.КурьерскаяДоставка)
+						ТОГДА 1
+				КОНЕЦ
+	КОНЕЦ КАК КоличествоДнейДоПлатежа
+ПОМЕСТИТЬ ТЗ_Заказы
+ИЗ
+	Документ.ЗаказПокупателя КАК ЗаказПокупателя
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.РеализацияТоваровУслуг КАК РеализацияТоваровУслуг
+			ЛЕВОЕ СОЕДИНЕНИЕ Документ.РасходныйОрдерНаТовары КАК РасходныйОрдерНаТовары
+			ПО РеализацияТоваровУслуг.Ссылка = РасходныйОрдерНаТовары.ДокументОснование
+		ПО ЗаказПокупателя.Ссылка = РеализацияТоваровУслуг.Сделка
+ГДЕ
+	ЗаказПокупателя.Дата &gt;= &amp;ДатаНачала
+	И НЕ ЗаказПокупателя.Контрагент В (&amp;КонтрагентИсключение)
+	И ЗаказПокупателя.Проведен
+	И РеализацияТоваровУслуг.Проведен
+	И ВЫБОР
+			КОГДА РеализацияТоваровУслуг.ВидПередачи = ЗНАЧЕНИЕ(Перечисление.ВидыПередачиТоваров.СоСклада)
+				ТОГДА РасходныйОрдерНаТовары.Ссылка ЕСТЬ NULL
+			ИНАЧЕ РасходныйОрдерНаТовары.Проведен
+		КОНЕЦ
+{ГДЕ
+	(ЗаказПокупателя.СкладГруппа &lt;&gt; &amp;СкладИсключение),
+	(ЗаказПокупателя.ГруппаКлиентов = &amp;ГруппаКлиентов)}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ТЗ_Заказы.ЗаказПокупателя КАК ЗаказПокупателя,
+	ТЗ_Заказы.ГруппаКлиентов КАК ГруппаКлиентов,
+	ТЗ_Заказы.КоличествоДнейДоПлатежа КАК КоличествоДнейДоПлатежа,
+	ТЗ_Заказы.ФактическаяДата КАК ФактическаяДата,
+	РАЗНОСТЬДАТ(ТЗ_Заказы.ФактическаяДата, &amp;Сегодня, ДЕНЬ) КАК ДнейПрошло
+ПОМЕСТИТЬ ВТ_ДанныеПоЗаказам
+ИЗ
+	ТЗ_Заказы КАК ТЗ_Заказы
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_ДанныеПоЗаказам.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_ДанныеПоЗаказам.ГруппаКлиентов КАК ГруппаКлиентов,
+	ВТ_ДанныеПоЗаказам.КоличествоДнейДоПлатежа КАК КоличествоДнейДоПлатежа,
+	ВТ_ДанныеПоЗаказам.ФактическаяДата КАК ФактическаяДата,
+	ВТ_ДанныеПоЗаказам.ДнейПрошло КАК ДнейПрошло,
+	ОплатаОтПокупателяПлатежнойКартойРасшифровкаПлатежа.Ссылка КАК ДокументОплаты
+ПОМЕСТИТЬ ВТ_Объединение
+ИЗ
+	ВТ_ДанныеПоЗаказам КАК ВТ_ДанныеПоЗаказам
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ОплатаОтПокупателяПлатежнойКартой.РасшифровкаПлатежа КАК ОплатаОтПокупателяПлатежнойКартойРасшифровкаПлатежа
+		ПО ВТ_ДанныеПоЗаказам.ЗаказПокупателя = ОплатаОтПокупателяПлатежнойКартойРасшифровкаПлатежа.Сделка
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВТ_ДанныеПоЗаказам.ЗаказПокупателя,
+	ВТ_ДанныеПоЗаказам.ГруппаКлиентов,
+	ВТ_ДанныеПоЗаказам.КоличествоДнейДоПлатежа,
+	ВТ_ДанныеПоЗаказам.ФактическаяДата,
+	ВТ_ДанныеПоЗаказам.ДнейПрошло,
+	ПлатежноеПоручениеВходящееРасшифровкаПлатежа.Ссылка
+ИЗ
+	ВТ_ДанныеПоЗаказам КАК ВТ_ДанныеПоЗаказам
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ПлатежноеПоручениеВходящее.РасшифровкаПлатежа КАК ПлатежноеПоручениеВходящееРасшифровкаПлатежа
+		ПО ВТ_ДанныеПоЗаказам.ЗаказПокупателя = ПлатежноеПоручениеВходящееРасшифровкаПлатежа.Сделка
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВТ_ДанныеПоЗаказам.ЗаказПокупателя,
+	ВТ_ДанныеПоЗаказам.ГруппаКлиентов,
+	ВТ_ДанныеПоЗаказам.КоличествоДнейДоПлатежа,
+	ВТ_ДанныеПоЗаказам.ФактическаяДата,
+	ВТ_ДанныеПоЗаказам.ДнейПрошло,
+	ПриходныйКассовыйОрдерРасшифровкаПлатежа.Ссылка
+ИЗ
+	ВТ_ДанныеПоЗаказам КАК ВТ_ДанныеПоЗаказам
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ПриходныйКассовыйОрдер.РасшифровкаПлатежа КАК ПриходныйКассовыйОрдерРасшифровкаПлатежа
+		ПО ВТ_ДанныеПоЗаказам.ЗаказПокупателя = ПриходныйКассовыйОрдерРасшифровкаПлатежа.Сделка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_Объединение.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_Объединение.ГруппаКлиентов КАК ГруппаКлиентов,
+	МАКСИМУМ(ВТ_Объединение.КоличествоДнейДоПлатежа) КАК КоличествоДнейДоПлатежа,
+	МАКСИМУМ(ВТ_Объединение.ФактическаяДата) КАК ФактическаяДата,
+	МАКСИМУМ(ВТ_Объединение.ДнейПрошло) КАК ДнейПрошло,
+	МАКСИМУМ(ВТ_Объединение.ДокументОплаты) КАК ДокументОплаты,
+	ЗаказССайта.НомерСайта КАК НомерСайта,
+	ЗаказССайта.СтатусЗаказа КАК СтатусЗаказа,
+	ЗаказССайта.Перевозчик КАК Перевозчик,
+	ЗаказССайта.СпособДоставки КАК СпособДоставки
+ПОМЕСТИТЬ ВТ_Группировка
+ИЗ
+	ВТ_Объединение КАК ВТ_Объединение
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ЗаказССайта КАК ЗаказССайта
+		ПО ВТ_Объединение.ЗаказПокупателя.ДокументОснование = ЗаказССайта.Ссылка
+
+СГРУППИРОВАТЬ ПО
+	ВТ_Объединение.ЗаказПокупателя,
+	ВТ_Объединение.ГруппаКлиентов,
+	ЗаказССайта.НомерСайта,
+	ЗаказССайта.СтатусЗаказа,
+	ЗаказССайта.Перевозчик,
+	ЗаказССайта.СпособДоставки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_Группировка.ЗаказПокупателя.Контрагент КАК Контрагент,
+	ВТ_Группировка.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_Группировка.ГруппаКлиентов КАК ГруппаКлиентов,
+	ВТ_Группировка.НомерСайта КАК НомерСайта,
+	ВТ_Группировка.СтатусЗаказа КАК СтатусЗаказа,
+	ВТ_Группировка.ФактическаяДата КАК ФактическаяДата,
+	ВТ_Группировка.ДнейПрошло - ВТ_Группировка.КоличествоДнейДоПлатежа КАК ДнейПросрочкиПлатежа,
+	ВТ_Группировка.ДокументОплаты КАК ДокументОплаты,
+	ВТ_Группировка.СпособДоставки КАК СпособДоставки,
+	ВТ_Группировка.Перевозчик КАК Перевозчик,
+	МАКСИМУМ(Претензия.Ссылка) КАК Претензия,
+	МАКСИМУМ(ВЫБОР
+			КОГДА ВозвратТоваровОтПокупателя.Проведен
+				ТОГДА ВозвратТоваровОтПокупателя.Ссылка
+		КОНЕЦ) КАК ВозвратТМЗ,
+	ВзаиморасчетыСКонтрагентамиОстатки.СуммаУпрОстаток КАК ВзаиморасчетОстаток,
+	ВЫБОР
+		КОГДА ВТ_Группировка.ГруппаКлиентов = "OZON"
+				ИЛИ ВТ_Группировка.ГруппаКлиентов = "V-OZON"
+				ИЛИ ВТ_Группировка.ГруппаКлиентов = "Прочие клиенты"
+			ТОГДА ЕСТЬNULL(Типовой.Сумма, 0)
+		ИНАЧЕ ЕСТЬNULL(ТиповойОстатки.СуммаОстаток, 0)
+	КОНЕЦ КАК Баланс1210,
+	ВЫРАЗИТЬ(ВТ_Группировка.ЗаказПокупателя.Комментарий КАК СТРОКА(155)) КАК Комментарий,
+	РАЗНОСТЬДАТ(Претензия.ДатаСоздания, &amp;Сегодня, ДЕНЬ) КАК ДнейПрошлоСМоментаПодачиПретензии,
+	МАКСИМУМ(10) КАК КоличествоДопустимыхДнейНаРешениеПретензии
+ИЗ
+	ВТ_Группировка КАК ВТ_Группировка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ВзаиморасчетыСКонтрагентами.Остатки КАК ВзаиморасчетыСКонтрагентамиОстатки
+		ПО ВТ_Группировка.ЗаказПокупателя = ВзаиморасчетыСКонтрагентамиОстатки.Сделка
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ВозвратТоваровОтПокупателя КАК ВозвратТоваровОтПокупателя
+		ПО ВТ_Группировка.ЗаказПокупателя = ВозвратТоваровОтПокупателя.Сделка
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.Претензия КАК Претензия
+		ПО ВТ_Группировка.НомерСайта = Претензия.НомерЗаказаССайта
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрБухгалтерии.Типовой.Остатки(, Счет = ЗНАЧЕНИЕ(ПланСчетов.Типовой.КраткосрочнаяДебиторскаяЗадолженностьПокупателейИЗаказчиков), , ) КАК ТиповойОстатки
+		ПО ВТ_Группировка.ЗаказПокупателя.Контрагент = ТиповойОстатки.Субконто1
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг) КАК Регистратор,
+			ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг).Контрагент КАК Контрагент,
+			СУММА(Типовой.Сумма) КАК Сумма,
+			ВТ_Группировка.ЗаказПокупателя КАК ЗаказПокупателя
+		ИЗ
+			ВТ_Группировка КАК ВТ_Группировка
+				ЛЕВОЕ СОЕДИНЕНИЕ РегистрБухгалтерии.Типовой КАК Типовой
+				ПО (ВТ_Группировка.ЗаказПокупателя = ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг).Сделка)
+					И (ВТ_Группировка.ЗаказПокупателя.Контрагент = ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг).Контрагент)
+		ГДЕ
+			Типовой.СчетДт = ЗНАЧЕНИЕ(ПланСчетов.Типовой.КраткосрочнаяДебиторскаяЗадолженностьПокупателейИЗаказчиков)
+		
+		СГРУППИРОВАТЬ ПО
+			ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг),
+			ВТ_Группировка.ЗаказПокупателя,
+			ВЫРАЗИТЬ(Типовой.Регистратор КАК Документ.РеализацияТоваровУслуг).Контрагент) КАК Типовой
+		ПО ВТ_Группировка.ЗаказПокупателя.Контрагент = Типовой.Контрагент
+			И ВТ_Группировка.ЗаказПокупателя = Типовой.Регистратор.Сделка
+			И ВТ_Группировка.ЗаказПокупателя = Типовой.ЗаказПокупателя
+ГДЕ
+	ВТ_Группировка.ДнейПрошло &gt; ВТ_Группировка.КоличествоДнейДоПлатежа
+	И ВзаиморасчетыСКонтрагентамиОстатки.СуммаУпрОстаток &lt;&gt; 0
+
+СГРУППИРОВАТЬ ПО
+	ВТ_Группировка.ЗаказПокупателя.Контрагент,
+	ВТ_Группировка.ЗаказПокупателя,
+	ВТ_Группировка.ГруппаКлиентов,
+	ВТ_Группировка.НомерСайта,
+	ВТ_Группировка.СтатусЗаказа,
+	ВТ_Группировка.ФактическаяДата,
+	ВТ_Группировка.ДнейПрошло - ВТ_Группировка.КоличествоДнейДоПлатежа,
+	ВТ_Группировка.ДокументОплаты,
+	ВТ_Группировка.СпособДоставки,
+	ВТ_Группировка.Перевозчик,
+	ВзаиморасчетыСКонтрагентамиОстатки.СуммаУпрОстаток,
+	ВЫРАЗИТЬ(ВТ_Группировка.ЗаказПокупателя.Комментарий КАК СТРОКА(155)),
+	РАЗНОСТЬДАТ(Претензия.ДатаСоздания, &amp;Сегодня, ДЕНЬ),
+	ВЫБОР
+		КОГДА ВТ_Группировка.ГруппаКлиентов = "OZON"
+				ИЛИ ВТ_Группировка.ГруппаКлиентов = "V-OZON"
+				ИЛИ ВТ_Группировка.ГруппаКлиентов = "Прочие клиенты"
+			ТОГДА ЕСТЬNULL(Типовой.Сумма, 0)
+		ИНАЧЕ ЕСТЬNULL(ТиповойОстатки.СуммаОстаток, 0)
+	КОНЕЦ
+
+УПОРЯДОЧИТЬ ПО
+	ФактическаяДата</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ВзаиморасчетОстаток</dataPath>
+		<expression>Сумма(ВзаиморасчетОстаток)</expression>
+		<group>ГруппаКлиентов</group>
+	</totalField>
+	<totalField>
+		<dataPath>Баланс1210</dataPath>
+		<expression>Сумма(Баланс1210)</expression>
+		<group>ГруппаКлиентов</group>
+	</totalField>
+	<totalField>
+		<dataPath>ВзаиморасчетОстаток</dataPath>
+		<expression>Сумма(ВзаиморасчетОстаток)</expression>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<totalField>
+		<dataPath>Баланс1210</dataPath>
+		<expression>Сумма(Баланс1210)</expression>
+		<group>ОбщийИтог</group>
+	</totalField>
+	<parameter>
+		<name>YANDEX</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>YANDEX</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаНачала</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата начала</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Сегодня</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Сегодня</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ТекГруппа</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Тек группа</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>35</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонтрагентИсключение</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Контрагент исключение</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ГруппаКлиентов</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Группа клиентов</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:string</v8:Type>
+			<v8:StringQualifiers>
+				<v8:Length>35</v8:Length>
+				<v8:AllowedLength>Variable</v8:AllowedLength>
+			</v8:StringQualifiers>
+		</valueType>
+		<value xsi:type="xs:string"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>СкладИсключение</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Склад исключение</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.ГруппыДоступностиСкладов</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Склады</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<template>
+		<name>Макет1</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">Контрагент</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">13.875</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">13.875</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">КонтрагентРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>Контрагент</dcsat:name>
+			<dcsat:expression>Контрагент.Наименование</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>КонтрагентРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>Контрагент</dcsat:field>
+				<dcsat:expression>Контрагент</dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет2</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">ЗаказПокупателя</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">34</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">34</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">ЗаказРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>ЗаказПокупателя</dcsat:name>
+			<dcsat:expression>Представление(ЗаказПокупателя)</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>ЗаказРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>ЗаказПокупателя</dcsat:field>
+				<dcsat:expression>ЗаказПокупателя</dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет3</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">СтатусЗаказа</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">13.75</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">13.75</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>СтатусЗаказа</dcsat:name>
+			<dcsat:expression>Представление(СтатусЗаказа)</dcsat:expression>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет4</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">ФактическаяДата</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">10.25</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">10.25</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>ФактическаяДата</dcsat:name>
+			<dcsat:expression>ФОРМАТ(ФактическаяДата, "ДЛФ=D")</dcsat:expression>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет5</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">СпособДоставки</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">23.375</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">23.375</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>СпособДоставки</dcsat:name>
+			<dcsat:expression>Представление(СпособДоставки)</dcsat:expression>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет6</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">Претензия</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">15.125</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">15.125</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">ПретензияРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>Претензия</dcsat:name>
+			<dcsat:expression>Претензия.Дата</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>ПретензияРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>Претензия</dcsat:field>
+				<dcsat:expression>ВЫБОР КОГДА НЕ Претензия ЕСТЬ NULL ТОГДА Претензия ИНАЧЕ Неопределено КОНЕЦ</dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет7</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">ВозвратТМЗ</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">15.125</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">15.125</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">ВозвратРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>ВозвратТМЗ</dcsat:name>
+			<dcsat:expression>ВозвратТМЗ.Дата</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>ВозвратРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>ВозвратТМЗ</dcsat:field>
+				<dcsat:expression>ВЫБОР КОГДА НЕ ВозвратТМЗ ЕСТЬ NULL ТОГДА ВозвратТМЗ ИНАЧЕ Неопределено КОНЕЦ</dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет8</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">НомерСайта</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">9.875</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">9.875</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">НомерРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>НомерСайта</dcsat:name>
+			<dcsat:expression>НомерСайта</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>НомерРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>ЗаказПокупателя.ДокументОснование</dcsat:field>
+				<dcsat:expression>ЗаказПокупателя.ДокументОснование </dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<template>
+		<name>Макет9</name>
+		<template xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:AreaTemplate">
+			<dcsat:item xsi:type="dcsat:TableRow">
+				<dcsat:tableCell>
+					<dcsat:item xsi:type="dcsat:Field">
+						<dcsat:value xsi:type="dcscor:Parameter">Комментарий</dcsat:value>
+					</dcsat:item>
+					<dcsat:appearance>
+						<dcscor:item>
+							<dcscor:parameter>Размещение</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:DataCompositionTextPlacementType">Cut</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МинимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">51.625</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>МаксимальнаяШирина</dcscor:parameter>
+							<dcscor:value xsi:type="xs:decimal">51.625</dcscor:value>
+						</dcscor:item>
+						<dcscor:item>
+							<dcscor:parameter>Расшифровка</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:Parameter">ПретензияРасшифровка</dcscor:value>
+						</dcscor:item>
+					</dcsat:appearance>
+				</dcsat:tableCell>
+			</dcsat:item>
+		</template>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:ExpressionAreaTemplateParameter">
+			<dcsat:name>Комментарий</dcsat:name>
+			<dcsat:expression>"     " + Комментарий</dcsat:expression>
+		</parameter>
+		<parameter xmlns:dcsat="http://v8.1c.ru/8.1/data-composition-system/area-template" xsi:type="dcsat:DetailsAreaTemplateParameter">
+			<dcsat:name>ПретензияРасшифровка</dcsat:name>
+			<dcsat:fieldExpression>
+				<dcsat:field>Комментарий</dcsat:field>
+				<dcsat:expression>Комментарий</dcsat:expression>
+			</dcsat:fieldExpression>
+			<dcsat:mainAction>OpenValue</dcsat:mainAction>
+		</parameter>
+	</template>
+	<fieldTemplate>
+		<field>Контрагент</field>
+		<template>Макет1</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>ЗаказПокупателя</field>
+		<template>Макет2</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>СтатусЗаказа</field>
+		<template>Макет3</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>ФактическаяДата</field>
+		<template>Макет4</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>СпособДоставки</field>
+		<template>Макет5</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>Претензия</field>
+		<template>Макет6</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>ВозвратТМЗ</field>
+		<template>Макет7</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>НомерСайта</field>
+		<template>Макет8</template>
+	</fieldTemplate>
+	<fieldTemplate>
+		<field>Комментарий</field>
+		<template>Макет9</template>
+	</fieldTemplate>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Контрагент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ГруппаКлиентов</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЗаказПокупателя</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НомерСайта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтатусЗаказа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ФактическаяДата</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ДнейПросрочкиПлатежа</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СпособДоставки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Перевозчик</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Претензия</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВозвратТМЗ</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ВзаиморасчетОстаток</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Баланс1210</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Баланс 1210</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Комментарий</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ФактическаяДата</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Претензия</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ДнейПрошлоСМоментаПодачиПретензии</dcsset:left>
+							<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:Field">КоличествоДопустимыхДнейНаРешениеПретензии</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ЦветФона</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:Color">style:NegativeTextColor</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>ГруппаКлиентов</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

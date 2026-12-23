@@ -1,0 +1,584 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Table name="СписокРегистрацииЗаявок" id="1">
+			<CommandBarLocation>None</CommandBarLocation>
+			<DefaultItem>true</DefaultItem>
+			<SelectionMode>SingleRow</SelectionMode>
+			<UseAlternationRowColor>true</UseAlternationRowColor>
+			<InitialListView>End</InitialListView>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список регистрации заявок</v8:content>
+				</v8:item>
+			</Title>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>true</AutoRefresh>
+			<AutoRefreshPeriod>5</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокРегистрацииЗаявокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокРегистрацииЗаявокКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокРегистрацииЗаявокРасширеннаяПодсказка" id="4"/>
+			<SearchStringAddition name="СписокРегистрацииЗаявокСтрокаПоиска" id="265">
+				<AdditionSource>
+					<Item>СписокРегистрацииЗаявок</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокРегистрацииЗаявокСтрокаПоискаКонтекстноеМеню" id="266"/>
+				<ExtendedTooltip name="СписокРегистрацииЗаявокСтрокаПоискаРасширеннаяПодсказка" id="267"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокРегистрацииЗаявокСостояниеПросмотра" id="268">
+				<AdditionSource>
+					<Item>СписокРегистрацииЗаявок</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокРегистрацииЗаявокСостояниеПросмотраКонтекстноеМеню" id="269"/>
+				<ExtendedTooltip name="СписокРегистрацииЗаявокСостояниеПросмотраРасширеннаяПодсказка" id="270"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокРегистрацииЗаявокУправлениеПоиском" id="271">
+				<AdditionSource>
+					<Item>СписокРегистрацииЗаявок</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокРегистрацииЗаявокУправлениеПоискомКонтекстноеМеню" id="272"/>
+				<ExtendedTooltip name="СписокРегистрацииЗаявокУправлениеПоискомРасширеннаяПодсказка" id="273"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<PictureField name="ИндексКартинки1" id="262">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ValuesPicture>
+						<xr:Ref>CommonPicture.ВсеВидыКружков</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</ValuesPicture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="ИндексКартинки1КонтекстноеМеню" id="263"/>
+					<ExtendedTooltip name="ИндексКартинки1РасширеннаяПодсказка" id="264"/>
+				</PictureField>
+				<InputField name="ЗаданиеВыполнено" id="64">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выполнено ?</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаданиеВыполненоКонтекстноеМеню" id="65"/>
+					<ExtendedTooltip name="ЗаданиеВыполненоРасширеннаяПодсказка" id="66"/>
+				</InputField>
+				<LabelField name="Дата" id="22">
+					<ContextMenu name="ДатаКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="24"/>
+				</LabelField>
+				<PictureField name="ИндексКартинки" id="124">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content> </v8:content>
+						</v8:item>
+					</Title>
+					<ValuesPicture>
+						<xr:Ref>CommonPicture.ВсеВидыКружков</xr:Ref>
+						<xr:LoadTransparent>true</xr:LoadTransparent>
+					</ValuesPicture>
+					<FileDragMode>AsFile</FileDragMode>
+					<ContextMenu name="ИндексКартинкиКонтекстноеМеню" id="125"/>
+					<ExtendedTooltip name="ИндексКартинкиРасширеннаяПодсказка" id="126"/>
+				</PictureField>
+				<LabelField name="СтатусЗадания" id="223">
+					<ContextMenu name="СтатусЗаданияКонтекстноеМеню" id="224"/>
+					<ExtendedTooltip name="СтатусЗаданияРасширеннаяПодсказка" id="225"/>
+				</LabelField>
+				<LabelField name="Номер" id="28">
+					<ContextMenu name="НомерКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="30"/>
+				</LabelField>
+				<LabelField name="Задание" id="61">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование задания</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ЗаданиеКонтекстноеМеню" id="62"/>
+					<ExtendedTooltip name="ЗаданиеРасширеннаяПодсказка" id="63"/>
+				</LabelField>
+				<LabelField name="ТипЗадания" id="229">
+					<ContextMenu name="ТипЗаданияКонтекстноеМеню" id="230"/>
+					<ExtendedTooltip name="ТипЗаданияРасширеннаяПодсказка" id="231"/>
+				</LabelField>
+				<LabelField name="ТипЗаявки" id="232">
+					<ContextMenu name="ТипЗаявкиКонтекстноеМеню" id="233"/>
+					<ExtendedTooltip name="ТипЗаявкиРасширеннаяПодсказка" id="234"/>
+				</LabelField>
+				<LabelField name="СтатусЗадания1" id="226">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарии к статусу</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СтатусЗадания1КонтекстноеМеню" id="227"/>
+					<ExtendedTooltip name="СтатусЗадания1РасширеннаяПодсказка" id="228"/>
+				</LabelField>
+				<LabelField name="ПриоритетЗадания" id="193">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приоритет</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПриоритетЗаданияКонтекстноеМеню" id="194"/>
+					<ExtendedTooltip name="ПриоритетЗаданияРасширеннаяПодсказка" id="195"/>
+				</LabelField>
+				<CheckBoxField name="ПометкаУдаления" id="25">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПометкаУдаленияКонтекстноеМеню" id="26"/>
+					<ExtendedTooltip name="ПометкаУдаленияРасширеннаяПодсказка" id="27"/>
+				</CheckBoxField>
+				<CheckBoxField name="Проведен" id="31">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПроведенКонтекстноеМеню" id="32"/>
+					<ExtendedTooltip name="ПроведенРасширеннаяПодсказка" id="33"/>
+				</CheckBoxField>
+				<LabelField name="БазыДанных" id="43">
+					<ContextMenu name="БазыДанныхКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="БазыДанныхРасширеннаяПодсказка" id="45"/>
+				</LabelField>
+				<LabelField name="ДатаЗавершения" id="46">
+					<ContextMenu name="ДатаЗавершенияКонтекстноеМеню" id="47"/>
+					<ExtendedTooltip name="ДатаЗавершенияРасширеннаяПодсказка" id="48"/>
+				</LabelField>
+				<LabelField name="ДатаИсполнения" id="49">
+					<ContextMenu name="ДатаИсполненияКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ДатаИсполненияРасширеннаяПодсказка" id="51"/>
+				</LabelField>
+				<LabelField name="ДатаНачала" id="52">
+					<ContextMenu name="ДатаНачалаКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="ДатаНачалаРасширеннаяПодсказка" id="54"/>
+				</LabelField>
+				<LabelField name="ДатаПланируемая" id="55">
+					<ContextMenu name="ДатаПланируемаяКонтекстноеМеню" id="56"/>
+					<ExtendedTooltip name="ДатаПланируемаяРасширеннаяПодсказка" id="57"/>
+				</LabelField>
+				<LabelField name="ДетальноеОписаниеЗадания" id="58">
+					<ContextMenu name="ДетальноеОписаниеЗаданияКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="ДетальноеОписаниеЗаданияРасширеннаяПодсказка" id="60"/>
+				</LabelField>
+				<LabelField name="ЗТМЦ1С" id="67">
+					<ContextMenu name="ЗТМЦ1СКонтекстноеМеню" id="68"/>
+					<ExtendedTooltip name="ЗТМЦ1СРасширеннаяПодсказка" id="69"/>
+				</LabelField>
+				<CheckBoxField name="ЗТМЦВнутреннийНомер" id="70">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦВнутреннийНомерКонтекстноеМеню" id="71"/>
+					<ExtendedTooltip name="ЗТМЦВнутреннийНомерРасширеннаяПодсказка" id="72"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗТМЦГородскойНомер" id="73">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦГородскойНомерКонтекстноеМеню" id="74"/>
+					<ExtendedTooltip name="ЗТМЦГородскойНомерРасширеннаяПодсказка" id="75"/>
+				</CheckBoxField>
+				<LabelField name="ЗТМЦДата" id="76">
+					<ContextMenu name="ЗТМЦДатаКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ЗТМЦДатаРасширеннаяПодсказка" id="78"/>
+				</LabelField>
+				<LabelField name="ЗТМЦИнтернет" id="79">
+					<ContextMenu name="ЗТМЦИнтернетКонтекстноеМеню" id="80"/>
+					<ExtendedTooltip name="ЗТМЦИнтернетРасширеннаяПодсказка" id="81"/>
+				</LabelField>
+				<CheckBoxField name="ЗТМЦКомпьютер" id="82">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦКомпьютерКонтекстноеМеню" id="83"/>
+					<ExtendedTooltip name="ЗТМЦКомпьютерРасширеннаяПодсказка" id="84"/>
+				</CheckBoxField>
+				<LabelField name="ЗТМЦКорпПочта" id="85">
+					<ContextMenu name="ЗТМЦКорпПочтаКонтекстноеМеню" id="86"/>
+					<ExtendedTooltip name="ЗТМЦКорпПочтаРасширеннаяПодсказка" id="87"/>
+				</LabelField>
+				<CheckBoxField name="ЗТМЦМежгород" id="88">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦМежгородКонтекстноеМеню" id="89"/>
+					<ExtendedTooltip name="ЗТМЦМежгородРасширеннаяПодсказка" id="90"/>
+				</CheckBoxField>
+				<LabelField name="ЗТМЦОбоснование" id="91">
+					<ContextMenu name="ЗТМЦОбоснованиеКонтекстноеМеню" id="92"/>
+					<ExtendedTooltip name="ЗТМЦОбоснованиеРасширеннаяПодсказка" id="93"/>
+				</LabelField>
+				<LabelField name="ЗТМЦОтдел" id="94">
+					<ContextMenu name="ЗТМЦОтделКонтекстноеМеню" id="95"/>
+					<ExtendedTooltip name="ЗТМЦОтделРасширеннаяПодсказка" id="96"/>
+				</LabelField>
+				<LabelField name="ЗТМЦПочта" id="97">
+					<ContextMenu name="ЗТМЦПочтаКонтекстноеМеню" id="98"/>
+					<ExtendedTooltip name="ЗТМЦПочтаРасширеннаяПодсказка" id="99"/>
+				</LabelField>
+				<LabelField name="ЗТМЦПредРабочееМесто" id="100">
+					<ContextMenu name="ЗТМЦПредРабочееМестоКонтекстноеМеню" id="101"/>
+					<ExtendedTooltip name="ЗТМЦПредРабочееМестоРасширеннаяПодсказка" id="102"/>
+				</LabelField>
+				<CheckBoxField name="ЗТМЦПринтер" id="103">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦПринтерКонтекстноеМеню" id="104"/>
+					<ExtendedTooltip name="ЗТМЦПринтерРасширеннаяПодсказка" id="105"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗТМЦРабочееМестоНовое" id="106">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦРабочееМестоНовоеКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ЗТМЦРабочееМестоНовоеРасширеннаяПодсказка" id="108"/>
+				</CheckBoxField>
+				<LabelField name="ЗТМЦСетевыеРесурсы" id="109">
+					<ContextMenu name="ЗТМЦСетевыеРесурсыКонтекстноеМеню" id="110"/>
+					<ExtendedTooltip name="ЗТМЦСетевыеРесурсыРасширеннаяПодсказка" id="111"/>
+				</LabelField>
+				<CheckBoxField name="ЗТМЦСканер" id="112">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦСканерКонтекстноеМеню" id="113"/>
+					<ExtendedTooltip name="ЗТМЦСканерРасширеннаяПодсказка" id="114"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗТМЦТелефон" id="115">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦТелефонКонтекстноеМеню" id="116"/>
+					<ExtendedTooltip name="ЗТМЦТелефонРасширеннаяПодсказка" id="117"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗТМЦФакс" id="118">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗТМЦФаксКонтекстноеМеню" id="119"/>
+					<ExtendedTooltip name="ЗТМЦФаксРасширеннаяПодсказка" id="120"/>
+				</CheckBoxField>
+				<LabelField name="ЗТМЦФИО" id="121">
+					<ContextMenu name="ЗТМЦФИОКонтекстноеМеню" id="122"/>
+					<ExtendedTooltip name="ЗТМЦФИОРасширеннаяПодсказка" id="123"/>
+				</LabelField>
+				<LabelField name="Исполнитель" id="127">
+					<ContextMenu name="ИсполнительКонтекстноеМеню" id="128"/>
+					<ExtendedTooltip name="ИсполнительРасширеннаяПодсказка" id="129"/>
+				</LabelField>
+				<LabelField name="АвторЗадания" id="40">
+					<ContextMenu name="АвторЗаданияКонтекстноеМеню" id="41"/>
+					<ExtendedTooltip name="АвторЗаданияРасширеннаяПодсказка" id="42"/>
+				</LabelField>
+				<LabelField name="ИсполнитьДо" id="130">
+					<ContextMenu name="ИсполнитьДоКонтекстноеМеню" id="131"/>
+					<ExtendedTooltip name="ИсполнитьДоРасширеннаяПодсказка" id="132"/>
+				</LabelField>
+				<LabelField name="КомментарииЗаказчика" id="133">
+					<ContextMenu name="КомментарииЗаказчикаКонтекстноеМеню" id="134"/>
+					<ExtendedTooltip name="КомментарииЗаказчикаРасширеннаяПодсказка" id="135"/>
+				</LabelField>
+				<LabelField name="КомментарииЗаказчика1" id="136">
+					<ContextMenu name="КомментарииЗаказчика1КонтекстноеМеню" id="137"/>
+					<ExtendedTooltip name="КомментарииЗаказчика1РасширеннаяПодсказка" id="138"/>
+				</LabelField>
+				<LabelField name="Логин1С" id="139">
+					<ContextMenu name="Логин1СКонтекстноеМеню" id="140"/>
+					<ExtendedTooltip name="Логин1СРасширеннаяПодсказка" id="141"/>
+				</LabelField>
+				<LabelField name="ЛогинWindows" id="142">
+					<ContextMenu name="ЛогинWindowsКонтекстноеМеню" id="143"/>
+					<ExtendedTooltip name="ЛогинWindowsРасширеннаяПодсказка" id="144"/>
+				</LabelField>
+				<LabelField name="ЛогинПочта" id="145">
+					<ContextMenu name="ЛогинПочтаКонтекстноеМеню" id="146"/>
+					<ExtendedTooltip name="ЛогинПочтаРасширеннаяПодсказка" id="147"/>
+				</LabelField>
+				<LabelField name="ОрганизацияПользователя" id="148">
+					<ContextMenu name="ОрганизацияПользователяКонтекстноеМеню" id="149"/>
+					<ExtendedTooltip name="ОрганизацияПользователяРасширеннаяПодсказка" id="150"/>
+				</LabelField>
+				<LabelField name="ОценкаСпециалистов" id="151">
+					<ContextMenu name="ОценкаСпециалистовКонтекстноеМеню" id="152"/>
+					<ExtendedTooltip name="ОценкаСпециалистовРасширеннаяПодсказка" id="153"/>
+				</LabelField>
+				<LabelField name="Пароль1С" id="154">
+					<ContextMenu name="Пароль1СКонтекстноеМеню" id="155"/>
+					<ExtendedTooltip name="Пароль1СРасширеннаяПодсказка" id="156"/>
+				</LabelField>
+				<LabelField name="ПарольWindows" id="157">
+					<ContextMenu name="ПарольWindowsКонтекстноеМеню" id="158"/>
+					<ExtendedTooltip name="ПарольWindowsРасширеннаяПодсказка" id="159"/>
+				</LabelField>
+				<LabelField name="ПарольПочта" id="160">
+					<ContextMenu name="ПарольПочтаКонтекстноеМеню" id="161"/>
+					<ExtendedTooltip name="ПарольПочтаРасширеннаяПодсказка" id="162"/>
+				</LabelField>
+				<LabelField name="ПодписьГлавныйБухгалтер" id="163">
+					<ContextMenu name="ПодписьГлавныйБухгалтерКонтекстноеМеню" id="164"/>
+					<ExtendedTooltip name="ПодписьГлавныйБухгалтерРасширеннаяПодсказка" id="165"/>
+				</LabelField>
+				<LabelField name="ПодписьДиректор" id="166">
+					<ContextMenu name="ПодписьДиректорКонтекстноеМеню" id="167"/>
+					<ExtendedTooltip name="ПодписьДиректорРасширеннаяПодсказка" id="168"/>
+				</LabelField>
+				<LabelField name="ПодписьНачальникОтдела" id="169">
+					<ContextMenu name="ПодписьНачальникОтделаКонтекстноеМеню" id="170"/>
+					<ExtendedTooltip name="ПодписьНачальникОтделаРасширеннаяПодсказка" id="171"/>
+				</LabelField>
+				<LabelField name="ПодписьНачальникОтделаИТ" id="172">
+					<ContextMenu name="ПодписьНачальникОтделаИТКонтекстноеМеню" id="173"/>
+					<ExtendedTooltip name="ПодписьНачальникОтделаИТРасширеннаяПодсказка" id="174"/>
+				</LabelField>
+				<CheckBoxField name="Почта2" id="175">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="Почта2КонтекстноеМеню" id="176"/>
+					<ExtendedTooltip name="Почта2РасширеннаяПодсказка" id="177"/>
+				</CheckBoxField>
+				<CheckBoxField name="Почта3" id="178">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="Почта3КонтекстноеМеню" id="179"/>
+					<ExtendedTooltip name="Почта3РасширеннаяПодсказка" id="180"/>
+				</CheckBoxField>
+				<CheckBoxField name="Почта4" id="181">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="Почта4КонтекстноеМеню" id="182"/>
+					<ExtendedTooltip name="Почта4РасширеннаяПодсказка" id="183"/>
+				</CheckBoxField>
+				<CheckBoxField name="Почта5" id="184">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="Почта5КонтекстноеМеню" id="185"/>
+					<ExtendedTooltip name="Почта5РасширеннаяПодсказка" id="186"/>
+				</CheckBoxField>
+				<CheckBoxField name="Почта6" id="187">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="Почта6КонтекстноеМеню" id="188"/>
+					<ExtendedTooltip name="Почта6РасширеннаяПодсказка" id="189"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПочтаНачальникуИТ" id="190">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПочтаНачальникуИТКонтекстноеМеню" id="191"/>
+					<ExtendedTooltip name="ПочтаНачальникуИТРасширеннаяПодсказка" id="192"/>
+				</CheckBoxField>
+				<LabelField name="Причина" id="196">
+					<ContextMenu name="ПричинаКонтекстноеМеню" id="197"/>
+					<ExtendedTooltip name="ПричинаРасширеннаяПодсказка" id="198"/>
+				</LabelField>
+				<CheckBoxField name="СогласованиеГлавБух" id="199">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СогласованиеГлавБухКонтекстноеМеню" id="200"/>
+					<ExtendedTooltip name="СогласованиеГлавБухРасширеннаяПодсказка" id="201"/>
+				</CheckBoxField>
+				<CheckBoxField name="СогласованиеДиректор" id="202">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СогласованиеДиректорКонтекстноеМеню" id="203"/>
+					<ExtendedTooltip name="СогласованиеДиректорРасширеннаяПодсказка" id="204"/>
+				</CheckBoxField>
+				<CheckBoxField name="СогласованиеНачИТОтдела" id="205">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СогласованиеНачИТОтделаКонтекстноеМеню" id="206"/>
+					<ExtendedTooltip name="СогласованиеНачИТОтделаРасширеннаяПодсказка" id="207"/>
+				</CheckBoxField>
+				<CheckBoxField name="СогласованиеНачОтдела" id="208">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СогласованиеНачОтделаКонтекстноеМеню" id="209"/>
+					<ExtendedTooltip name="СогласованиеНачОтделаРасширеннаяПодсказка" id="210"/>
+				</CheckBoxField>
+				<LabelField name="СогласоватьГлавныйБухгалтер" id="211">
+					<ContextMenu name="СогласоватьГлавныйБухгалтерКонтекстноеМеню" id="212"/>
+					<ExtendedTooltip name="СогласоватьГлавныйБухгалтерРасширеннаяПодсказка" id="213"/>
+				</LabelField>
+				<LabelField name="СогласоватьДиректор" id="214">
+					<ContextMenu name="СогласоватьДиректорКонтекстноеМеню" id="215"/>
+					<ExtendedTooltip name="СогласоватьДиректорРасширеннаяПодсказка" id="216"/>
+				</LabelField>
+				<LabelField name="СогласоватьНачальникОтдела" id="217">
+					<ContextMenu name="СогласоватьНачальникОтделаКонтекстноеМеню" id="218"/>
+					<ExtendedTooltip name="СогласоватьНачальникОтделаРасширеннаяПодсказка" id="219"/>
+				</LabelField>
+				<LabelField name="СогласоватьНачальникОтделаИТ" id="220">
+					<ContextMenu name="СогласоватьНачальникОтделаИТКонтекстноеМеню" id="221"/>
+					<ExtendedTooltip name="СогласоватьНачальникОтделаИТРасширеннаяПодсказка" id="222"/>
+				</LabelField>
+				<CheckBoxField name="ТМЗЭск" id="235">
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ТМЗЭскКонтекстноеМеню" id="236"/>
+					<ExtendedTooltip name="ТМЗЭскРасширеннаяПодсказка" id="237"/>
+				</CheckBoxField>
+				<LabelField name="УтвердилГлавныйБухгалтер" id="238">
+					<ContextMenu name="УтвердилГлавныйБухгалтерКонтекстноеМеню" id="239"/>
+					<ExtendedTooltip name="УтвердилГлавныйБухгалтерРасширеннаяПодсказка" id="240"/>
+				</LabelField>
+				<LabelField name="УтвердилДиректор" id="241">
+					<ContextMenu name="УтвердилДиректорКонтекстноеМеню" id="242"/>
+					<ExtendedTooltip name="УтвердилДиректорРасширеннаяПодсказка" id="243"/>
+				</LabelField>
+				<LabelField name="УтвердилНачальникОтдела" id="244">
+					<ContextMenu name="УтвердилНачальникОтделаКонтекстноеМеню" id="245"/>
+					<ExtendedTooltip name="УтвердилНачальникОтделаРасширеннаяПодсказка" id="246"/>
+				</LabelField>
+				<LabelField name="УтвердилНачальникОтделаИТ" id="247">
+					<ContextMenu name="УтвердилНачальникОтделаИТКонтекстноеМеню" id="248"/>
+					<ExtendedTooltip name="УтвердилНачальникОтделаИТРасширеннаяПодсказка" id="249"/>
+				</LabelField>
+				<LabelField name="ЧистоеВремяРаботы" id="250">
+					<ContextMenu name="ЧистоеВремяРаботыКонтекстноеМеню" id="251"/>
+					<ExtendedTooltip name="ЧистоеВремяРаботыРасширеннаяПодсказка" id="252"/>
+				</LabelField>
+				<LabelField name="ЧистоеВремяРаботыМин" id="253">
+					<ContextMenu name="ЧистоеВремяРаботыМинКонтекстноеМеню" id="254"/>
+					<ExtendedTooltip name="ЧистоеВремяРаботыМинРасширеннаяПодсказка" id="255"/>
+				</LabelField>
+				<LabelField name="ЧтоСделано" id="256">
+					<ContextMenu name="ЧтоСделаноКонтекстноеМеню" id="257"/>
+					<ExtendedTooltip name="ЧтоСделаноРасширеннаяПодсказка" id="258"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>Список.DefaultPicture</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрацияЗаявок.Ссылка,
+	РегистрацияЗаявок.Номер,
+	РегистрацияЗаявок.Дата,
+	РегистрацияЗаявок.АвторДокумента,
+	РегистрацияЗаявок.АвторЗадания,
+	ВЫБОР
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Выполнено)
+			ТОГДА 1
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.ВРаботе)
+			ТОГДА 0
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.НеНачата)
+			ТОГДА 3
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.ПринятоКИсполнению)
+			ТОГДА 2
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Отменена)
+			ТОГДА 4
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Отложено)
+			ТОГДА 6
+		ИНАЧЕ 6
+	КОНЕЦ КАК ИндексКартинки,
+	РегистрацияЗаявок.СтатусЗадания,
+	РегистрацияЗаявок.АвторЗадания КАК АвторЗадания1,
+	РегистрацияЗаявок.ЗаданиеВыполнено,
+	ВЫБОР
+		КОГДА РегистрацияЗаявок.ЗаданиеВыполнено = ИСТИНА
+			ТОГДА 5
+		КОГДА РегистрацияЗаявок.ЗаданиеВыполнено = ЛОЖЬ
+			ТОГДА 2
+	КОНЕЦ КАК ИндексКартинки1,
+	Приоритеты.ПриоритетЗадания,
+	РегистрацияЗаявок.ТипЗадания,
+	РегистрацияЗаявок.ТипЗаявки,
+	РегистрацияЗаявок.Исполнитель,
+	РегистрацияЗаявок.Задание,
+	РегистрацияЗаявок.СтатусЗадания1,
+	РегистрацияЗаявок.ПриоритетЗадания КАК ПриоритетЗадания1
+ИЗ
+	(ВЫБРАТЬ
+		НастройкиПользователей.Значение КАК Организация
+	ИЗ
+		РегистрСведений.НастройкиПользователей КАК НастройкиПользователей
+	ГДЕ
+		НастройкиПользователей.Пользователь = &amp;Пользователь
+		И НастройкиПользователей.Настройка = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НастройкиПользователей.ОрганизацияПользователя)) КАК ВложенныйЗапрос
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.РегистрацияЗаявок КАК РегистрацияЗаявок
+			ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.Приоритеты КАК Приоритеты
+			ПО (Приоритеты.Объект = РегистрацияЗаявок.Ссылка)
+		ПО ВложенныйЗапрос.Организация = РегистрацияЗаявок.ОрганизацияПользователя</QueryText>
+				<MainTable>Document.РегистрацияЗаявок</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="Реквизит1" id="2">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	РегистрацияЗаявок.Номер,
+	РегистрацияЗаявок.Дата,
+	РегистрацияЗаявок.Ссылка,
+	РегистрацияЗаявок.ЗаданиеВыполнено,
+	ВЫБОР
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Выполнено)
+			ТОГДА 5
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.ВРаботе)
+			ТОГДА 3
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.НеНачата)
+			ТОГДА 4
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.ПринятоКИсполнению)
+			ТОГДА 2
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Отменена)
+			ТОГДА 6
+		КОГДА РегистрацияЗаявок.СтатусЗадания = ЗНАЧЕНИЕ(Перечисление.СтатусЗадания.Отложено)
+			ТОГДА 0
+		ИНАЧЕ 0
+	КОНЕЦ КАК ИндексКартинки,
+	РегистрацияЗаявок.СтатусЗадания,
+	РегистрацияЗаявок.АвторДокумента,
+	РегистрацияЗаявок.АвторЗадания
+ИЗ
+	Документ.РегистрацияЗаявок КАК РегистрацияЗаявок</QueryText>
+				<MainTable>Document.РегистрацияЗаявок</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+</Form>

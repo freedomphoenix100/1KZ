@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИнформационнаяБаза</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Налогоплательщик</dataPath>
+			<field>Налогоплательщик</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодВзаиморасчетов</dataPath>
+			<field>ПериодВзаиморасчетов</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Месяц</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктурнаяЕдиница</dataPath>
+			<field>СтруктурнаяЕдиница</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Физлицо</dataPath>
+			<field>Физлицо</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Физическое лицо</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Выплачено</dataPath>
+			<field>Выплачено</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Задепонировано</dataPath>
+			<field>Задепонировано</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Начислено</dataPath>
+			<field>Начислено</field>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СальдоКонечное</dataPath>
+			<field>СальдоКонечное</field>
+			<role>
+				<dcscom:balance>true</dcscom:balance>
+				<dcscom:balanceGroupName>Сальдо</dcscom:balanceGroupName>
+				<dcscom:balanceType>ClosingBalance</dcscom:balanceType>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СальдоНачальное</dataPath>
+			<field>СальдоНачальное</field>
+			<role>
+				<dcscom:balance>true</dcscom:balance>
+				<dcscom:balanceGroupName>Сальдо</dcscom:balanceGroupName>
+				<dcscom:balanceType>OpeningBalance</dcscom:balanceType>
+			</role>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>КонечныйОстатокПоФизЛицу</dataPath>
+			<field>КонечныйОстатокПоФизЛицу</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Общее конечное сальдо по сотруднику</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧДЦ=2</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИнформационнаяБаза</dataSource>
+		<query>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток КАК СальдоНачальное,
+	ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовПриход КАК Начислено,
+	ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовРасход КАК Выплачено,
+	ВзаиморасчетыСРаботникамиОрганизаций.СуммаДепонентовПриход КАК Задепонировано,
+	ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток КАК СальдоКонечное,
+	ЗадолженностьПоФизЛицу.КонечныйОстатокПоФизЛицу,
+	ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница,
+	ВзаиморасчетыСРаботникамиОрганизаций.Организация,
+	ВзаиморасчетыСРаботникамиОрганизаций.Физлицо,
+	ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик,
+	ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов
+ИЗ
+	(ВЫБРАТЬ
+		ВзаиморасчетыСРаботникамиОрганизаций.Физлицо КАК Физлицо,
+		ВзаиморасчетыСРаботникамиОрганизаций.Организация КАК Организация,
+		ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница КАК СтруктурнаяЕдиница,
+		ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик КАК Налогоплательщик,
+		ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов КАК ПериодВзаиморасчетов,
+		СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток) КАК СуммаВзаиморасчетовНачальныйОстаток,
+		СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовПриход) КАК СуммаВзаиморасчетовПриход,
+		СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовРасход) КАК СуммаВзаиморасчетовРасход,
+		СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаДепонентовПриход) КАК СуммаДепонентовПриход,
+		СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток) КАК СуммаВзаиморасчетовКонечныйОстаток
+	ИЗ
+		(ВЫБРАТЬ
+			ВзаиморасчетыСРаботникамиОрганизаций.Физлицо КАК Физлицо,
+			ВзаиморасчетыСРаботникамиОрганизаций.Организация КАК Организация,
+			ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница КАК СтруктурнаяЕдиница,
+			ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик КАК Налогоплательщик,
+			ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов КАК ПериодВзаиморасчетов,
+			СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток) КАК СуммаВзаиморасчетовНачальныйОстаток,
+			СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовПриход) КАК СуммаВзаиморасчетовПриход,
+			СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовРасход) КАК СуммаВзаиморасчетовРасход,
+			0 КАК СуммаДепонентовПриход,
+			СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток) КАК СуммаВзаиморасчетовКонечныйОстаток
+		ИЗ
+			РегистрНакопления.ВзаиморасчетыСРаботникамиОрганизаций.ОстаткиИОбороты(&amp;ДатаНач, &amp;ДатаКон, , , ) КАК ВзаиморасчетыСРаботникамиОрганизаций
+		
+		СГРУППИРОВАТЬ ПО
+			ВзаиморасчетыСРаботникамиОрганизаций.Физлицо,
+			ВзаиморасчетыСРаботникамиОрганизаций.Организация,
+			ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница,
+			ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик,
+			ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов
+		
+		ОБЪЕДИНИТЬ ВСЕ
+		
+		ВЫБРАТЬ
+			ВзаиморасчетыСДепонентамиОрганизаций.Физлицо,
+			ВзаиморасчетыСДепонентамиОрганизаций.Организация,
+			ВзаиморасчетыСДепонентамиОрганизаций.СтруктурнаяЕдиница,
+			ВзаиморасчетыСДепонентамиОрганизаций.Налогоплательщик,
+			ВзаиморасчетыСДепонентамиОрганизаций.ПериодВзаиморасчетов,
+			СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток),
+			0,
+			СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовРасход - ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовПриход),
+			СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовПриход),
+			СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток)
+		ИЗ
+			РегистрНакопления.ВзаиморасчетыСДепонентамиОрганизаций.ОстаткиИОбороты(&amp;ДатаНач, &amp;ДатаКон, , , ) КАК ВзаиморасчетыСДепонентамиОрганизаций
+		
+		СГРУППИРОВАТЬ ПО
+			ВзаиморасчетыСДепонентамиОрганизаций.Физлицо,
+			ВзаиморасчетыСДепонентамиОрганизаций.Организация,
+			ВзаиморасчетыСДепонентамиОрганизаций.СтруктурнаяЕдиница,
+			ВзаиморасчетыСДепонентамиОрганизаций.Налогоплательщик,
+			ВзаиморасчетыСДепонентамиОрганизаций.ПериодВзаиморасчетов) КАК ВзаиморасчетыСРаботникамиОрганизаций
+	
+	СГРУППИРОВАТЬ ПО
+		ВзаиморасчетыСРаботникамиОрганизаций.Физлицо,
+		ВзаиморасчетыСРаботникамиОрганизаций.Организация,
+		ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница,
+		ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик,
+		ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов) КАК ВзаиморасчетыСРаботникамиОрганизаций
+		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
+			Взаиморасчеты.Организация КАК Организация,
+			Взаиморасчеты.Физлицо КАК Физлицо,
+			СУММА(Взаиморасчеты.СуммаВзаиморасчетовКонечныйОстаток) КАК КонечныйОстатокПоФизЛицу
+		ИЗ
+			(ВЫБРАТЬ
+				ВзаиморасчетыСРаботникамиОрганизаций.Физлицо КАК Физлицо,
+				ВзаиморасчетыСРаботникамиОрганизаций.Организация КАК Организация,
+				ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница КАК СтруктурнаяЕдиница,
+				ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик КАК Налогоплательщик,
+				ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов КАК ПериодВзаиморасчетов,
+				СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток) КАК СуммаВзаиморасчетовНачальныйОстаток,
+				СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовПриход) КАК СуммаВзаиморасчетовПриход,
+				СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовРасход) КАК СуммаВзаиморасчетовРасход,
+				0 КАК СуммаДепонентовПриход,
+				СУММА(ВзаиморасчетыСРаботникамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток) КАК СуммаВзаиморасчетовКонечныйОстаток
+			ИЗ
+				РегистрНакопления.ВзаиморасчетыСРаботникамиОрганизаций.ОстаткиИОбороты(&amp;ДатаНач, &amp;ДатаКон, , , ) КАК ВзаиморасчетыСРаботникамиОрганизаций
+			
+			СГРУППИРОВАТЬ ПО
+				ВзаиморасчетыСРаботникамиОрганизаций.Физлицо,
+				ВзаиморасчетыСРаботникамиОрганизаций.Организация,
+				ВзаиморасчетыСРаботникамиОрганизаций.СтруктурнаяЕдиница,
+				ВзаиморасчетыСРаботникамиОрганизаций.Налогоплательщик,
+				ВзаиморасчетыСРаботникамиОрганизаций.ПериодВзаиморасчетов
+			
+			ОБЪЕДИНИТЬ ВСЕ
+			
+			ВЫБРАТЬ
+				ВзаиморасчетыСДепонентамиОрганизаций.Физлицо,
+				ВзаиморасчетыСДепонентамиОрганизаций.Организация,
+				ВзаиморасчетыСДепонентамиОрганизаций.СтруктурнаяЕдиница,
+				ВзаиморасчетыСДепонентамиОрганизаций.Налогоплательщик,
+				ВзаиморасчетыСДепонентамиОрганизаций.ПериодВзаиморасчетов,
+				СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовНачальныйОстаток),
+				0,
+				СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовРасход - ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовПриход),
+				СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовПриход),
+				СУММА(ВзаиморасчетыСДепонентамиОрганизаций.СуммаВзаиморасчетовКонечныйОстаток)
+			ИЗ
+				РегистрНакопления.ВзаиморасчетыСДепонентамиОрганизаций.ОстаткиИОбороты(&amp;ДатаНач, &amp;ДатаКон, , , ) КАК ВзаиморасчетыСДепонентамиОрганизаций
+			
+			СГРУППИРОВАТЬ ПО
+				ВзаиморасчетыСДепонентамиОрганизаций.Физлицо,
+				ВзаиморасчетыСДепонентамиОрганизаций.Организация,
+				ВзаиморасчетыСДепонентамиОрганизаций.СтруктурнаяЕдиница,
+				ВзаиморасчетыСДепонентамиОрганизаций.Налогоплательщик,
+				ВзаиморасчетыСДепонентамиОрганизаций.ПериодВзаиморасчетов) КАК Взаиморасчеты
+		
+		СГРУППИРОВАТЬ ПО
+			Взаиморасчеты.Организация,
+			Взаиморасчеты.Физлицо) КАК ЗадолженностьПоФизЛицу
+		ПО ВзаиморасчетыСРаботникамиОрганизаций.Организация = ЗадолженностьПоФизЛицу.Организация
+			И ВзаиморасчетыСРаботникамиОрганизаций.Физлицо = ЗадолженностьПоФизЛицу.Физлицо
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.Организации)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_Организации)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ФизическиеЛица)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			СвойстваОбъектов.Ссылка,
+			СвойстваОбъектов.Наименование + " (доп. реквизит)" КАК Наименование,
+			СвойстваОбъектов.ТипЗначения
+		ИЗ
+			ПланВидовХарактеристик.СвойстваОбъектов КАК СвойстваОбъектов
+		ГДЕ
+			СвойстваОбъектов.НазначениеСвойства = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ФизическиеЛица)
+			И (НЕ СвойстваОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ПОЛЕТИПАЗНАЧЕНИЯ ТипЗначения
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.ЗначенияСвойствОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Свойство
+	ПОЛЕЗНАЧЕНИЯ Значение }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.Организации)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_Организации)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }
+{ХАРАКТЕРИСТИКИ
+	ТИП(Справочник.ФизическиеЛица)
+	ВИДЫХАРАКТЕРИСТИК (ВЫБРАТЬ
+			КатегорииОбъектов.Ссылка,
+			КатегорииОбъектов.Наименование + " (доп. реквизит)" КАК Наименование
+		ИЗ
+			Справочник.КатегорииОбъектов КАК КатегорииОбъектов
+		ГДЕ
+			КатегорииОбъектов.НазначениеКатегории = ЗНАЧЕНИЕ(ПланВидовХарактеристик.НазначенияСвойствКатегорийОбъектов.Справочник_ФизическиеЛица)
+			И (НЕ КатегорииОбъектов.ПометкаУдаления))
+	ПОЛЕКЛЮЧА Ссылка
+	ПОЛЕИМЕНИ Наименование
+	ЗНАЧЕНИЯХАРАКТЕРИСТИК РегистрСведений.КатегорииОбъектов
+	ПОЛЕОБЪЕКТА Объект
+	ПОЛЕВИДА Категория }</query>
+	</dataSet>
+	<totalField>
+		<dataPath>СальдоНачальное</dataPath>
+		<expression>Сумма(СальдоНачальное)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Начислено</dataPath>
+		<expression>Сумма(Начислено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Выплачено</dataPath>
+		<expression>Сумма(Выплачено)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>Задепонировано</dataPath>
+		<expression>Сумма(Задепонировано)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СальдоКонечное</dataPath>
+		<expression>Сумма(СальдоКонечное)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>КонечныйОстатокПоФизЛицу</dataPath>
+		<expression>Сумма(КонечныйОстатокПоФизЛицу)</expression>
+	</totalField>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаКон</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата кон</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ДатаНач</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата нач</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СальдоНачальное</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Начислено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Выплачено</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Задепонировано</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СальдоКонечное</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>НачалоПериода</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">ПланСчетов.Типовой.ПустаяСсылка</dcscor:value>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Организация</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Физлицо</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection/>
+					<dcsset:filter/>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+							<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+					<dcsset:presentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Выделять отрицательные</v8:content>
+						</v8:item>
+					</dcsset:presentation>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ГоризонтальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ВертикальноеРасположениеОбщихИтогов</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DataCompositionTotalPlacement">None</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>ТипДиаграммы</dcscor:parameter>
+					<dcscor:value xsi:type="v8ui:ChartType">StackedColumn3D</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Остатки денежных средств</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Организация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>Физлицо</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>ПериодВзаиморасчетов</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:conditionalAppearance>
+							<dcsset:item>
+								<dcsset:selection>
+									<dcsset:item>
+										<dcsset:field>ПериодВзаиморасчетов</dcsset:field>
+									</dcsset:item>
+								</dcsset:selection>
+								<dcsset:filter/>
+								<dcsset:appearance>
+									<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+										<dcscor:parameter>Формат</dcscor:parameter>
+										<dcscor:value xsi:type="v8:LocalStringType">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>ДФ='MMMM yyy"г."'</v8:content>
+											</v8:item>
+										</dcscor:value>
+									</dcscor:item>
+								</dcsset:appearance>
+							</dcsset:item>
+						</dcsset:conditionalAppearance>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

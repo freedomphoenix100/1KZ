@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="Восстановить" id="4">
+				<Type>CommandBarButton</Type>
+				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+				<CommandName>Form.Command.ВыполнитьДействие</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Восстановить</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="ВосстановитьРасширеннаяПодсказка" id="5"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<Pages name="Группа1" id="6">
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="7"/>
+			<Events>
+				<Event name="OnCurrentPageChange">Группа1ПриСменеСтраницы</Event>
+			</Events>
+			<ChildItems>
+				<Page name="ВосстановитьЖурналИзФайла" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Восстановить журнал из файла</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Восстановить журнал из файла</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="ВосстановитьЖурналИзФайлаРасширеннаяПодсказка" id="9"/>
+					<ChildItems>
+						<InputField name="Файл" id="1">
+							<DataPath>Объект.Файл</DataPath>
+							<ChoiceButton>true</ChoiceButton>
+							<ContextMenu name="ФайлКонтекстноеМеню" id="2"/>
+							<ExtendedTooltip name="ФайлРасширеннаяПодсказка" id="3"/>
+							<Events>
+								<Event name="StartChoice">ФайлНачалоВыбора</Event>
+							</Events>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="СократитьЖурналДоДаты" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сократить журнал до даты</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сократить журнал до даты</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СократитьЖурналДоДатыРасширеннаяПодсказка" id="11"/>
+					<ChildItems>
+						<InputField name="Дата" id="12">
+							<DataPath>Объект.Дата</DataPath>
+							<ContextMenu name="ДатаКонтекстноеМеню" id="13"/>
+							<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="14"/>
+						</InputField>
+					</ChildItems>
+				</Page>
+				<Page name="СкопироватьЖурналРегистрации" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Скопировать журнал регистрации</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Скопировать журнал регистрации</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="СкопироватьЖурналРегистрацииРасширеннаяПодсказка" id="16"/>
+					<ChildItems>
+						<InputField name="СкопироватьВФайл" id="20">
+							<DataPath>Объект.БэкапВФайл</DataPath>
+							<ContextMenu name="СкопироватьВФайлКонтекстноеМеню" id="21"/>
+							<ExtendedTooltip name="СкопироватьВФайлРасширеннаяПодсказка" id="22"/>
+							<Events>
+								<Event name="StartChoice">СкопироватьВФайлНачалоВыбора</Event>
+							</Events>
+						</InputField>
+						<InputField name="ДоДаты" id="17">
+							<DataPath>Объект.ДоДаты</DataPath>
+							<ContextMenu name="ДоДатыКонтекстноеМеню" id="18"/>
+							<ExtendedTooltip name="ДоДатыРасширеннаяПодсказка" id="19"/>
+						</InputField>
+						<CheckBoxField name="СкопироватьИСократить" id="23">
+							<DataPath>Объект.БэкапИУдалить</DataPath>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>После копирования журнала регистрации данные по указанную дату будут удалены</v8:content>
+								</v8:item>
+							</ToolTip>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СкопироватьИСократитьКонтекстноеМеню" id="24"/>
+							<ExtendedTooltip name="СкопироватьИСократитьРасширеннаяПодсказка" id="25"/>
+						</CheckBoxField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.РаботаСЖурналомРегистрации</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыполнитьДействие" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить действие</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить действие</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыполнитьДействие</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

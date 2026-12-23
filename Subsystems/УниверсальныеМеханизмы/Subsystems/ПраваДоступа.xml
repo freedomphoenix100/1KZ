@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Subsystem uuid="f6461836-be28-4b21-baad-b790b8aaf5f4">
+		<Properties>
+			<Name>ПраваДоступа</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Права доступа</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<IncludeHelpInContents>true</IncludeHelpInContents>
+			<IncludeInCommandInterface>false</IncludeInCommandInterface>
+			<UseOneCommand>false</UseOneCommand>
+			<Explanation/>
+			<Picture/>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">Interface.Административный</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Interface.Бухгалтерский</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Interface.Общий</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Interface.Полный</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">SessionParameter.ВсеУзлыОбменаПоОрганизациям</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">SessionParameter.ИспользоватьОграниченияПравДоступаНаУровнеЗаписей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">SessionParameter.ТекущийПользователь</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.Бухгалтер</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ГлавныйБухгалтер</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПолныеПрава</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.Пользователь</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПравоАдминистрирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПравоАдминистрированияДополнительныхФормИОбработок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПравоВнешнегоПодключения</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПравоЗавершенияРаботыПользователей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ПравоЗапускаВнешнихОбработок</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.РедактированиеДвиженийДокумента</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.НастройкаПравДоступа</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">EventSubscription.ПередЗаписьюДокументаДатаЗапретаРедактирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">EventSubscription.ПередЗаписьюРегистраБухгалтерииДатаЗапретаРедактирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">EventSubscription.ПередЗаписьюРегистраНакопленияДатаЗапретаРедактирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">EventSubscription.ПередЗаписьюРегистраСведенийДатаЗапретаРедактирования</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.ИспользоватьОграниченияПравДоступаНаУровнеЗаписей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.ПользовательДляВыполненияРегламентныхЗаданийВФайловомВарианте</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.ПрименятьДатуЗапретаДляПолныхПрав</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.УстановкаДатыЗапретаИзмененияДанных</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.ГруппыПользователей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.ВидыНаследованияПравДоступаИерархическихСправочников</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.НаборПравПользователей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.ОбластиДанныхОграниченияПравДоступа</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.БлокировкаСоединенийСИнформационнойБазой</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ПраваДоступаКДокументамДругихПользователей</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.ПраваДоступаПользователей</xr:Item>
+			</Content>
+		</Properties>
+		<ChildObjects/>
+	</Subsystem>
+</MetaDataObject>

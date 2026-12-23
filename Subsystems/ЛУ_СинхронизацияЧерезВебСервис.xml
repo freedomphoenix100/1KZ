@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Subsystem uuid="a10dce1a-45bc-48bb-8870-3cf97498525d">
+		<Properties>
+			<Name>ЛУ_СинхронизацияЧерезВебСервис</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Л у синхронизация через веб сервис</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<IncludeHelpInContents>true</IncludeHelpInContents>
+			<IncludeInCommandInterface>false</IncludeInCommandInterface>
+			<UseOneCommand>false</UseOneCommand>
+			<Explanation/>
+			<Picture/>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">18035a75-f977-4413-8689-95f9fafe8134</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ЛУ_СинхронизацияКлиентСервер</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ЛУ_СинхронизацияВызовСервера</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.СинхронизацияСБухгалтерией</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">ExchangePlan.ЛУ_WebСервис</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">3d9312ae-c112-4a1a-a177-4a3d35f3bdb5</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">785943f2-ec37-4768-b4e5-3f2f59ce12c1</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">ScheduledJob.ЛУ_РегламентноеЗаданиеЕжеминутное</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">WebService.LuExchange</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УниверсальныйОбменДаннымиXML</xr:Item>
+			</Content>
+		</Properties>
+		<ChildObjects/>
+	</Subsystem>
+</MetaDataObject>

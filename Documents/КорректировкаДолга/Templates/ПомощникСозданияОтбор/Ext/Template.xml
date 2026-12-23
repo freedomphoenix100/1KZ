@@ -1,0 +1,1194 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<nestedSchema>
+		<name>УпрУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Упр. учет</v8:content>
+			</v8:item>
+		</title>
+		<schema>
+			<dataSource>
+				<name>ИсточникДанных1</name>
+				<dataSourceType>Local</dataSourceType>
+			</dataSource>
+			<dataSet xsi:type="DataSetQuery">
+				<name>НаборДанных1</name>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Контрагент</dataPath>
+					<field>Контрагент</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Организация</dataPath>
+					<field>Организация</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ДокументРасчетовСКонтрагентом</dataPath>
+					<field>ДокументРасчетовСКонтрагентом</field>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОплатаОтПокупателяПлатежнойКартой</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровПоставщикуИзНТТ</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РегистрацияПрочихОперацийПоРеализованнымТоварамВЦеляхНДС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПриходныйКассовыйОрдер</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежныйОрдерСписаниеДенежныхСредств</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РеализацияТоваровУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровПоставщику</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеТоваровУслугВНТТ</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежноеПоручениеВходящее</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетКомитентуОПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеДопРасходов</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ДокументРасчетовСКонтрагентом</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.АктОбОказанииПроизводственныхУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РасходныйКассовыйОрдер</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеНМА</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.КорректировкаДолга</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежныйОрдерПоступлениеДенежныхСредств</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровОтПокупателя</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ГТДИмпорт</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеТоваровУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежноеПоручениеИсходящее</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.АвансовыйОтчет</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаНМА</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РеализацияУслугПоПереработке</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РегистрацияПрочихОперацийПоПриобретеннымТоварамВЦеляхНДС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаОС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВводНачальныхОстатковПоВзаиморасчетам</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетОРозничныхПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетКомиссионераОПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеИзПереработки</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаТоваров</v8:Type>
+					</valueType>
+					<inputParameters>
+						<dcscor:item>
+							<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+								<dcscor:item>
+									<dcscor:choiceParameter>Отбор.ДоговорКонтрагента</dcscor:choiceParameter>
+									<dcscor:value>ДоговорКонтрагента</dcscor:value>
+									<dcscor:mode xmlns:d10p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d10p1:LinkedValueChangeMode">Clear</dcscor:mode>
+								</dcscor:item>
+							</dcscor:value>
+						</dcscor:item>
+					</inputParameters>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Сделка</dataPath>
+					<field>Сделка</field>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ЗаказПокупателя</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ЗаказПоставщику</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.СчетНаОплатуПокупателю</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.СчетНаОплатуПоставщика</v8:Type>
+					</valueType>
+					<inputParameters>
+						<dcscor:item>
+							<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+								<dcscor:item>
+									<dcscor:choiceParameter>Отбор.ДоговорКонтрагента</dcscor:choiceParameter>
+									<dcscor:value>ДоговорКонтрагента</dcscor:value>
+									<dcscor:mode xmlns:d10p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d10p1:LinkedValueChangeMode">Clear</dcscor:mode>
+								</dcscor:item>
+							</dcscor:value>
+						</dcscor:item>
+					</inputParameters>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ДоговорКонтрагента</dataPath>
+					<field>ДоговорКонтрагента</field>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:CatalogRef.ДоговорыКонтрагентов</v8:Type>
+					</valueType>
+					<inputParameters>
+						<dcscor:item>
+							<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+								<dcscor:item>
+									<dcscor:choiceParameter>Отбор.Владелец</dcscor:choiceParameter>
+									<dcscor:value>Контрагент</dcscor:value>
+									<dcscor:mode xmlns:d10p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d10p1:LinkedValueChangeMode">Clear</dcscor:mode>
+								</dcscor:item>
+							</dcscor:value>
+						</dcscor:item>
+					</inputParameters>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>УпрУчет</dataPath>
+					<field>УпрУчет</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВидРасчетовСКонтрагентом</dataPath>
+					<field>ВидРасчетовСКонтрагентом</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>КратностьВзаиморасчетов</dataPath>
+					<field>КратностьВзаиморасчетов</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Кратность взаиморасчетов</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВидЗадолженности</dataPath>
+					<field>ВидЗадолженности</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид задолженности</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>СуммаРеглОстаток</dataPath>
+					<field>СуммаРеглОстаток</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма регл остаток</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>СуммаВзаиморасчетовОстаток</dataPath>
+					<field>СуммаВзаиморасчетовОстаток</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма взаиморасчетов остаток</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>КурсВзаиморасчетов</dataPath>
+					<field>КурсВзаиморасчетов</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Курс взаиморасчетов</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ДоговорКонтрагентаВалютаВзаиморасчетов</dataPath>
+					<field>ДоговорКонтрагентаВалютаВзаиморасчетов</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>КонтрагентДебитор</dataPath>
+					<field>КонтрагентДебитор</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контрагент дебитор</v8:content>
+						</v8:item>
+					</title>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:CatalogRef.Контрагенты</v8:Type>
+					</valueType>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВедениеВзаиморасчетов</dataPath>
+					<field>ВедениеВзаиморасчетов</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ведение взаиморасчетов</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВидДоговора</dataPath>
+					<field>ВидДоговора</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид договора</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВестиПоДокументамРасчетовСКонтрагентом</dataPath>
+					<field>ВестиПоДокументамРасчетовСКонтрагентом</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вести по документам расчетов с контрагентом</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<dataSource>ИсточникДанных1</dataSource>
+				<query>ВЫБРАТЬ
+	ВзаиморасчетыСКонтрагентами.Контрагент КАК КонтрагентДебитор,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента,
+	ВзаиморасчетыСКонтрагентами.Сделка,
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.ДокументРасчетовСКонтрагентом, НЕОПРЕДЕЛЕНО) КАК ДокументРасчетовСКонтрагентом,
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) КАК СуммаВзаиморасчетовОстаток,
+	ВЫБОР
+		КОГДА ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаРегламентированногоУчета
+			ТОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток)
+		КОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаРеглОстаток, 0) = 0
+			ТОГДА ВЫБОР
+					КОГДА КурсыВалютСрезПоследних.Кратность ЕСТЬ NULL 
+							ИЛИ КурсыВалютСрезПоследних.Кратность = 0
+						ТОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) * ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0)
+					ИНАЧЕ ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) * ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0) / КурсыВалютСрезПоследних.Кратность
+				КОНЕЦ
+		ИНАЧЕ ВзаиморасчетыПоДокументам.СуммаРеглОстаток
+	КОНЕЦ КАК СуммаРеглОстаток,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов,
+	ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0) КАК КурсВзаиморасчетов,
+	ЕСТЬNULL(КурсыВалютСрезПоследних.Кратность, 0) КАК КратностьВзаиморасчетов,
+	ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.Дебиторская) КАК ВидЗадолженности,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВедениеВзаиморасчетов КАК ВедениеВзаиморасчетов,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВидДоговора КАК ВидДоговора,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрНакопления.ВзаиморасчетыСКонтрагентами.Остатки(
+			&amp;Период,
+			Организация = &amp;Организация
+				И ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаДокумента
+				И (&amp;ВидЗадолженности = ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.Дебиторская)
+						 ИЛИ &amp;ВидЗадолженности = ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.ПустаяСсылка))) КАК ВзаиморасчетыСКонтрагентами
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ВзаиморасчетыСКонтрагентамиПоДокументамРасчетов.Остатки(
+				&amp;Период,
+				Организация = &amp;Организация
+					И УпрУчет = ИСТИНА
+					И ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаДокумента) КАК ВзаиморасчетыПоДокументам
+		ПО ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента = ВзаиморасчетыПоДокументам.ДоговорКонтрагента
+			И ВзаиморасчетыСКонтрагентами.Сделка = ВзаиморасчетыПоДокументам.Сделка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КурсыВалют.СрезПоследних(&amp;Период, ) КАК КурсыВалютСрезПоследних
+		ПО ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов = КурсыВалютСрезПоследних.Валюта
+ГДЕ
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) &gt; 0
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВзаиморасчетыСКонтрагентами.Контрагент,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента,
+	ВзаиморасчетыСКонтрагентами.Сделка,
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.ДокументРасчетовСКонтрагентом, НЕОПРЕДЕЛЕНО),
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток),
+	ВЫБОР
+		КОГДА ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаРегламентированногоУчета
+			ТОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток)
+		КОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаРеглОстаток, 0) = 0
+			ТОГДА ВЫБОР
+					КОГДА КурсыВалютСрезПоследних.Кратность ЕСТЬ NULL 
+							ИЛИ КурсыВалютСрезПоследних.Кратность = 0
+						ТОГДА ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) * ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0)
+					ИНАЧЕ ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) * ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0) / КурсыВалютСрезПоследних.Кратность
+				КОНЕЦ
+		ИНАЧЕ ВзаиморасчетыПоДокументам.СуммаРеглОстаток
+	КОНЕЦ,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов,
+	ЕСТЬNULL(КурсыВалютСрезПоследних.Курс, 0),
+	ЕСТЬNULL(КурсыВалютСрезПоследних.Кратность, 0),
+	ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.Кредиторская),
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВедениеВзаиморасчетов,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВидДоговора КАК ВидДоговора,
+	ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрНакопления.ВзаиморасчетыСКонтрагентами.Остатки(
+			&amp;Период,
+			Организация = &amp;Организация
+				И ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаДокумента
+				И (&amp;ВидЗадолженности = ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.Кредиторская)
+						 ИЛИ &amp;ВидЗадолженности = ЗНАЧЕНИЕ(Перечисление.ВидыЗадолженности.ПустаяСсылка))) КАК ВзаиморасчетыСКонтрагентами
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ВзаиморасчетыСКонтрагентамиПоДокументамРасчетов.Остатки(
+				&amp;Период,
+				Организация = &amp;Организация
+					И УпрУчет = ИСТИНА
+					И ДоговорКонтрагента.ВалютаВзаиморасчетов = &amp;ВалютаДокумента) КАК ВзаиморасчетыПоДокументам
+		ПО ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента = ВзаиморасчетыПоДокументам.ДоговорКонтрагента
+			И ВзаиморасчетыСКонтрагентами.Сделка = ВзаиморасчетыПоДокументам.Сделка
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.КурсыВалют.СрезПоследних(&amp;Период, ) КАК КурсыВалютСрезПоследних
+		ПО ВзаиморасчетыСКонтрагентами.ДоговорКонтрагента.ВалютаВзаиморасчетов = КурсыВалютСрезПоследних.Валюта
+ГДЕ
+	ЕСТЬNULL(ВзаиморасчетыПоДокументам.СуммаВзаиморасчетовОстаток, ВзаиморасчетыСКонтрагентами.СуммаВзаиморасчетовОстаток) &lt; 0</query>
+			</dataSet>
+			<totalField>
+				<dataPath>СуммаВзаиморасчетовОстаток</dataPath>
+				<expression>Сумма(СуммаВзаиморасчетовОстаток)</expression>
+			</totalField>
+			<totalField>
+				<dataPath>СуммаРеглОстаток</dataPath>
+				<expression>Сумма(СуммаРеглОстаток)</expression>
+			</totalField>
+			<parameter>
+				<name>Период</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Период</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type>xs:dateTime</v8:Type>
+					<v8:DateQualifiers>
+						<v8:DateFractions>DateTime</v8:DateFractions>
+					</v8:DateQualifiers>
+				</valueType>
+				<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВалютаДокумента</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Валюта документа</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Валюты</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>Организация</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Организация</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Организации</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВалютаРегламентированногоУчета</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Валюта регламентированного учета</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Валюты</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидЗадолженности</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид задолженности</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:EnumRef.ВидыЗадолженности</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<settingsVariant>
+				<dcsset:name>Основной</dcsset:name>
+				<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+				<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидЗадолженности</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ДоговорКонтрагента</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ДокументРасчетовСКонтрагентом</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КонтрагентДебитор</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КратностьВзаиморасчетов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>КурсВзаиморасчетов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Сделка</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>СуммаВзаиморасчетовОстаток</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>СуммаРеглОстаток</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВедениеВзаиморасчетов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидДоговора</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВестиПоДокументамРасчетовСКонтрагентом</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Контрагент</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>9fa26760-831f-4ee2-b0d0-01d96655e2c3</dcsset:userSettingID>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ДоговорКонтрагента</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>49f6ea11-e739-4c3c-8b94-d3c2f9a51d2b</dcsset:userSettingID>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Сделка</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>d0982342-d428-4a99-8c5a-9a978c0c54bd</dcsset:userSettingID>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ДокументРасчетовСКонтрагентом</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>4636f0b3-28ed-4295-89ae-f073b7189c90</dcsset:userSettingID>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>КонтрагентДебитор</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ВидЗадолженности</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:settings>
+			</settingsVariant>
+		</schema>
+		<settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows"/>
+	</nestedSchema>
+	<nestedSchema>
+		<name>БухУчет</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Бух. учет</v8:content>
+			</v8:item>
+		</title>
+		<schema>
+			<dataSource>
+				<name>ИсточникДанных1</name>
+				<dataSourceType>Local</dataSourceType>
+			</dataSource>
+			<dataSet xsi:type="DataSetQuery">
+				<name>НаборДанных1</name>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВидДоговора</dataPath>
+					<field>ВидДоговора</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид договора</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Счет</dataPath>
+					<field>Счет</field>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+					</role>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Организация</dataPath>
+					<field>Организация</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВалютнаяСуммаОстаток</dataPath>
+					<field>ВалютнаяСуммаОстаток</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>СтруктурноеПодразделение</dataPath>
+					<field>СтруктурноеПодразделение</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Субконто1</dataPath>
+					<field>Субконто1</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Субконто2</dataPath>
+					<field>Субконто2</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВидЗадолженности</dataPath>
+					<field>ВидЗадолженности</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вид задолженности</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Субконто3</dataPath>
+					<field>Субконто3</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВалютаВзаиморасчетов</dataPath>
+					<field>ВалютаВзаиморасчетов</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Валюта взаиморасчетов</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Контрагент</dataPath>
+					<field>Контрагент</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контрагент</v8:content>
+						</v8:item>
+					</title>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+						<dcscom:ignoreNullValues>true</dcscom:ignoreNullValues>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:CatalogRef.Контрагенты</v8:Type>
+					</valueType>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>СуммаОстаток</dataPath>
+					<field>СуммаОстаток</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>Валюта</dataPath>
+					<field>Валюта</field>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ДоговорКонтрагента</dataPath>
+					<field>ДоговорКонтрагента</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Договор контрагента</v8:content>
+						</v8:item>
+					</title>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+						<dcscom:ignoreNullValues>true</dcscom:ignoreNullValues>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:CatalogRef.ДоговорыКонтрагентов</v8:Type>
+					</valueType>
+					<inputParameters>
+						<dcscor:item>
+							<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+								<dcscor:item>
+									<dcscor:choiceParameter>Отбор.Владелец</dcscor:choiceParameter>
+									<dcscor:value>Контрагент</dcscor:value>
+									<dcscor:mode xmlns:d10p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d10p1:LinkedValueChangeMode">Clear</dcscor:mode>
+								</dcscor:item>
+							</dcscor:value>
+						</dcscor:item>
+					</inputParameters>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВедениеВзаиморасчетов</dataPath>
+					<field>ВедениеВзаиморасчетов</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ведение взаиморасчетов</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ВестиПоДокументамРасчетовСКонтрагентом</dataPath>
+					<field>ВестиПоДокументамРасчетовСКонтрагентом</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вести по документам расчетов с контрагентом</v8:content>
+						</v8:item>
+					</title>
+				</field>
+				<field xsi:type="DataSetFieldField">
+					<dataPath>ДокументРасчетовСКонтрагентом</dataPath>
+					<field>ДокументРасчетовСКонтрагентом</field>
+					<title xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Документ расчетов с контрагентом</v8:content>
+						</v8:item>
+					</title>
+					<role>
+						<dcscom:dimension>true</dcscom:dimension>
+						<dcscom:ignoreNullValues>true</dcscom:ignoreNullValues>
+					</role>
+					<valueType>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОплатаОтПокупателяПлатежнойКартой</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровПоставщикуИзНТТ</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РегистрацияПрочихОперацийПоРеализованнымТоварамВЦеляхНДС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПриходныйКассовыйОрдер</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежныйОрдерСписаниеДенежныхСредств</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РеализацияТоваровУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровПоставщику</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеТоваровУслугВНТТ</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежноеПоручениеВходящее</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетКомитентуОПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеДопРасходов</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ДокументРасчетовСКонтрагентом</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.АктОбОказанииПроизводственныхУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РасходныйКассовыйОрдер</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеНМА</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.КорректировкаДолга</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежныйОрдерПоступлениеДенежныхСредств</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВозвратТоваровОтПокупателя</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ГТДИмпорт</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеТоваровУслуг</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПлатежноеПоручениеИсходящее</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.АвансовыйОтчет</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаНМА</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РеализацияУслугПоПереработке</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.РегистрацияПрочихОперацийПоПриобретеннымТоварамВЦеляхНДС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаОС</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ВводНачальныхОстатковПоВзаиморасчетам</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетОРозничныхПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ОтчетКомиссионераОПродажах</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПоступлениеИзПереработки</v8:Type>
+						<v8:Type xmlns:d7p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d7p1:DocumentRef.ПередачаТоваров</v8:Type>
+					</valueType>
+					<inputParameters>
+						<dcscor:item>
+							<dcscor:parameter>СвязиПараметровВыбора</dcscor:parameter>
+							<dcscor:value xsi:type="dcscor:ChoiceParameterLinks">
+								<dcscor:item>
+									<dcscor:choiceParameter>Отбор.ДоговорКонтрагента</dcscor:choiceParameter>
+									<dcscor:value>ДоговорКонтрагента</dcscor:value>
+									<dcscor:mode xmlns:d10p1="http://v8.1c.ru/8.1/data/enterprise" xsi:type="d10p1:LinkedValueChangeMode">Clear</dcscor:mode>
+								</dcscor:item>
+							</dcscor:value>
+						</dcscor:item>
+					</inputParameters>
+				</field>
+				<dataSource>ИсточникДанных1</dataSource>
+				<query>ВЫБРАТЬ
+	&amp;ВидЗадолженностиДебиторская КАК ВидЗадолженности,
+	ТиповойОстатки.Счет,
+	ТиповойОстатки.Субконто1 КАК Контрагент,
+	ТиповойОстатки.Субконто2 КАК ДоговорКонтрагента,
+	НЕОПРЕДЕЛЕНО КАК ДокументРасчетовСКонтрагентом,
+	ТиповойОстатки.СуммаОстаток,
+	ТиповойОстатки.ВалютнаяСуммаОстаток,
+	ТиповойОстатки.Субконто2.ВидДоговора КАК ВидДоговора,
+	ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов КАК ВалютаВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВедениеВзаиморасчетов КАК ВедениеВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрБухгалтерии.Типовой.Остатки(
+			&amp;Период,
+			Счет В (&amp;СчетаРасчетовБезАналитикиПоДокументам),
+			&amp;ВидыСубконтоБезДокументов,
+			Организация = &amp;Организация И Валюта = &amp;ВалютаДокумента
+				И (СтруктурноеПодразделение = &amp;СтруктурноеПодразделение ИЛИ &amp;НеОтображатьСтруктурныеПодразделения)
+				И (&amp;ВидЗадолженностиНеУказан ИЛИ &amp;ВидЗадолженности = &amp;ВидЗадолженностиДебиторская)) КАК ТиповойОстатки
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ВалютаДокумента В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+			ИНАЧЕ НЕ ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+		КОНЕЦ
+	И ВЫБОР
+			КОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.СуммаОстаток &gt; 0
+			ИНАЧЕ ТиповойОстатки.ВалютнаяСуммаОстаток &gt; 0
+		КОНЕЦ
+		
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	&amp;ВидЗадолженностиКредиторская КАК ВидЗадолженности,
+	ТиповойОстатки.Счет,
+	ТиповойОстатки.Субконто1 КАК Контрагент,
+	ТиповойОстатки.Субконто2 КАК ДоговорКонтрагента,
+	НЕОПРЕДЕЛЕНо КАК ДокументРасчетовСКонтрагентом,
+	ТиповойОстатки.СуммаОстаток,
+	ТиповойОстатки.ВалютнаяСуммаОстаток,
+	ТиповойОстатки.Субконто2.ВидДоговора КАК ВидДоговора,
+	ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов КАК ВалютаВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВедениеВзаиморасчетов КАК ВедениеВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрБухгалтерии.Типовой.Остатки(
+			&amp;Период,
+			Счет В (&amp;СчетаРасчетовБезАналитикиПоДокументам),
+			&amp;ВидыСубконтоБезДокументов,
+			Организация = &amp;Организация И Валюта = &amp;ВалютаДокумента
+				И (СтруктурноеПодразделение = &amp;СтруктурноеПодразделение ИЛИ &amp;НеОтображатьСтруктурныеПодразделения)
+				И (&amp;ВидЗадолженностиНеУказан ИЛИ &amp;ВидЗадолженности = &amp;ВидЗадолженностиКредиторская)) КАК ТиповойОстатки
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ВалютаДокумента В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+			ИНАЧЕ НЕ ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+		КОНЕЦ
+	И ВЫБОР
+			КОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.СуммаОстаток &lt; 0
+			ИНАЧЕ ТиповойОстатки.ВалютнаяСуммаОстаток &lt; 0
+		КОНЕЦ
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	&amp;ВидЗадолженностиДебиторская КАК ВидЗадолженности,
+	ТиповойОстатки.Счет,
+	ТиповойОстатки.Субконто1 КАК Контрагент,
+	ТиповойОстатки.Субконто2 КАК ДоговорКонтрагента,
+	ТиповойОстатки.Субконто3 КАК ДокументРасчетовСКонтрагентом,
+	ТиповойОстатки.СуммаОстаток,
+	ТиповойОстатки.ВалютнаяСуммаОстаток,
+	ТиповойОстатки.Субконто2.ВидДоговора КАК ВидДоговора,
+	ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов КАК ВалютаВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВедениеВзаиморасчетов КАК ВедениеВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрБухгалтерии.Типовой.Остатки(
+			&amp;Период,
+			Счет В (&amp;СчетаРасчетовСАналитикойПоДокументам),
+			&amp;ВидыСубконтоСДокументами,
+			Организация = &amp;Организация И Валюта = &amp;ВалютаДокумента
+				И (СтруктурноеПодразделение = &amp;СтруктурноеПодразделение ИЛИ &amp;НеОтображатьСтруктурныеПодразделения)
+				И (&amp;ВидЗадолженностиНеУказан ИЛИ &amp;ВидЗадолженности = &amp;ВидЗадолженностиДебиторская)) КАК ТиповойОстатки
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ВалютаДокумента В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+			ИНАЧЕ НЕ ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+		КОНЕЦ
+	И ВЫБОР
+			КОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.СуммаОстаток &gt; 0
+			ИНАЧЕ ТиповойОстатки.ВалютнаяСуммаОстаток &gt; 0
+		КОНЕЦ
+		
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	&amp;ВидЗадолженностиКредиторская КАК ВидЗадолженности,
+	ТиповойОстатки.Счет,
+	ТиповойОстатки.Субконто1 КАК Контрагент,
+	ТиповойОстатки.Субконто2 КАК ДоговорКонтрагента,
+	ТиповойОстатки.Субконто3 КАК ДокументРасчетовСКонтрагентом,
+	ТиповойОстатки.СуммаОстаток,
+	ТиповойОстатки.ВалютнаяСуммаОстаток,
+	ТиповойОстатки.Субконто2.ВидДоговора КАК ВидДоговора,
+	ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов КАК ВалютаВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВедениеВзаиморасчетов КАК ВедениеВзаиморасчетов,
+	ТиповойОстатки.Субконто2.ВестиПоДокументамРасчетовСКонтрагентом КАК ВестиПоДокументамРасчетовСКонтрагентом
+ИЗ
+	РегистрБухгалтерии.Типовой.Остатки(
+			&amp;Период,
+			Счет В (&amp;СчетаРасчетовСАналитикойПоДокументам),
+			&amp;ВидыСубконтоСДокументами,
+			Организация = &amp;Организация И Валюта = &amp;ВалютаДокумента
+				И (СтруктурноеПодразделение = &amp;СтруктурноеПодразделение ИЛИ &amp;НеОтображатьСтруктурныеПодразделения)
+				И (&amp;ВидЗадолженностиНеУказан ИЛИ &amp;ВидЗадолженности = &amp;ВидЗадолженностиКредиторская)) КАК ТиповойОстатки
+ГДЕ
+	ВЫБОР
+			КОГДА &amp;ВалютаДокумента В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+			ИНАЧЕ НЕ ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+		КОНЕЦ
+	И ВЫБОР
+			КОГДА ТиповойОстатки.Субконто2.ВалютаВзаиморасчетов В (&amp;ВалютаРегУчета)
+				ТОГДА ТиповойОстатки.СуммаОстаток &lt; 0
+			ИНАЧЕ ТиповойОстатки.ВалютнаяСуммаОстаток &lt; 0
+		КОНЕЦ</query>
+			</dataSet>
+			<totalField>
+				<dataPath>СуммаОстаток</dataPath>
+				<expression>Сумма(СуммаОстаток)</expression>
+			</totalField>
+			<totalField>
+				<dataPath>ВалютнаяСуммаОстаток</dataPath>
+				<expression>Сумма(ВалютнаяСуммаОстаток)</expression>
+			</totalField>
+			<parameter>
+				<name>Период</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Период</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type>xs:dateTime</v8:Type>
+					<v8:DateQualifiers>
+						<v8:DateFractions>DateTime</v8:DateFractions>
+					</v8:DateQualifiers>
+				</valueType>
+				<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВалютаДокумента</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Валюта документа</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Валюты</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВалютаРегУчета</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Валюта рег учета</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Валюты</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидЗадолженности</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид задолженности</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:EnumRef.ВидыЗадолженности</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидЗадолженностиДебиторская</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид задолженности дебиторская</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:EnumRef.ВидыЗадолженности</v8:Type>
+				</valueType>
+				<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыЗадолженности.Дебиторская</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидыСубконтоСДокументами</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Виды субконто с документами</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:ChartOfCharacteristicTypesRef.ВидыСубконтоТиповые</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>Организация</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Организация</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.Организации</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>СтруктурноеПодразделение</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Структурное подразделение</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:CatalogRef.ПодразделенияОрганизаций</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>СчетаРасчетовСАналитикойПоДокументам</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Счета расчетов с аналитикой по документам</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:ChartOfAccountsRef.Типовой</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидыСубконтоБезДокументов</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Виды субконто без документов</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:ChartOfCharacteristicTypesRef.ВидыСубконтоТиповые</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>СчетаРасчетовБезАналитикиПоДокументам</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Счета расчетов без аналитики по документам</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:ChartOfAccountsRef.Типовой</v8:Type>
+				</valueType>
+				<value xsi:nil="true"/>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидЗадолженностиКредиторская</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид задолженности кредиторская</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type xmlns:d6p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d6p1:EnumRef.ВидыЗадолженности</v8:Type>
+				</valueType>
+				<value xsi:type="dcscor:DesignTimeValue">Перечисление.ВидыЗадолженности.Кредиторская</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>ВидЗадолженностиНеУказан</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Вид задолженности не указан</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type>xs:boolean</v8:Type>
+				</valueType>
+				<value xsi:type="xs:boolean">false</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<parameter>
+				<name>НеОтображатьСтруктурныеПодразделения</name>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Не отображать структурные подразделения</v8:content>
+					</v8:item>
+				</title>
+				<valueType>
+					<v8:Type>xs:boolean</v8:Type>
+				</valueType>
+				<value xsi:type="xs:boolean">false</value>
+				<useRestriction>true</useRestriction>
+			</parameter>
+			<settingsVariant>
+				<dcsset:name>Основной</dcsset:name>
+				<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+				<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидЗадолженности</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Счет</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>Контрагент</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>СуммаОстаток</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВалютнаяСуммаОстаток</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВидДоговора</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВалютаВзаиморасчетов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ДоговорКонтрагента</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ДокументРасчетовСКонтрагентом</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВедениеВзаиморасчетов</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>ВестиПоДокументамРасчетовСКонтрагентом</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">Контрагент</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>fc9197f2-2f0e-4609-8c43-3ba2f230915a</dcsset:userSettingID>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ДоговорКонтрагента</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>56d168e1-4bb0-40c7-b868-5dd40ef0f286</dcsset:userSettingID>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:use>false</dcsset:use>
+							<dcsset:left xsi:type="dcscor:Field">ДокументРасчетовСКонтрагентом</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:userSettingID>694e938d-5c0c-4add-b219-c45844c12891</dcsset:userSettingID>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:dataParameters>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:use>false</dcscor:use>
+							<dcscor:parameter>ВалютаДокумента</dcscor:parameter>
+							<dcscor:value xsi:nil="true"/>
+						</dcscor:item>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:use>false</dcscor:use>
+							<dcscor:parameter>ВидЗадолженностиДебиторская</dcscor:parameter>
+							<dcscor:value xsi:nil="true"/>
+						</dcscor:item>
+					</dcsset:dataParameters>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Контрагент</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>ВидЗадолженности</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:settings>
+			</settingsVariant>
+		</schema>
+		<settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows"/>
+	</nestedSchema>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows"/>
+	</settingsVariant>
+</DataCompositionSchema>

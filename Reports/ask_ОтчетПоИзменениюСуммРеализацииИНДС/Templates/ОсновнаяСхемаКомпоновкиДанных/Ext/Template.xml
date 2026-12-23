@@ -1,0 +1,540 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Накладная</dataPath>
+			<field>Накладная</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаказПокупателя</dataPath>
+			<field>ЗаказПокупателя</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЗаказССайта</dataPath>
+			<field>ЗаказССайта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОборотПоРеализации.СуммаПослеСНДС</dataPath>
+			<field>СуммаПослеСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>После</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОборотПоРеализации.СуммаДоСНДС</dataPath>
+			<field>СуммаДоСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>До</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОборотПоРеализации.РазницаСНДС</dataPath>
+			<field>РазницаСНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разница</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаНДС.СуммаНДСДо</dataPath>
+			<field>СуммаНДСДо</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>До</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаНДС.СуммаНДСПосле</dataPath>
+			<field>СуммаНДСПосле</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>После</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СуммаНДС.РазницаНДС</dataPath>
+			<field>РазницаНДС</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разница</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldFolder">
+			<dataPath>ОборотПоРеализации</dataPath>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Оборот по реализации</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldFolder">
+			<dataPath>СуммаНДС</dataPath>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма НДС</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Период</dataPath>
+			<field>Период</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ДФ='ММММ гггг'</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	РеализацияТоваровУслугТовары.Ссылка КАК Ссылка,
+	РеализацияТоваровУслугТовары.ЗаказПокупателя КАК ЗаказПокупателя,
+	РеализацияТоваровУслугТовары.Цена КАК Цена,
+	РеализацияТоваровУслугТовары.Номенклатура КАК Номенклатура,
+	РеализацияТоваровУслугТовары.Количество КАК Количество,
+	РеализацияТоваровУслугТовары.СтавкаНДС КАК СтавкаНДС,
+	РеализацияТоваровУслугТовары.Ссылка.СуммаВключаетНДС КАК СуммаВключаетНДС,
+	РеализацияТоваровУслугТовары.Ссылка.УчитыватьНДС КАК УчитыватьНДС,
+	1 КАК Знак
+ПОМЕСТИТЬ ВТ_Накладные
+ИЗ
+	Документ.РеализацияТоваровУслуг.Товары КАК РеализацияТоваровУслугТовары
+ГДЕ
+	РеализацияТоваровУслугТовары.Ссылка.Проведен
+	И РеализацияТоваровУслугТовары.ЗаказПокупателя.ДокументОснование ССЫЛКА Документ.ЗаказССайта
+	И РеализацияТоваровУслугТовары.Ссылка.Контрагент = &amp;Контрагент
+{ГДЕ
+	(РеализацияТоваровУслугТовары.Ссылка.Дата МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода)}
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ВозвратТоваровОтПокупателяТовары.Ссылка,
+	ВозвратТоваровОтПокупателяТовары.ЗаказПокупателя,
+	ВозвратТоваровОтПокупателяТовары.Цена,
+	ВозвратТоваровОтПокупателяТовары.Номенклатура,
+	ВозвратТоваровОтПокупателяТовары.Количество,
+	ВозвратТоваровОтПокупателяТовары.СтавкаНДС,
+	ВозвратТоваровОтПокупателяТовары.Ссылка.СуммаВключаетНДС,
+	ВозвратТоваровОтПокупателяТовары.Ссылка.УчитыватьНДС,
+	-1
+ИЗ
+	Документ.ВозвратТоваровОтПокупателя.Товары КАК ВозвратТоваровОтПокупателяТовары
+ГДЕ
+	ВозвратТоваровОтПокупателяТовары.Ссылка.Проведен
+	И ВозвратТоваровОтПокупателяТовары.ЗаказПокупателя.ДокументОснование ССЫЛКА Документ.ЗаказССайта
+	И ВозвратТоваровОтПокупателяТовары.Ссылка.Контрагент = &amp;Контрагент
+{ГДЕ
+	(ВозвратТоваровОтПокупателяТовары.Ссылка.Дата МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода)}
+
+ИНДЕКСИРОВАТЬ ПО
+	ЗаказПокупателя
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_Документы.Ссылка КАК Ссылка,
+	ВТ_Документы.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_Документы.Цена КАК Цена,
+	ЗаказПокупателяДокумент.ДокументОснование КАК ДокументОснование,
+	ВТ_Документы.Номенклатура КАК Номенклатура,
+	ВТ_Документы.Количество КАК Количество,
+	ВТ_Документы.СтавкаНДС.Ставка КАК СтавкаНДС,
+	ВТ_Документы.СуммаВключаетНДС КАК СуммаВключаетНДС,
+	ВТ_Документы.УчитыватьНДС КАК УчитыватьНДС,
+	ВТ_Документы.Знак КАК Знак,
+	НАЧАЛОПЕРИОДА(ВТ_Документы.Ссылка.Дата, МЕСЯЦ) КАК Период
+ПОМЕСТИТЬ ВТ_ЗаказПокупателя
+ИЗ
+	ВТ_Накладные КАК ВТ_Документы
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.ЗаказПокупателя КАК ЗаказПокупателяДокумент
+		ПО ВТ_Документы.ЗаказПокупателя = ЗаказПокупателяДокумент.Ссылка
+
+ИНДЕКСИРОВАТЬ ПО
+	ДокументОснование,
+	Номенклатура
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_ЗаказПокупателя.Период КАК Период,
+	ЗаказССайтаТовары.Ссылка КАК ЗаказССайта,
+	ВТ_ЗаказПокупателя.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_ЗаказПокупателя.Ссылка КАК Накладная,
+	ВТ_ЗаказПокупателя.Количество КАК Количество,
+	ВТ_ЗаказПокупателя.Знак КАК Знак,
+	ЗаказССайтаТовары.Цена КАК ЦенаДо,
+	ВТ_ЗаказПокупателя.Цена КАК ЦенаПосле,
+	ВЫБОР
+		КОГДА НЕ ВТ_ЗаказПокупателя.УчитыватьНДС
+			ИЛИ ВТ_ЗаказПокупателя.СтавкаНДС = 0
+			ТОГДА 0
+		КОГДА ВТ_ЗаказПокупателя.СуммаВключаетНДС
+			ТОГДА ОКР(
+				ЗаказССайтаТовары.Цена * ВТ_ЗаказПокупателя.СтавкаНДС
+					/ (100 + ВТ_ЗаказПокупателя.СтавкаНДС),
+				2)
+		ИНАЧЕ ОКР(
+			ЗаказССайтаТовары.Цена * ВТ_ЗаказПокупателя.СтавкаНДС / 100,
+			2)
+	КОНЕЦ КАК НДСДо,
+	ВЫБОР
+		КОГДА НЕ ВТ_ЗаказПокупателя.УчитыватьНДС
+			ИЛИ ВТ_ЗаказПокупателя.СтавкаНДС = 0
+			ТОГДА 0
+		КОГДА ВТ_ЗаказПокупателя.СуммаВключаетНДС
+			ТОГДА ОКР(
+				ВТ_ЗаказПокупателя.Цена * ВТ_ЗаказПокупателя.СтавкаНДС
+					/ (100 + ВТ_ЗаказПокупателя.СтавкаНДС),
+				2)
+		ИНАЧЕ ОКР(
+			ВТ_ЗаказПокупателя.Цена * ВТ_ЗаказПокупателя.СтавкаНДС / 100,
+			2)
+	КОНЕЦ КАК НДСПосле
+ПОМЕСТИТЬ ВТ_РасчетНДС
+ИЗ
+	ВТ_ЗаказПокупателя КАК ВТ_ЗаказПокупателя
+		ЛЕВОЕ СОЕДИНЕНИЕ Документ.ЗаказССайта.Товары КАК ЗаказССайтаТовары
+		ПО ВТ_ЗаказПокупателя.ДокументОснование = ЗаказССайтаТовары.Ссылка
+			И ВТ_ЗаказПокупателя.Номенклатура = ЗаказССайтаТовары.Номенклатура
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_РасчетНДС.Период КАК Период,
+	ВТ_РасчетНДС.ЗаказССайта КАК ЗаказССайта,
+	ВТ_РасчетНДС.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_РасчетНДС.Накладная КАК Накладная,
+	ВТ_РасчетНДС.Количество КАК Количество,
+	ВТ_РасчетНДС.Знак КАК Знак,
+	ВТ_РасчетНДС.ЦенаДо КАК ЦенаДо,
+	ВТ_РасчетНДС.ЦенаПосле КАК ЦенаПосле,
+	ВТ_РасчетНДС.НДСДо КАК НДСДо,
+	ВТ_РасчетНДС.НДСПосле КАК НДСПосле,
+	ВЫБОР
+		КОГДА ВТ_РасчетНДС.НДСДо = 0
+			ТОГДА ВТ_РасчетНДС.ЦенаДо
+		ИНАЧЕ ВТ_РасчетНДС.ЦенаДо - ВТ_РасчетНДС.НДСДо
+	КОНЕЦ КАК СуммаБезНДСДо,
+	ВЫБОР
+		КОГДА ВТ_РасчетНДС.НДСПосле = 0
+			ТОГДА ВТ_РасчетНДС.ЦенаПосле
+		ИНАЧЕ ВТ_РасчетНДС.ЦенаПосле - ВТ_РасчетНДС.НДСПосле
+	КОНЕЦ КАК СуммаБезНДСПосле
+ПОМЕСТИТЬ ВТ_Суммы
+ИЗ
+	ВТ_РасчетНДС КАК ВТ_РасчетНДС
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВТ_Суммы.Период КАК Период,
+	ВТ_Суммы.ЗаказССайта КАК ЗаказССайта,
+	ВТ_Суммы.ЗаказПокупателя КАК ЗаказПокупателя,
+	ВТ_Суммы.Накладная КАК Накладная,
+	СУММА(ВТ_Суммы.СуммаБезНДСДо * ВТ_Суммы.Количество * ВТ_Суммы.Знак) КАК СуммаДоСНДС,
+	СУММА(ВТ_Суммы.СуммаБезНДСПосле * ВТ_Суммы.Количество * ВТ_Суммы.Знак) КАК СуммаПослеСНДС,
+	СУММА(
+		(ВТ_Суммы.СуммаБезНДСДо - ВТ_Суммы.СуммаБезНДСПосле)
+			* ВТ_Суммы.Количество
+			* ВТ_Суммы.Знак
+	) КАК РазницаСНДС,
+	СУММА(ВТ_Суммы.НДСДо * ВТ_Суммы.Количество * ВТ_Суммы.Знак) КАК СуммаНДСДо,
+	СУММА(ВТ_Суммы.НДСПосле * ВТ_Суммы.Количество * ВТ_Суммы.Знак) КАК СуммаНДСПосле,
+	СУММА(
+		(ВТ_Суммы.НДСДо - ВТ_Суммы.НДСПосле)
+			* ВТ_Суммы.Количество
+			* ВТ_Суммы.Знак
+	) КАК РазницаНДС
+ИЗ
+	ВТ_Суммы КАК ВТ_Суммы
+
+СГРУППИРОВАТЬ ПО
+	ВТ_Суммы.Период,
+	ВТ_Суммы.ЗаказССайта,
+	ВТ_Суммы.ЗаказПокупателя,
+	ВТ_Суммы.Накладная
+
+ИМЕЮЩИЕ
+	НЕ СУММА(
+		(ВТ_Суммы.ЦенаДо - ВТ_Суммы.ЦенаПосле)
+			* ВТ_Суммы.Количество
+			* ВТ_Суммы.Знак
+	) = 0</query>
+	</dataSet>
+	<totalField>
+		<dataPath>ОборотПоРеализации.РазницаСНДС</dataPath>
+		<expression>Сумма(ОборотПоРеализации.РазницаСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОборотПоРеализации.СуммаДоСНДС</dataPath>
+		<expression>Сумма(ОборотПоРеализации.СуммаДоСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ОборотПоРеализации.СуммаПослеСНДС</dataPath>
+		<expression>Сумма(ОборотПоРеализации.СуммаПослеСНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаНДС.РазницаНДС</dataPath>
+		<expression>Сумма(СуммаНДС.РазницаНДС)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаНДС.СуммаНДСДо</dataPath>
+		<expression>Сумма(СуммаНДС.СуммаНДСДо)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СуммаНДС.СуммаНДСПосле</dataPath>
+		<expression>Сумма(СуммаНДС.СуммаНДСПосле)</expression>
+	</totalField>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Контрагент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Контрагент</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>true</useRestriction>
+		<expression>Справочники.Контрагенты.НайтиПоКоду("ZP0639032")</expression>
+		<use>Always</use>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>ОтчетПоИзменениюСуммРеализацииИНДС</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>kz</v8:lang>
+				<v8:content>Основной</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Отчет по изменению сумм реализации и НДC</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:field>ОборотПоРеализации</dcsset:field>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОборотПоРеализации.СуммаДоСНДС</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОборотПоРеализации.СуммаПослеСНДС</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ОборотПоРеализации.РазницаСНДС</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemFolder">
+					<dcsset:field>СуммаНДС</dcsset:field>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>СуммаНДС.СуммаНДСДо</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>СуммаНДС.СуммаНДСПосле</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>СуммаНДС.РазницаНДС</dcsset:field>
+					</dcsset:item>
+					<dcsset:placement>Auto</dcsset:placement>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>НачалоПериода</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>7ab6b752-0274-470b-a962-baa65aaecff8</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>КонецПериода</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>9c08dbae-6696-4fcc-b4cb-c9f80c301b6c</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Контрагент</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Период</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>ЗаказПокупателя</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>Накладная</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьПараметрыДанных</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">DontOutput</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Период</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>ЗаказПокупателя</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Накладная</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

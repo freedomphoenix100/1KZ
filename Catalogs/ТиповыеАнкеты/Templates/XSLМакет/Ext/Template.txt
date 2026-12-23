@@ -1,0 +1,1443 @@
+﻿<?xml version="1.0" encoding="UTF-16"?>
+#Область ДоКнопок
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:js="javascript">
+	<msxsl:script implements-prefix="js" language="javascript"><![CDATA[var	QuNumber=0;
+// возвращает Ид группы, если это, действительно, группа, и пустую строку в противном случае
+function GetGroupID(Имя,	Ид)
+{
+	return (Имя	==	'Группа')	?	Ид	:	"";
+}
+
+function getNumber()
+{
+		return QuNumber++;
+}
+
+function GetCurrentNumber()
+{
+		return QuNumber;
+}]]></msxsl:script>
+	<xsl:output method="html" version="4.0" encoding="UTF-8" media-type="text/html; charset=UTF-8"/>
+	<xsl:template match="Заголовок">
+		<html>
+			<head>
+				<xsl:value-of select="Заголовок/Анкета/@Наименование"/>
+			</head>
+			<script language="javascript" window="onload"><![CDATA[var FSO;
+	try
+	{
+		FSO	=	new ActiveXObject("Scripting.FileSystemObject"); 
+	}
+	catch(e)
+	{
+		alert('Не удалось создать ActiveX объект. Для корректной работы страницы измените настройки браузера.');
+	}
+]]></script>
+			<script language="javascript"><![CDATA[function CheckNumber(Obj)
+{
+	if (Obj.TypeOfValue == 'Число')
+	{
+		if (isNaN(Number(Obj.value)))
+		{
+			alert('Данный вопрос предполагает числовой ответ');
+			Obj.value = '';
+		}
+	}
+}
+
+function EmptyRadio(RadioCollection, ind)
+{
+	for (i=0; i < RadioCollection.length; i++)
+	{
+		radioControl = RadioCollection.item(i);
+		if	(radioControl.checked)
+		{
+			return false;
+		}
+	}
+	ind = ind+ RadioCollection.length - 1;
+	return true;
+}
+
+function	GetFName()
+{
+	return ".rps"; //+document.all("ResultOfExam").value_ExamId+".xml";
+}
+
+function	OnSelectFilePath(ObjFile)
+{
+	var FSO		=	new ActiveXObject("Scripting.FileSystemObject"); 
+	document.all("InputFilePath").value = 	FSO.GetParentFolderName(ObjFile.value)+GetFName();
+	return	FSO.GetParentFolderName(ObjFile.value);
+
+}
+
+function CheckMail()
+{ 
+	try
+	{
+	strOutlook		= "Outlook"+".Application";
+	message 		= new ActiveXObject(strOutlook);
+	Send = document.all("buttonSend");
+	if (Send != null)
+		{
+			document.all("buttonSend").disabled	=	'';
+			return true;
+		}
+	}
+	catch(e)
+	{
+		alert(e.description);
+		document.all("buttonSend").disabled	=	'disabled';
+		return false;
+	}
+}
+
+function	SendResult(AttachName)
+{
+	strOutlook		= "Outlook"+".Application";
+	message 		= new ActiveXObject(strOutlook);
+	message      	= message.CreateItem(0);
+	message.To 	= "###@###";
+	message.Body 	= "Результат опроса (см. attach file)";
+	message.Attachments.Add(AttachName);
+	message.Subject = "результат опроса";
+	message.Display();
+	message.Send();
+
+}
+
+function OnClickRadioButtonSetDisabled(collectionRadioControl)
+{
+	for (i=0; i < collectionRadioControl.length; i++)
+	{
+		radioControl = collectionRadioControl.item(i);
+		if	(radioControl.value_unwrapControl.indexOf("radiounwrap",0)	!=	-1 && radioControl.value_unwrap == 'true')
+		{
+			unWrapControl 				= document.all.item(""+radioControl.value_unwrapControl);
+			if	(unWrapControl	!=	null)
+			{unWrapControl.disabled 	= !radioControl.checked;}
+		}
+	}
+}
+
+function CreateXMLDOMDocument()
+{
+	xmldoc = new ActiveXObject("msxml2.DOMDocument.4.0");
+	xmldoc.loadXML('<?xml version="1.0" encoding="UTF-8"?><Заголовок></Заголовок>');
+	return xmldoc;
+}
+
+function	GetDateforXML(simpDate)
+{
+	day		=	simpDate.getDate().toString();
+	day		=	day.length	==	1	?	("0"+day)	:	day;
+	month	=	(simpDate.getMonth()+1).toString();
+	month	=	month.length	==	1	?	"0"+month	:	month;
+	year		=	simpDate.getFullYear().toString();
+	hr			=	simpDate.getHours().toString();
+	hr			=	hr.length	==	1	?	"0"+hr	:	hr;
+	min		=	simpDate.getMinutes().toString();
+	min		=	min.length	==	1	?	"0"+min	:	min;
+	sec		=	simpDate.getSeconds().toString();
+	sec		=	sec.length	==	1	?	"0"+sec	:	sec;
+	
+	return ""+year+"-"+month+"-"+day+"T"+hr+":"+min+":"+sec;
+
+}
+
+function	CheckFormVis()
+{
+//	проверка полей, обязательных для заполнения
+MandatoryOK	=	true;
+i=0;
+	while (i	<	document.all.length)
+	{
+		str_xml_val	=	""+document.all(i).value_xml;
+		QuNum		=	parseInt("0"+document.all(i).QuNum,	10);
+		if	(document.all(i).mandatory	==	'true')
+		{
+			if	(str_xml_val.indexOf("input",	0)	!=	-1) // здесь обрабатываем поле ввода
+			{
+				if	(str_xml_val.indexOf("date",	0)	!=	-1) // здесь обрабатываем поле ввода типа Дата такое поле обрабатываем отдельно, т.к. оно трех-составное
+					{
+						val1		=	parseInt("0"+document.all(i).value,		10);
+						//val2		=	parseInt("0"+document.all(i+1).value,	10);
+						val3		=	parseInt("0"+document.all(i+14).value,	10);
+						QuText 	=	"Вопрос №" + QuNum + ". ";
+						if  (val1 < 1  | val1 > 31)
+						{
+							alert(QuText  + "Значение даты должно находиться в пределах от 1 до 31");
+							MandatoryOK	=	false;
+						}
+						if  (val3 < 1900)
+						{
+							alert(QuText + "Неверно введено значение года");
+							MandatoryOK	=	false;
+						}
+						i = i + 14;
+					}
+				else
+				{
+					val		=	document.all(i).value;
+					if	(val	==	"") 
+					{
+						//alert("Не заполнен вопрос, требующий обязательного ответа " + document.all(i-3).innerText);
+						alert("Не заполнен вопрос, требующий обязательного ответа (Вопрос №" + QuNum +")");
+						MandatoryOK	=	false;
+					}
+				}
+			}
+			else if	(str_xml_val.indexOf("select",0)	!=	-1) // здесь обрабатываем список выбора
+			{
+				QuText			=	document.all(i).innerText;
+				optionCollection	=	document.all(i).children;
+				
+				HaveAnswer = false;
+				for	(j = 1;	j < optionCollection.length; j++) // начинаем просмотр коллекции селектов с 1, потому что 0 индекс это пустое значение, которое мы искуственно добавили в список
+				{
+					HaveAnswer	=	Boolean(optionCollection.item(j).selected)	?	true	:	HaveAnswer;
+				}
+				if	(!HaveAnswer)
+				{
+						alert("Не заполнен вопрос, требующий обязательного ответа (Вопрос №" + QuNum +")");
+					MandatoryOK	=	false;
+				}
+			}
+			else if	(str_xml_val.indexOf("radio",	0)	!=	-1) // здесь обрабатываем радио-кнопки
+			{
+				QuText	=	document.all(i-3).innerText;
+				radioCollection	=	document.all(document.all(i).name);
+				radiounwrapCollection	=	document.all("radiounwrap" + document.all(i).value_QuId);
+
+				HaveAnswer = false;
+				for	(j = 0;	j < radioCollection.length; j++)
+				{
+					HaveAnswer	=	Boolean(radioCollection.item(j).checked)	?	true	:	HaveAnswer;
+				}
+				if	(!HaveAnswer)
+				{
+					alert("Не заполнен вопрос, требующий обязательного ответа (Вопрос №" + QuNum +")");
+					MandatoryOK	=	false;
+				}
+				radiounwrapCollectionlength	=	0;
+				if	(radiounwrapCollection	!=	null)
+				{
+					radiounwrapCollectionlength	=	radiounwrapCollection.length;
+				}
+				i	=	i	+	j	+	radiounwrapCollectionlength;
+			}
+			else if	(str_xml_val.indexOf("checkbox",	0)	!=	-1) // здесь обрабатываем чекбоксы
+			{
+				QuText	=	document.all(i-3).innerText;
+				checkboxCollection	=	document.all(document.all(i).name);
+				checkboxunwrapCollection	=	document.all("checkboxunwrap" + document.all(i).value_QuId);
+
+				HaveAnswer = false;
+				for	(j = 0;	j < checkboxCollection.length; j++)
+				{
+					HaveAnswer	=	Boolean(checkboxCollection.item(j).checked)	?	true	:	HaveAnswer;
+				}
+				if	(!HaveAnswer)
+				{
+					alert("Не заполнен вопрос, требующий обязательного ответа (Вопрос №" + QuNum +")");
+					MandatoryOK	=	false;
+				}
+				checkboxunwrapCollectionlength	=	0;
+				if	(checkboxunwrapCollection	!=	null)
+				{
+					checkboxunwrapCollectionlength	=	checkboxunwrapCollection.length;
+				}
+				i	=	i	+	j	+	checkboxunwrapCollectionlength;
+			}
+		}
+		else if	(str_xml_val.indexOf("table",0)	!=	-1) // здесь обрабатываем табличный вопрос
+		{
+			while	(str_xml_val.indexOf("table",0)	!=	-1)
+			{
+				str_xml_val	=	""+document.all(i).value_xml;
+				i++;
+			}
+		}
+		else
+		{
+			if	(str_xml_val.indexOf("input",	0)	!=	-1) // здесь обрабатываем поле ввода
+			{
+				if	(str_xml_val.indexOf("date",	0)	!=	-1) // здесь обрабатываем поле ввода типа Дата такое поле обрабатываем отдельно, т.к. оно трех-составное
+				{
+					val1		=	parseInt("0"+document.all(i).value,		10);
+					val3		=	parseInt("0"+document.all(i+14).value,	10);
+					QuText 	=	"Вопрос №" + QuNum + ". ";
+					if (val1 + val3 > 0)
+					{
+						if  (val1 < 1  | val1 > 31)
+						{
+							alert(QuText  + "Значение даты должно находиться в пределах от 1 до 31");
+							MandatoryOK	=	false;
+						}
+						if  (val3 < 1900)
+						{
+							alert(QuText + "Неверно введено значение года");
+							MandatoryOK	=	false;
+						}
+					}
+					i = i + 14;
+				}
+			}
+		}
+		i++;
+	}
+	
+	return		MandatoryOK;
+}
+
+function	CheckForm(SaveToFile)
+{
+var i, j;
+var FSO		=	new ActiveXObject("Scripting.FileSystemObject"); 
+var	Node_TitleOfExam,	Node_Exam,	Node_Question,	Node_Answer;
+var	CurDate	=	new Date();
+var	TotalRadioLength = 0;
+var	RadioAnswerWriting = false;
+var	GroupID = "";
+
+	if	(!CheckFormVis())
+	{
+		return;
+	}
+	if	(SaveToFile	==	1)
+	{	
+		FName	=	document.all("InputFilePath").value+GetFName();
+		if	(FName	==	'.rps')	
+			{
+				alert("Укажите путь для записи и имя файла."); 
+				return;
+			}
+	}
+	else
+	{
+		FName	=	FSO.GetSpecialFolder(2)+"\\opros"+GetFName();
+	}
+	
+if  (FSO.FileExists(FName) && (SaveToFile	==	1)) 
+{
+	if (! confirm("Найден файл: "+FName+". Перезаписать существущий файл?"))
+	{
+		return;
+	}
+}
+try
+{
+	outPut  	= 	FSO.CreateTextFile(FName, true, true);
+}
+catch(e)
+{
+	alert("Не удалось создать файл: "+FName);
+	return;
+}
+
+xmldoc 	=	CreateXMLDOMDocument(); // инициализируем выходной XML документ ответов
+
+i=0;
+	while (i	<	document.all.length)
+	{
+	//*********************************************************************************************************************
+		//outPut.WriteLine(""+i+" value_xml: "+document.all(i).value_xml+" name: "+document.all(i).tagName);//value_xml
+		
+		//if (isNaN(TotalRadioLength)) {TotalRadioLength = 0};
+		
+		str_xml_val	=	""+document.all(i).value_xml;
+		
+		if	(str_xml_val.indexOf("TitleOfExam",0)	!=	-1)
+		{
+			TitleDate	=	GetDateforXML(CurDate);
+			TitleVersion	=	document.all(i).value_TitleVersion;
+			personID		=	document.all(i).value_personID;
+			// для начала создадим узел Заголовка
+			Node_TitleOfExam	=	WriteXMLnodeTitleOfExam(xmldoc,	TitleDate, TitleVersion,	personID);
+		}
+		else if	(str_xml_val.indexOf("ResultOfExam",0)	!=	-1)
+		{
+			ExamDate	=	GetDateforXML(CurDate);
+			ExamId		=	document.all(i).value_ExamId;
+			ExamName	=	document.all(i).value_ExamName;
+			ExamIdMailing = document.all(i).value_ExamIdMailing;
+
+			// после того, как создан узел заголовка, надо создать узел результата опроса
+			Node_Exam		=	WriteXMLnodeResultOfExam(xmldoc,		Node_TitleOfExam,	ExamDate, ExamId, ExamName, ExamIdMailing);
+		}
+		else if	(str_xml_val.indexOf("input",0)	!=	-1) // здесь обрабатываем поле ввода
+		{
+			idQuestion	=	document.all(i).value_QuId;
+			GroupID		=	document.all(i).GroupID == null	?	"":	document.all(i).GroupID;
+			Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion);
+			if	(str_xml_val.indexOf("date",0)	!=	-1) // здесь обрабатываем поле ввода типа ДАТА
+			{
+				// после того, как создан узел вопроса, надо искать ответ на вопрос
+				// для поля ввода это будет его значение
+				Day	=	document.all(i).value;
+				i=i+2; // 1 инкремент это день, а второй это тег select. потом идут 12 месяцев, после них - год
+				for	(j=1;j<=12;j++)
+				{
+					if	(document.all(j-1+i).selected)
+					{
+						Month	=	j-1;
+					}
+				}
+				i=i+12;
+				Year	=	document.all(i).value;
+				Day	=	Day	==	''	?	'0'	:	Day;
+				Year	=	Year	==	''	?	'0'	:	Year;
+
+
+				DateToFile	=	GetDateforXML(new Date(eval(Year), Month, eval(Day)));
+				DateToFile		=	DateToFile=='1899-12-31T00:00:00'	?	" ":DateToFile;
+				Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Node_Question,	"Значение",	DateToFile,	GroupID);
+				
+			}
+			else	if	(str_xml_val.indexOf("phone",0)	!=	-1) // здесь обрабатываем поля ввода телефона
+			{
+				PhoneToFile	=	"";
+				stopPhone	=	false;
+				while(!stopPhone)
+				{
+					str_xml_val	=	""+document.all(i).value_xml;
+					stopPhone		=	str_xml_val	==	'stop'	?	true: false;
+					if	(str_xml_val.indexOf("phone",0)	!=	-1)
+					{
+						PhoneToFile	=	PhoneToFile+"¤"+document.all(i).value;
+					}
+					i++;
+				}
+				PhoneToFile	=	PhoneToFile=='¤¤¤¤¤'	?	" ":PhoneToFile;
+				Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Node_Question,	"Значение",	PhoneToFile.substring(1),	GroupID);
+			}
+			else	if	(str_xml_val.indexOf("address",0)	!=	-1) // здесь обрабатываем поля ввода адреса
+			{
+				AddressToFile	=	"";
+				stopAddress	=	false;
+				while(!stopAddress)
+				{
+					str_xml_val			=	""+document.all(i).value_xml;
+					stopAddress		=	str_xml_val	==	'stop'	?	true: false;
+					if	(str_xml_val.indexOf("address",0)	!=	-1)
+					{
+						AddressToFile	=	AddressToFile+"¤"+document.all(i).value;
+					}
+					i++;
+				}
+				AddressToFile	=	AddressToFile=='¤¤¤¤¤¤¤¤¤¤'	?	" ":AddressToFile;
+				Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Node_Question,	"Значение",	AddressToFile.substring(1),	GroupID);
+			}
+			else
+			{
+				//idQuestion	=	document.all(i).value_QuId;
+				//GroupID		=	document.all(i).GroupID == null	?	"":	document.all(i).GroupID;
+				//Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion);
+				// после того, как создан узел вопроса, надо искать ответ на вопрос
+				// для поля ввода это будет его значение
+				Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Node_Question,	"Значение",	document.all(i).value,	GroupID);
+			}
+		}
+		else if	(str_xml_val.indexOf("textarea",0)	!=	-1) // здесь обрабатываем текстовое поле
+		{
+			idQuestion	=	document.all(i).value_QuId;
+			GroupID		=	document.all(i).GroupID == null	?	"":	document.all(i).GroupID;
+			Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion);
+			Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Node_Question,	"Значение",	document.all(i).value,	GroupID);
+		}
+		else if	(str_xml_val.indexOf("option",0)	!=	-1) // здесь обрабатываем список выбора
+		{
+			if	(document.all(i).selected)
+			{
+				idQuestion		=	document.all(i).value_QuId;
+				GroupID			=	document.all(i).GroupID == null	?	"":	document.all(i).GroupID;
+				Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+				// после того, как создан узел вопроса, надо искать ответ на вопрос
+				// для списка выбора это будет выбранный ответ
+				idAnswer		=	""+document.all(i).value_AnId;
+				Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer,	"");
+			}
+		}
+		else if	(str_xml_val.indexOf("radio",0)	!=	-1) // здесь обрабатываем радио-кнопки
+		{
+			if (TotalRadioLength == 0 && document.all(i).tagName != "BLOCKQUOTE")
+			{
+				radioCollection			=	document.all(document.all(i).name);
+				radiounwrapCollection	=	document.all("IDradiounwrap" + document.all(i).value_QuId);
+				j = radioCollection.length;
+				RadioUnwrapCollectionlength	=	0;
+				if	(radiounwrapCollection	!=	null)
+				{
+					if	(radiounwrapCollection.length	!=	null)
+					{
+						RadioUnwrapCollectionlength	=	radiounwrapCollection.length;
+					}
+				}
+				TotalRadioLength =	i	+	j*2	+	RadioUnwrapCollectionlength;
+			}
+			
+			if	(document.all(i).checked)
+			{
+				idQuestion			=	document.all(i).value_QuId;
+				GroupID				=	document.all(i).GroupID == null	?	" ":	document.all(i).GroupID;
+				Node_Question		=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+				// после того, как создан узел вопроса, надо искать ответ на вопрос
+				// для радио-кнопок это будет отмеченный контрол
+				idAnswer		=	document.all(i).value_AnId;
+				//Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer,	"");
+				if	(document.all(i).value_unwrap	=	'true')
+				{
+					i++; // если есть развернутый ответ
+					Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer, document.all(i).value);
+					RadioAnswerWriting = true;
+				}
+				else
+				{// запишем без развернутого ответа, если он не нужен
+					Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer, "");
+					RadioAnswerWriting = true;
+				}
+			}
+			if ((TotalRadioLength <= i) && (!RadioAnswerWriting))
+			{
+			// запишем пустой ответ
+				idQuestion			=	document.all(i).value_QuId;
+				Node_Question		=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+				Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	" ", " ");
+				TotalRadioLength = 0;
+				RadioAnswerWriting = false;
+			}
+		}
+		else if	(str_xml_val.indexOf("checkbox",0)	!=	-1) // здесь обрабатываем чек-боксы
+		{
+		nodeExist	=	false;
+			while((str_xml_val.indexOf("checkbox",0)	!=	-1)	 &&	(i	<=	document.all.length))
+			{
+				str_xml_val	=	""+document.all(i).value_xml;
+				
+					if	(document.all(i).checked)
+					{
+					if	(!nodeExist)
+						{
+							idQuestion		=	document.all(i).value_QuId;
+							GroupID			=	document.all(i).GroupID == null	?	" ":	document.all(i).GroupID;
+							Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+							nodeExist			=	true;
+						}
+						// после того, как создан узел вопроса, надо искать ответ на вопрос
+						// для чекбоксов это все отмеченные варианты ответов
+						idAnswer		=	""+document.all(i).value_AnId;
+						if	(document.all(i).value_unwrap	=	'true')
+						{
+							i++; // если есть развернутый ответ
+							Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer, document.all(i).value);
+						}
+						else
+						{// запишем без развернутого ответа, если он не нужен
+							Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer, "");
+						}
+					}
+					else
+					{
+					// это для пустого вопроса, если не будет найдено ни одного ответа
+						if (document.all(i).tagName == "INPUT")
+						{
+							idQuestion		=	document.all(i).value_QuId;
+							idAnswer2		=	"00000000-0000-0000-0000-000000000000";
+						}	
+					}
+				i++;
+			}
+			if	(!nodeExist)
+			// если после обхода всех чекбоксов так и не нашли ответ, то запишем просто пустой узел вопроса без ответа
+				{
+					Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+					Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Node_Question,	idAnswer2, " ");
+					nodeExist			=	true;
+				}
+		}
+		else if	(str_xml_val.indexOf("table",0)	!=	-1) // здесь обрабатываем табличный вопрос
+		{
+			nodeExist		=	false;
+			RowNumber	=	1;
+			j	=	0;
+			num_col				=	document.all(i).num_col;
+			num_row				=	0+document.all(i).num_row;
+			idQuestion			=	document.all(i).value_QuId;
+//			if	(num_row < 2)
+//			{ 
+//				i++;
+//				i++;
+//				continue;
+//			}
+			GroupID			=	document.all(i).GroupID == null	?	"":	document.all(i).GroupID;
+			Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Node_Exam,	idQuestion,	GroupID);
+			while((str_xml_val.indexOf("table",0)	!=	-1)	&&	(i	<=	document.all.length))
+			{
+				str_xml_val	=	""+document.all(i).value_xml;
+				if	(str_xml_val.indexOf("tableinput",0)	!=	-1)
+				{
+					if	(!nodeExist)
+					{
+						Row_Node			=	WriteXMLnodeTable(xmldoc,	Node_Question,	RowNumber);
+						nodeExist			=	true;
+					}
+					idQuestion	=	document.all(i).value_QuId;
+					Sub_Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Row_Node,	idQuestion);
+					if	(str_xml_val.indexOf("date",0)	!=	-1) // здесь обрабатываем поле ввода типа ДАТА
+					{
+						// после того, как создан узел вопроса, надо искать ответ на вопрос
+						// для поля ввода это будет его значение
+						Day	=	document.all(i).value;
+						i=i+2;
+						for	(k=1;k<=12;k++)
+						{
+							if	(document.all(k-1+i).selected)
+							{
+								Month	=	k-1;
+							}
+						}
+						i=i+12;
+						Year	=	document.all(i).value;
+						Day	=	Day	==	''	?	'0'	:	Day;
+						Year	=	Year	==	''	?	'0'	:	Year;
+						DateToFile		=	GetDateforXML(new Date(eval(Year), eval(Month), eval(Day)));
+						DateToFile		=	DateToFile=='1899-12-31T00:00:00'	?	"":DateToFile;
+						
+						Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Sub_Node_Question,	"Значение",	DateToFile);
+						j++;	// счетчик вопросов с начала таблицы
+						if	(j %	num_col ==	0)
+						{
+							RowNumber	=	RowNumber	+	1;
+							nodeExist		=	false;
+						}
+					} // end if date
+					else	if	(str_xml_val.indexOf("phone",0)	!=	-1) // здесь обрабатываем поля ввода телефона
+					{
+						i++;	// если телефон находится в табличном вопросе, то пропустим тег table
+						PhoneToFile	=	"";
+						stopPhone	=	false;
+						while(!stopPhone)
+						{
+							str_xml_val	=	""+document.all(i).value_xml;
+							stopPhone		=	str_xml_val	==	'stop'	?	true: false;
+							if	(str_xml_val.indexOf("phone",0)	!=	-1)
+							{
+								PhoneToFile	=	PhoneToFile+"¤"+document.all(i).value;
+							}
+							i++;
+						}
+						PhoneToFile	=	PhoneToFile=='¤¤¤¤¤'	?	"":PhoneToFile;
+						Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Sub_Node_Question,	"Значение",	PhoneToFile.substring(1));
+								j++;	// счетчик вопросов с начала таблицы
+								if	(j %	num_col ==	0)
+								{
+									RowNumber	=	RowNumber	+	1;
+									nodeExist		=	false;
+								}
+					} // end if phone
+					else	if	(str_xml_val.indexOf("address",0)	!=	-1) // здесь обрабатываем поля ввода адреса
+					{
+						i++;	// если адрес находится в табличном вопросе, то пропустим тег table
+						AddressToFile	=	"";
+						stopAddress	=	false;
+						while(!stopAddress)
+						{
+							str_xml_val			=	""+document.all(i).value_xml;
+							stopAddress		=	str_xml_val	==	'stop'	?	true: false;
+							if	(str_xml_val.indexOf("address",0)	!=	-1)
+							{
+								AddressToFile	=	AddressToFile+"¤"+document.all(i).value;
+							}
+							i++;
+						}
+						AddressToFile	=	AddressToFile=='¤¤¤¤¤¤¤¤¤¤'	?	"":AddressToFile;
+						Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Sub_Node_Question,	"Значение",	AddressToFile.substring(1));
+								j++;	// счетчик вопросов с начала таблицы
+								if	(j %	num_col ==	0)
+								{
+									RowNumber	=	RowNumber	+	1;
+									nodeExist		=	false;
+								}
+					} // end if address
+					else
+					{
+						//idQuestion	=	document.all(i).value_QuId;
+						//Sub_Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Row_Node,	idQuestion);
+						// после того, как создан узел вопроса, надо искать ответ на вопрос
+						// для поля ввода это будет его значение
+						Node_Answer	=	WriteXMLnodeAnswer(xmldoc,	Sub_Node_Question,	"Значение",	document.all(i).value);
+						j++;	// счетчик вопросов с начала таблицы
+						if	(j %	num_col ==	0)
+						{
+							RowNumber	=	RowNumber	+	1;
+							nodeExist		=	false;
+						}
+					}
+				} // end if tableinput
+				else if	(str_xml_val.indexOf("tableselect",0)	!=	-1)
+				{
+					if	(document.all(i).selected)
+					{
+						if	(!nodeExist)
+						{
+							Row_Node			=	WriteXMLnodeTable(xmldoc,	Node_Question,	RowNumber);
+							nodeExist			=	true;
+						}
+						idQuestion			=	document.all(i).value_QuId;
+						Sub_Node_Question	=	WriteXMLnodeQuestion(xmldoc,	Row_Node,	idQuestion);
+						// после того, как создан узел вопроса, надо искать ответ на вопрос
+						// для списка выбора это будет выбранный ответ
+						idAnswer		=	""+document.all(i).value_AnId;
+						if (idAnswer != "00000000-0000-0000-0000-000000000000") // если выбран непустой вариант ответа, тогда запишем его
+						{
+							Node_Answer	=	WriteXMLnodeChoiseAnswer(xmldoc,	Sub_Node_Question,	idAnswer,	"");
+						}
+						j++;	// счетчик вопросов с начала таблицы
+						if	(j %	num_col ==	0)
+						{
+							RowNumber	=	RowNumber	+	1;
+							nodeExist		=	false;
+						}
+					}
+				}
+				i++;
+				str_xml_val			=	""+document.all(i).value_xml;
+			}
+	//		WriteXMLnodeTable(xmldoc,	Node,	RowNumber) 
+
+		}
+		 i++;
+	}	// конец цикла обхода тегов
+outPut.WriteLine(xmldoc.xml);
+
+outPut.Close();
+
+FullFName	=	FSO.GetAbsolutePathName(FName);
+
+if	(SaveToFile	==	1)
+	{	
+		alert("Записан файл: "+FullFName)
+	}
+	else
+	{
+		SendResult(FullFName);
+	}
+
+return true;
+}
+
+function WriteXMLnodeChoiseAnswer(xmldoc,	Node,	idAnswer,	UnwrapAnswer) // узел варианта ответа
+{	
+	newEl				=	xmldoc.createElement("ВариантОтвета");
+	IdOfAnswer		=	xmldoc.createAttribute("Ид");
+	IdOfAnswer.value 	=	String(idAnswer);
+	newEl.setAttributeNode(IdOfAnswer);
+
+	if	(UnwrapAnswer !=	""	&&	UnwrapAnswer !=	null)
+	{
+		UnwAnswer			=	xmldoc.createAttribute("РазвернутыйОтвет");
+		UnwAnswer.value 	=	String(UnwrapAnswer);
+		newEl.setAttributeNode(UnwAnswer);
+	}
+	Node.appendChild(newEl);
+	
+	return	newEl;
+}	
+
+
+function WriteXMLnodeQuestion(xmldoc,	Node,	idQuestion)
+{	
+	root		=	Node;	//xmldoc.documentElement;
+	newEl	=	xmldoc.createElement("Вопрос");
+	root.appendChild(newEl);
+	IdOfQuestion		=	xmldoc.createAttribute("Ид");
+	IdOfQuestion.value 	=	String(idQuestion);
+	newEl.setAttributeNode(IdOfQuestion);
+//	if	(GroupID !=	""	&&	GroupID !=	null)
+//	{
+//		newAttr			=	xmldoc.createAttribute("ИдГруппы");
+//		newAttr.value 	=	String(GroupID);
+//		newEl.setAttributeNode(newAttr);
+//	}
+	return	newEl;
+}	
+
+function WriteXMLnodeAnswer(xmldoc,	QuestionNode,	NameOfChild,	ValOfChild)
+{
+	newEl		=	xmldoc.createElement(NameOfChild);
+	newEl.text	=	ValOfChild;
+	QuestionNode.appendChild(newEl);
+//	if	(GroupID !=	""	&&	GroupID !=	null)
+//	{
+//		newAttr			=	xmldoc.createAttribute("ИдГруппы");
+//		newAttr.value 	=	String(GroupID);
+//		QuestionNode.setAttributeNode(newAttr);
+//	}
+}
+
+function WriteXMLnodeResultOfExam(xmldoc,	Node,	ExamDate, ExamId, ExamName, ExamIdMailing) 
+{	
+	root		=	Node;	//это заголовок
+	newEl	=	xmldoc.createElement("РезультатОпроса");
+	root.appendChild(newEl);
+	newAttr		=	xmldoc.createAttribute("ДатаЗаполненияАнкеты");
+	newAttr.value 	=	String(ExamDate);
+	newEl.setAttributeNode(newAttr);
+
+	newAttr		=	xmldoc.createAttribute("ИдАнкеты");
+	newAttr.value 	=	String(ExamId);
+	newEl.setAttributeNode(newAttr);
+
+	newAttr		=	xmldoc.createAttribute("НаименованиеАнкеты");
+	newAttr.value 	=	String(ExamName);
+	newEl.setAttributeNode(newAttr);
+
+	newAttr		=	xmldoc.createAttribute("ИдРассылки");
+	newAttr.value 	=	String(ExamIdMailing);
+	newEl.setAttributeNode(newAttr);
+
+	return	newEl;
+}	
+
+function WriteXMLnodeTable(xmldoc,	Node,	RowNumber) 
+{	
+	root		=	Node;	//это узел вопроса
+	newEl	=	xmldoc.createElement("СтрокаТаблицы");
+	root.appendChild(newEl);
+	newAttr		=	xmldoc.createAttribute("НомерСтроки");
+	newAttr.value 	=	String(RowNumber);
+	newEl.setAttributeNode(newAttr);
+
+	return	newEl;
+}	
+
+function WriteXMLnodeTitleOfExam(xmldoc,	TitleDate, TitleVersion,	personID) 
+{	
+	root				=	xmldoc.documentElement; // это заголовок
+	newAttr			=	xmldoc.createAttribute("ДатаФормирования");
+	newAttr.value 	=	String(TitleDate);
+	root.setAttributeNode(newAttr);
+
+	newAttr			=	xmldoc.createAttribute("ВерсияФормата");
+	newAttr.value 	=	String(TitleVersion);
+	root.setAttributeNode(newAttr);
+
+	newAttr			=	xmldoc.createAttribute("ИдОпрашиваемого");
+	newAttr.value 	=	String(personID);
+	root.setAttributeNode(newAttr);
+
+	return	root;
+}	
+]]></script>
+			<body bgcolor="OLDLACE">
+				<input value_xml="TitleOfExam" value_TitleVersion="{@ВерсияФормата}" value_personID="{@ИдОпрашиваемого}" type="hidden"/>
+				<xsl:apply-templates select="node()">
+					<!--применяем шаблоны ко всем дочерним узлам Заголовка-->
+				</xsl:apply-templates>
+				<br/>
+				<blockquote>
+					<table>
+						<tbody>
+#КонецОбласти
+#Область Кнопки
+							<tr>
+								<td>
+									<button name="buttonSend" type="button" onclick="CheckForm()" style="width: 200; color:black; bgcolor: red;font-weight:bold; cursor:hand;">
+										<span style="width: 200; text-align:center;">Отправить на ###@###</span>
+									</button>
+								</td>
+							</tr>
+#КонецОбласти
+#Область ПослеКнопок
+							<tr>
+								<td>
+									<button name="buttonSaveToFile" type="button" onclick="CheckForm(1)" style="width: 200; color:black; bgcolor: red;font-weight:bold; cursor:hand;">
+										<span style="width: 200; text-align:center;">Сохранить в файл</span>
+									</button>
+								</td>
+								<td>
+									<input name="InputFilePath" style="left:0; position:relative; z-index:0">.rps</input>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+					<script language="javascript"><![CDATA[CheckMail()]]></script>
+				</blockquote>
+			</body>
+		</html>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета">
+		<input name="ResultOfExam" value_xml="ResultOfExam" value_ExamId="{@Ид}" value_ExamName="{@Наименование}" value_ExamIdMailing="{@ИдРассылки}" type="hidden"/>
+		<h2>
+			<xsl:value-of select="@Наименование"/>
+		</h2>
+		<hr/>
+		<br/>
+		<span>
+			<xsl:value-of select="@Комментарий"/>
+		</span>
+		<br/>
+		<br/>
+		<xsl:apply-templates select="child::*"/>
+		<!--применяем шаблоны ко всем подчиненным узлам Анкеты-->
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Группа" name="ШаблонГруппы">
+		<div style="MARGIN-RIGHT: 0px;MARGIN-TOP: 2px;MARGIN-BOTTOM: 0px; 
+BORDER-TOP: solid; BORDER-BOTTOM: solid; BORDER-LEFT: solid; BORDER-RIGHT: solid;
+BORDER-TOP-STYLE:groove; BORDER-BOTTOM-STYLE:groove; BORDER-LEFT-STYLE:groove; BORDER-RIGHT-STYLE:groove; 
+PADDING-LEFT: 5px; PADDING-BOTTOM:5px; WIDTH: 600px;">
+			<h4 align="left">
+				<xsl:value-of select="@Наименование"/>
+			</h4>
+			<xsl:apply-templates select="node()"/>
+		</div>
+		<br/>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/ВариантОтвета|/Заголовок/Анкета/Группа/Вопрос/ВариантОтвета" name="ШаблонСписокВыбораВариантыОтветов">
+		<xsl:param name="GroupID"/>
+		<option value_xml="{concat('option', ../@Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" name="{concat('option', ../@Ид)}" GroupID="{$GroupID}">
+			<xsl:value-of select="@Наименование"/>
+		</option>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/КолонкаТаблицы/ВариантОтвета|/Заголовок/Анкета/Группа/Вопрос/КолонкаТаблицы/ВариантОтвета" name="ШаблонСписокВыбораВариантыОтветовВТаблице">
+		<option value_xml="{concat('tableselect', @Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" name="{concat('tableselect', @Ид)}">
+			<xsl:value-of select="@Наименование"/>
+		</option>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/ВариантОтвета|/Заголовок/Анкета/Группа/Вопрос/ВариантОтвета" name="ШаблонПереключательВариантыОтветов">
+		<xsl:param name="GroupID"/>
+		<xsl:variable name="ИмяПереключателя" select="concat('radiocontrol', ../@Ид)"/>
+		<xsl:variable name="ПредставлениеПереключателя" select="@Наименование"/>
+		<blockquote id="{concat('radioBQ', @Ид)}" value_xml="{concat('radioBQ', @Ид)}" value_unwrap="{@ТребуетРазвернутыйОтвет}" QuNum="{js:GetCurrentNumber()}" value_QuId="{../@Ид}" dir="ltr" style="MARGIN-RIGHT: 0px;MARGIN-TOP: 2px;MARGIN-BOTTOM: 2px;">
+			<input type="radio" value="{@Ид}" name="{$ИмяПереключателя}" id="{$ИмяПереключателя}" value_xml="{concat('radio', @Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" value_unwrap="{@ТребуетРазвернутыйОтвет}" value_unwrapControl="{concat('IDradiounwrap', ../@Ид, @Ид)}" mandatory="{../@Обязательный}" QuNum="{js:GetCurrentNumber()}" onclick='OnClickRadioButtonSetDisabled(document.all(""+this.name));' GroupID="{$GroupID}">
+				<xsl:value-of select="$ПредставлениеПереключателя"/>
+			</input>
+			<xsl:if test="@ТребуетРазвернутыйОтвет = 'true'">
+				<input id="{concat('IDradiounwrap', ../@Ид)}" name="{concat('IDradiounwrap', ../@Ид, @Ид)}" type="text" disabled="disabled" style="MARGIN-LEFT: 10px;MARGIN-TOP: 2px;MARGIN-BOTTOM: 2px;" value_xml="{concat('IDradiounwrap', ../@Ид, @Ид)}" value_QuId="{../@Ид}" GroupID="{$GroupID}"/>
+			</xsl:if>
+		</blockquote>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонПолеВвода">
+		<xsl:param name="GroupID"/>
+		<tr valign="top">
+			<td valign="top">№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+				<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+				<!--ПолеВвода: -->
+				<xsl:value-of select="@Наименование"/>
+			</td>
+			<td>
+				<!--здесь содержится путь для вывода результата опроса в узел результирующего XML файла ответов-->
+				<xsl:variable name="ПутьВыводаДляПоляВвода" select="concat('input', @Ид)"/>
+				<span style="MARGIN-LEFT: 5px;">
+					<xsl:choose>
+						<xsl:when test="@ТипЗначенийОтвета = 'Дата'">
+							<input type="text" size="2" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'date')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							<select type="text" name="{$ПутьВыводаДляПоляВвода}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}">
+								<option value="Январь">Январь</option>
+								<option value="Февраль">Февраль</option>
+								<option value="Март">Март</option>
+								<option value="Апрель">Апрель</option>
+								<option value="Май">Май</option>
+								<option value="Июнь">Июнь</option>
+								<option value="Июль">Июль</option>
+								<option value="Август">Август</option>
+								<option value="Сентябрь">Сентябрь</option>
+								<option value="Октябрь">Октябрь</option>
+								<option value="Ноябрь">Ноябрь</option>
+								<option value="Декабрь">Декабрь</option>
+							</select>
+							<input type="text" size="4" name="{$ПутьВыводаДляПоляВвода}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+						</xsl:when>
+						<xsl:when test="contains(@ТипЗначенийОтвета, 'Телефон¤') and not(contains(@ТипЗначенийОтвета,  'МестныйТелефон¤'))">
+							<table style="font-size:xx-small; MARGIN-LEFT: 5px;" border="0" cellpadding="0" cellspacing="0">
+								<tbody>
+									<tr style="valign=top">
+										<td>код страны</td>
+										<td>код города</td>
+										<td>номер</td>
+										<td>добавочн.</td>
+										<td>комментарий</td>
+									</tr>
+									<tr>
+										<td>
+											<input type="text" size="5" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'phone')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+										</td>
+										<td>
+											<input type="text" size="5" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'phone')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+										</td>
+										<td>
+											<input type="text" size="5" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'phone')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+										</td>
+										<td>
+											<input type="text" size="5" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'phone')}" value_QuId="{@Ид}" QuNum="{js:GetCurrentNumber()}" mandatory="{@Обязательный}" GroupID="{$GroupID}"/>
+										</td>
+										<td>
+											<input type="text" size="5" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'phone')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+										</td>
+									</tr>
+								</tbody>
+								<input type="hidden" value_xml="stop"/>
+							</table>
+						</xsl:when>
+						<xsl:when test="contains(@ТипЗначенийОтвета, 'Адрес¤')">
+							<table style="font-size:xx-small; MARGIN-LEFT: 5px;" border="0" cellpadding="0" cellspacing="0">
+								<tbody>
+									<tr>
+										<tr>
+											<td>индекс</td>
+											<td>регион</td>
+											<td>район</td>
+										</tr>
+										<tr>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+										</tr>
+										<tr>
+											<td>город</td>
+											<td>нас. пункт</td>
+											<td>улица</td>
+										</tr>
+										<tr>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+										</tr>
+										<tr>
+											<td>дом</td>
+											<td>корпус</td>
+											<td>квартира</td>
+										</tr>
+										<tr>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+											<td>
+												<input type="text" size="15" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="3">комментарий</td>
+										</tr>
+										<tr>
+											<td colspan="3">
+												<input type="text" name="{$ПутьВыводаДляПоляВвода}" size="57" value_xml="{concat($ПутьВыводаДляПоляВвода, 'address')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+											</td>
+										</tr>
+									</tr>
+								</tbody>
+								<input type="hidden" value_xml="stop"/>
+							</table>
+						</xsl:when>
+						<xsl:otherwise>
+							<xsl:if test="@Длина &lt;= 60">
+								<input type="text" name="{$ПутьВыводаДляПоляВвода}" size="{@Длина}" maxlength="{@Длина}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}" TypeOfValue="{@ТипЗначенийОтвета}" onchange="CheckNumber(this)"/>
+							</xsl:if>
+							<xsl:if test="@Длина > 60">
+								<input type="text" name="{$ПутьВыводаДляПоляВвода}" size="60" maxlength="{@Длина}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}" TypeOfValue="{@ТипЗначенийОтвета}" onchange="CheckNumber(this)"/>
+							</xsl:if>
+						</xsl:otherwise>
+					</xsl:choose>
+				</span>
+			</td>
+		</tr>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонТекст">
+		<xsl:param name="GroupID"/>
+		<br>
+			<tr valign="top">
+				<td valign="top">№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+					<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+					<!--Текст: -->
+					<xsl:value-of select="@Наименование"/>
+				</td>
+				<td>
+					<!--здесь содержится путь для вывода результата опроса в узел результирующего XML файла ответов-->
+					<xsl:variable name="ПутьВыводаДляТекста" select="concat('textarea', @Ид)"/>
+					<span style="MARGIN-LEFT: 5px;">
+						<textarea name="{$ПутьВыводаДляТекста}" rows="5" cols="47" value_xml="{$ПутьВыводаДляТекста}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+					</span>
+				</td>
+			</tr>
+		</br>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонСписокВыбора">
+		<xsl:param name="GroupID"/>
+		<tr>
+			<td>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+				<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+				<xsl:value-of select="@Наименование"/>
+			</td>
+			<td>
+				<xsl:variable name="ПутьВыводаДляСпискаВыбора" select="concat('select', @Ид)"/>
+				<span style="MARGIN-LEFT: 5px;">
+					<select name="{$ПутьВыводаДляСпискаВыбора}" value_xml="{$ПутьВыводаДляСпискаВыбора}" size="0" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}">
+						<xsl:for-each select="ВариантОтвета">
+							<xsl:call-template name="ШаблонСписокВыбораВариантыОтветов">
+								<xsl:with-param name="GroupID" select="$GroupID"/>
+							</xsl:call-template>
+						</xsl:for-each>
+					</select>
+				</span>
+			</td>
+		</tr>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/ВариантОтвета|/Заголовок/Анкета/Группа/Вопрос/ВариантОтвета" name="ШаблонФлажокВариантыОтветов">
+		<xsl:param name="GroupID"/>
+		<xsl:variable name="ИмяПереключателя" select="../@Наименование"/>
+		<xsl:variable name="ПредставлениеПереключателя" select="@Наименование"/>
+		<blockquote dir="ltr" style="MARGIN-RIGHT: 0px;MARGIN-TOP: 2px;MARGIN-BOTTOM: 2px;" value_xml="{concat('checkbox', @Ид)}">
+			<xsl:choose>
+				<xsl:when test="@ТребуетРазвернутыйОтвет = 'true'">
+					<input type="checkbox" name="{concat('checkbox', ../@Ид)}" value_xml="{concat('checkbox', @Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" value_unwrap="{@ТребуетРазвернутыйОтвет}" value_unwrapControl="{concat('checkboxunwrap', @Ид)}" mandatory="{../@Обязательный}" QuNum="{js:GetCurrentNumber()}" onclick='unWrapControl = document.all.item(""+this.value_unwrapControl);
+unWrapControl.disabled = !this.checked;' GroupID="{$GroupID}">
+						<xsl:value-of select="$ПредставлениеПереключателя"/>
+					</input>
+				</xsl:when>
+				<xsl:otherwise>
+					<input type="checkbox" name="{concat('checkbox', ../@Ид)}" value_xml="{concat('checkbox', @Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" value_unwrap="{@ТребуетРазвернутыйОтвет}" mandatory="{../@Обязательный}" QuNum="{js:GetCurrentNumber()}">
+						<xsl:value-of select="$ПредставлениеПереключателя"/>
+					</input>
+				</xsl:otherwise>
+			</xsl:choose>
+			<xsl:if test="@ТребуетРазвернутыйОтвет = 'true'">
+				<input name="{concat('checkboxunwrap', @Ид)}" id="{concat('checkboxunwrap', ../@Ид)}" type="text" disabled="disabled" style="MARGIN-LEFT: 10px;MARGIN-TOP: 2px;MARGIN-BOTTOM: 2px;" value_xml="{concat('checkboxunwrap', @Ид)}" value_QuId="{../@Ид}" value_AnId="{@Ид}" GroupID="{$GroupID}"/>
+			</xsl:if>
+		</blockquote>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонФлажок">
+		<xsl:param name="GroupID"/>
+		<div>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+			<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+			<xsl:apply-templates select="@Наименование"/>
+			<br/>
+			<xsl:for-each select="ВариантОтвета">
+				<xsl:call-template name="ШаблонФлажокВариантыОтветов">
+					<xsl:with-param name="GroupID" select="$GroupID"/>
+				</xsl:call-template>
+			</xsl:for-each>
+		</div>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонПереключатель">
+		<xsl:param name="GroupID"/>
+		<div>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+			<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+			<xsl:apply-templates select="@Наименование"/>
+			<br/>
+			<xsl:for-each select="ВариантОтвета">
+				<xsl:call-template name="ШаблонПереключательВариантыОтветов">
+					<xsl:with-param name="GroupID" select="$GroupID"/>
+				</xsl:call-template>
+			</xsl:for-each>
+		</div>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/КолонкаТаблицы" name="ШаблонПолеВводаВТаблице">
+		<xsl:param name="GroupID"/>
+		<!--ПолеВвода в таблице-->
+		<!--здесь содержится путь для вывода результата опроса в узел результирующего XML файла ответов-->
+		<xsl:variable name="ПутьВыводаДляПоляВвода" select="concat('input', @Ид)"/>
+		<xsl:choose>
+			<xsl:when test="@ТипЗначенийОтвета = 'Дата'">
+				<input type="text" name="{concat('tableinputdate', @Ид)}" value_xml="{concat('tableinputdate', @Ид)}" size="2" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+				<select type="text" name="{concat('tableinput', @Ид)}" value_xml="{concat('tableinput', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}">
+					<option value="Январь">Январь</option>
+					<option value="Февраль">Февраль</option>
+					<option value="Март">Март</option>
+					<option value="Апрель">Апрель</option>
+					<option value="Май">Май</option>
+					<option value="Июнь">Июнь</option>
+					<option value="Июль">Июль</option>
+					<option value="Август">Август</option>
+					<option value="Сентябрь">Сентябрь</option>
+					<option value="Октябрь">Октябрь</option>
+					<option value="Ноябрь">Ноябрь</option>
+					<option value="Декабрь">Декабрь</option>
+				</select>
+				<input type="text" name="{concat('tableinput', @Ид)}" value_xml="{concat('tableinput', @Ид)}" size="4" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+			</xsl:when>
+			<xsl:when test="contains(@ТипЗначенийОтвета, 'Телефон¤')">
+				<table value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" style="font-size:xx-small; MARGIN-LEFT: 5px;" border="0" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td>код страны</td>
+							<td>код города</td>
+							<td>номер</td>
+							<td>добавочн.</td>
+							<td>комментарий</td>
+						</tr>
+						<tr>
+							<td>
+								<input type="text" size="5" name="{concat('tableinputphone', @Ид)}" value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							</td>
+							<td>
+								<input type="text" size="5" name="{concat('tableinputphone', @Ид)}" value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							</td>
+							<td>
+								<input type="text" size="5" name="{concat('tableinputphone', @Ид)}" value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							</td>
+							<td>
+								<input type="text" size="5" name="{concat('tableinputphone', @Ид)}" value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							</td>
+							<td>
+								<input type="text" size="5" name="{concat('tableinputphone', @Ид)}" value_xml="{concat('tableinputphone', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+							</td>
+						</tr>
+					</tbody>
+					<input type="hidden" value_xml="stop"/>
+				</table>
+			</xsl:when>
+			<xsl:when test="contains(@ТипЗначенийОтвета, 'Адрес¤')">
+				<table value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" style="font-size:xx-small; MARGIN-LEFT: 5px;" border="0" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<tr>
+								<td>индекс</td>
+								<td>регион</td>
+								<td>район</td>
+							</tr>
+							<tr>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>город</td>
+								<td>нас. пункт</td>
+								<td>улица</td>
+							</tr>
+							<tr>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>дом</td>
+								<td>корпус</td>
+								<td>квартира</td>
+							</tr>
+							<tr>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+								<td>
+									<input type="text" size="15" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="3">комментарий</td>
+							</tr>
+							<tr>
+								<td colspan="3">
+									<input type="text" size="57" name="{concat('tableinputaddress', @Ид)}" value_xml="{concat('tableinputaddress', @Ид)}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+								</td>
+							</tr>
+						</tr>
+					</tbody>
+					<input type="hidden" value_xml="stop"/>
+				</table>
+			</xsl:when>
+			<xsl:otherwise>
+				<input type="text" name="{concat('tableinput', @Ид)}" value_xml="{concat('tableinput', @Ид)}" value_QuId="{@Ид}" QuNum="{js:GetCurrentNumber()}" mandatory="{@Обязательный}" TypeOfValue="{@ТипЗначенийОтвета}" onchange="CheckNumber(this)"/>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/КолонкаТаблицы" name="ШаблонСписокВыбораВТаблице">
+		<xsl:variable name="ПутьВыводаДляСпискаВыбора" select="concat('select', @Ид)"/>
+		<select name="{concat('table', $ПутьВыводаДляСпискаВыбора, @Ид)}" value_xml="{concat('table', $ПутьВыводаДляСпискаВыбора, @Ид)}" value_QuId="{@Ид}" size="0">
+			<xsl:for-each select="ВариантОтвета">
+				<xsl:call-template name="ШаблонСписокВыбораВариантыОтветовВТаблице"/>
+			</xsl:for-each>
+		</select>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонПолеВводаВОднойСтроке">
+		<xsl:param name="GroupID"/>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+		<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+		<!--ПолеВвода: -->
+		<xsl:value-of select="@Наименование"/>
+		<!--здесь содержится путь для вывода результата опроса в узел результирующего XML файла ответов-->
+		<xsl:variable name="ПутьВыводаДляПоляВвода" select="concat('input', @Ид)"/>
+		<span style="MARGIN-LEFT: 5px;">
+			<xsl:choose>
+				<xsl:when test="@ТипЗначенийОтвета = 'Дата'">
+					<input type="text" size="2" name="{$ПутьВыводаДляПоляВвода}" value_xml="{concat($ПутьВыводаДляПоляВвода, 'date')}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+					<select type="text" name="{$ПутьВыводаДляПоляВвода}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}">
+						<option value="Январь">Январь</option>
+						<option value="Февраль">Февраль</option>
+						<option value="Март">Март</option>
+						<option value="Апрель">Апрель</option>
+						<option value="Май">Май</option>
+						<option value="Июнь">Июнь</option>
+						<option value="Июль">Июль</option>
+						<option value="Август">Август</option>
+						<option value="Сентябрь">Сентябрь</option>
+						<option value="Октябрь">Октябрь</option>
+						<option value="Ноябрь">Ноябрь</option>
+						<option value="Декабрь">Декабрь</option>
+					</select>
+					<input type="text" size="4" name="{$ПутьВыводаДляПоляВвода}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+				</xsl:when>
+				<xsl:otherwise>
+					<input type="text" name="{$ПутьВыводаДляПоляВвода}" value_xml="{$ПутьВыводаДляПоляВвода}" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}"/>
+				</xsl:otherwise>
+			</xsl:choose>
+		</span>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонСписокВыбораВОднойСтроке">
+		<xsl:param name="GroupID"/>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+		<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+		<xsl:value-of select="@Наименование"/>
+		<xsl:variable name="ПутьВыводаДляСпискаВыбора" select="concat('select', @Ид)"/>
+		<span style="MARGIN-LEFT: 5px;">
+			<select name="{$ПутьВыводаДляСпискаВыбора}" value_xml="{$ПутьВыводаДляСпискаВыбора}" size="0" value_QuId="{@Ид}" mandatory="{@Обязательный}" QuNum="{js:GetCurrentNumber()}" GroupID="{$GroupID}">
+				<xsl:for-each select="ВариантОтвета">
+					<xsl:call-template name="ШаблонСписокВыбораВариантыОтветов">
+						<xsl:with-param name="GroupID" select="$GroupID"/>
+					</xsl:call-template>
+				</xsl:for-each>
+			</select>
+		</span>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонФлажокВТаблице">
+		<xsl:for-each select="ВариантОтвета">
+			<xsl:call-template name="ШаблонФлажокВариантыОтветов"/>
+		</xsl:for-each>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос" name="ШаблонПереключательВТаблице">
+		<xsl:for-each select="ВариантОтвета">
+			<xsl:call-template name="ШаблонПереключательВариантыОтветов"/>
+		</xsl:for-each>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/КолонкаТаблицы|/Заголовок/Анкета/Группа/Вопрос/КолонкаТаблицы" name="ШаблонСтрокаТаблицы">
+		<xsl:param name="ind" select="0"/>
+		<xsl:param name="GroupID"/>
+		<xsl:if test="$ind &gt; 0">
+			<tr valign="top" value_xml="{concat('table', @Ид)}">
+				<xsl:for-each select="child::*">
+					<td valign="top" value_xml="{concat('table', @Ид)}">
+						<xsl:if test="@Представление= 'ПолеВвода'">
+							<xsl:call-template name="ШаблонПолеВводаВТаблице"/>
+						</xsl:if>
+						<xsl:if test="@Представление= 'СписокВыбора'">
+							<xsl:call-template name="ШаблонСписокВыбораВТаблице"/>
+						</xsl:if>
+						<xsl:if test="@Представление= 'Флажок'">
+							<xsl:call-template name="ШаблонФлажокВТаблице"/>
+						</xsl:if>
+						<xsl:if test="@Представление= 'Переключатель'">
+							<xsl:call-template name="ШаблонПереключательВТаблице"/>
+						</xsl:if>
+					</td>
+				</xsl:for-each>
+				<xsl:call-template name="ШаблонСтрокаТаблицы">
+					<xsl:with-param name="ind" select="$ind - 1"/>
+				</xsl:call-template>
+			</tr>
+		</xsl:if>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос/КолонкаТаблицы|/Заголовок/Анкета/Группа/Вопрос/КолонкаТаблицы" name="ШаблонТаблица">
+		<xsl:param name="GroupID"/>
+		<br/>№ <xsl:variable name="QuNum" select="js:getNumber()"/>
+		<xsl:number format="1.      " value="js:GetCurrentNumber()"/>
+		<xsl:value-of select="@Наименование"/>
+		<table value_QuId="{@Ид}" style="MARGIN-LEFT: 0px; PADDING-LEFT: 0px; " cellpadding="0">
+			<xsl:text disable-output-escaping="yes">&lt;table border="1"  rules="cols" cellpadding = "5" cellspacing = "1" bordercolor = "0"&gt;</xsl:text>
+			<thead>
+				<tr valign="top">
+					<xsl:for-each select="child::*">
+						<td>
+							<xsl:apply-templates select="@Наименование"/>
+						</td>
+					</xsl:for-each>
+				</tr>
+			</thead>
+			<tbody valign="top" value_xml="{concat('table', @Ид)}" value_QuId="{@Ид}" num_col="{count(./КолонкаТаблицы)}" num_row="{@КоличествоСтрокТаблицы}" GroupID="{$GroupID}">
+				<xsl:call-template name="ШаблонСтрокаТаблицы">
+					<xsl:with-param name="ind" select="@КоличествоСтрокТаблицы"/>
+					<xsl:with-param name="GroupID" select="$GroupID"/>
+				</xsl:call-template>
+			</tbody>
+		</table>
+	</xsl:template>
+	<xsl:template match="/Заголовок/Анкета/Вопрос|/Заголовок/Анкета/Группа/Вопрос|/Заголовок/Анкета/Группа">
+		<xsl:variable name="GroupID" select="js:GetGroupID(name(..), ../@Ид)"/>
+		<xsl:variable name="previousPos" select="position() - 1"/>
+		<xsl:variable name="nextPos" select="position() + 1"/>
+		<xsl:variable name="previousNode" select="../child::*[position() = $previousPos]/@Представление"/>
+		<xsl:variable name="nextNode" select="../child::*[position() = $nextPos]/@Представление"/>
+		<xsl:if test="name() = 'Группа'">
+			<xsl:call-template name="ШаблонГруппы"/>
+		</xsl:if>
+		<xsl:if test="(string(@Представление) = 'ПолеВвода' or string(@Представление) = 'СписокВыбора' or string(@Представление) = 'Текст') and 
+(string($nextNode) = 'ПолеВвода' or string($nextNode) = 'СписокВыбора' or string($nextNode) = 'Текст') and 
+(string($previousNode) != 'ПолеВвода' and string($previousNode) != 'СписокВыбора' and string($previousNode) != 'Текст')">
+			<xsl:text disable-output-escaping="yes">&lt;table border=0; cellpadding = "0" cellspacing = "0" bordercolor = "0"; style="MARGIN-RIGHT: 0px; PADDING-RIGHT: 15px; PADDING-TOP: 3px; PADDING-BOTTOM: 3px"; &gt;</xsl:text>
+		</xsl:if>
+		<xsl:if test="@Представление= 'ПолеВвода'">
+			<xsl:call-template name="ШаблонПолеВвода">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="@Представление= 'Текст'">
+			<xsl:call-template name="ШаблонТекст">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="@Представление= 'СписокВыбора'">
+			<xsl:call-template name="ШаблонСписокВыбора">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="@Представление= 'Переключатель'">
+			<xsl:call-template name="ШаблонПереключатель">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="@Представление= 'Флажок'">
+			<xsl:call-template name="ШаблонФлажок">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="@Представление= 'Таблица'">
+			<xsl:call-template name="ШаблонТаблица">
+				<xsl:with-param name="GroupID" select="$GroupID"/>
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="(string(@Представление) = 'ПолеВвода' or string(@Представление) = 'СписокВыбора' or string(@Представление) = 'Текст') and 
+(string($previousNode) = 'ПолеВвода' or string($previousNode) = 'СписокВыбора' or string($previousNode) = 'Текст') and 
+(string($nextNode) != 'ПолеВвода' and string($nextNode) != 'СписокВыбора' and string($nextNode) != 'Текст')">
+			<xsl:text disable-output-escaping="yes">&lt;/table&gt;</xsl:text>
+		</xsl:if>
+	</xsl:template>
+</xsl:stylesheet>
+#КонецОбласти

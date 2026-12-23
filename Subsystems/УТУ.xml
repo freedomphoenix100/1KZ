@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Subsystem uuid="8ae96bb0-073a-4431-a17f-7b8ba137c00a">
+		<Properties>
+			<Name>УТУ</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>УТ Укр (УТУ)</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<IncludeHelpInContents>true</IncludeHelpInContents>
+			<IncludeInCommandInterface>true</IncludeInCommandInterface>
+			<UseOneCommand>false</UseOneCommand>
+			<Explanation/>
+			<Picture/>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УТУ_ЗагрузкаДанныхCommerceML</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.УТУ_ОбщиеПроцедуры</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.УТУ_СоответствиеОбъектовДляОбмена</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УТУ_ЗагрузкаИзЗеленки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Constant.УТУ_НастройкиИЛоги</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.УТУ_ПравильныеАртикулыДляЗагрузкиCommerceML</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.УТУ_РучнаяПереоценка</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.УТУ_Привилегированный</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УТУ_РедактированиеНастроек</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">ScheduledJob.УТУ_ЗагрузкаЗеленки</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УТУ_ФормированиеЗаказовПоставщику</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Enum.УТУ_ТипыВнутреннихСообщений</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.УТУ_КомментарииПоЗакупке</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.УТУ_РегистрацияКомментариевРазмещенияЗаказовПокупателя</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.УТУ_ДоступКИнтерфейсу</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Interface.УТУ_Общий</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.УТУ_МаршрутныйЛист</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.УТУ_ФормированиеМаршрутногоЛиста</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Document.УТУ_КассаПоМаршруту</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">ScheduledJob.УТУ_Ночное</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.УТУ_ОбщиеПроцедурыВременно</xr:Item>
+			</Content>
+		</Properties>
+		<ChildObjects/>
+	</Subsystem>
+</MetaDataObject>

@@ -1,0 +1,580 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ПериодДень</dataPath>
+			<field>ПериодДень</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период день</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:periodNumber>2</dcscom:periodNumber>
+				<dcscom:periodType>Additional</dcscom:periodType>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Регистратор</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:periodNumber>1</dcscom:periodNumber>
+				<dcscom:periodType>Main</dcscom:periodType>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ДокументОприходования</dataPath>
+			<field>ДокументОприходования</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Документ оприходования</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Заказ</dataPath>
+			<field>Заказ</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказ</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Качество</dataPath>
+			<field>Качество</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Качество</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номенклатура</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СерияНоменклатуры</dataPath>
+			<field>СерияНоменклатуры</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Серия номенклатуры</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Склад</dataPath>
+			<field>Склад</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Склад</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтатусПартии</dataPath>
+			<field>СтатусПартии</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус партии</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ТоварТара</dataPath>
+			<field>ТоварТара</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Товар тара</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ХарактеристикаНоменклатуры</dataPath>
+			<field>ХарактеристикаНоменклатуры</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Характеристика номенклатуры</v8:content>
+				</v8:item>
+			</title>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ЦенаВРознице</dataPath>
+			<field>ЦенаВРознице</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Цена в рознице</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Показатель1Приход</dataPath>
+			<field>Показатель1Приход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Показатель1Расход</dataPath>
+			<field>Показатель1Расход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Показатель2Приход</dataPath>
+			<field>Показатель2Приход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Показатель2Расход</dataPath>
+			<field>Показатель2Расход</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Количество</v8:content>
+				</v8:item>
+			</title>
+			<appearance>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Формат</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыделятьОтрицательные</dcscor:parameter>
+					<dcscor:value xsi:type="xs:boolean">true</dcscor:value>
+				</dcscor:item>
+			</appearance>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	ПартииТоваровНаСкладахОбороты.Регистратор,
+	ПартииТоваровНаСкладахОбороты.ПериодДень,
+	ПартииТоваровНаСкладахОбороты.Номенклатура,
+	ВЫБОР
+		КОГДА &amp;ЕстьСкладыВПартияхУпр
+			ТОГДА ПартииТоваровНаСкладахОбороты.Склад
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ КАК Склад,
+	ПартииТоваровНаСкладахОбороты.ХарактеристикаНоменклатуры,
+	ПартииТоваровНаСкладахОбороты.СерияНоменклатуры,
+	ПартииТоваровНаСкладахОбороты.Качество,
+	ВЫБОР
+		КОГДА ПартииТоваровНаСкладахОбороты.КоличествоПриход &gt; 0
+			ТОГДА ПартииТоваровНаСкладахОбороты.КоличествоПриход
+		ИНАЧЕ ВЫБОР
+				КОГДА ПартииТоваровНаСкладахОбороты.КоличествоРасход &lt; 0
+					ТОГДА -ПартииТоваровНаСкладахОбороты.КоличествоРасход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ КАК Показатель1Приход,
+	ВЫБОР
+		КОГДА ПартииТоваровНаСкладахОбороты.КоличествоРасход &gt; 0
+			ТОГДА ПартииТоваровНаСкладахОбороты.КоличествоРасход
+		ИНАЧЕ ВЫБОР
+				КОГДА ПартииТоваровНаСкладахОбороты.КоличествоПриход &lt; 0
+					ТОГДА -ПартииТоваровНаСкладахОбороты.КоличествоПриход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ КАК Показатель1Расход,
+	0 КАК Показатель2Приход,
+	0 КАК Показатель2Расход
+ИЗ
+	РегистрНакопления.ПартииТоваровНаСкладах.Обороты({(&amp;НачалоПериода)}, {(&amp;КонецПериода)}, Авто, ) КАК ПартииТоваровНаСкладахОбороты
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТоварыВНТТОбороты.Регистратор,
+	ТоварыВНТТОбороты.ПериодДень,
+	ТоварыВНТТОбороты.Номенклатура,
+	ВЫБОР
+		КОГДА &amp;ЕстьСкладыВПартияхУпр
+			ТОГДА ТоварыВНТТОбороты.Склад
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ,
+	ТоварыВНТТОбороты.ХарактеристикаНоменклатуры,
+	ТоварыВНТТОбороты.СерияНоменклатуры,
+	ЗНАЧЕНИЕ(Справочник.Качество.Новый),
+	0,
+	0,
+	ВЫБОР
+		КОГДА ТоварыВНТТОбороты.КоличествоПриход &gt; 0
+			ТОГДА ТоварыВНТТОбороты.КоличествоПриход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыВНТТОбороты.КоличествоРасход &lt; 0
+					ТОГДА -ТоварыВНТТОбороты.КоличествоРасход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА ТоварыВНТТОбороты.КоличествоРасход &gt; 0
+			ТОГДА ТоварыВНТТОбороты.КоличествоРасход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыВНТТОбороты.КоличествоПриход &lt; 0
+					ТОГДА -ТоварыВНТТОбороты.КоличествоПриход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ
+ИЗ
+	РегистрНакопления.ТоварыВНТТ.Обороты({(&amp;НачалоПериода)}, {(&amp;КонецПериода)}, Авто, ) КАК ТоварыВНТТОбороты
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТоварыВРозницеОбороты.Регистратор,
+	ТоварыВРозницеОбороты.ПериодДень,
+	ТоварыВРозницеОбороты.Номенклатура,
+	ВЫБОР
+		КОГДА &amp;ЕстьСкладыВПартияхУпр
+			ТОГДА ТоварыВРозницеОбороты.Склад
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ,
+	ТоварыВРозницеОбороты.ХарактеристикаНоменклатуры,
+	ТоварыВРозницеОбороты.СерияНоменклатуры,
+	ТоварыВРозницеОбороты.Качество,
+	0,
+	0,
+	ВЫБОР
+		КОГДА ТоварыВРозницеОбороты.КоличествоПриход &gt; 0
+			ТОГДА ТоварыВРозницеОбороты.КоличествоПриход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыВРозницеОбороты.КоличествоРасход &lt; 0
+					ТОГДА -ТоварыВРозницеОбороты.КоличествоРасход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА ТоварыВРозницеОбороты.КоличествоРасход &gt; 0
+			ТОГДА ТоварыВРозницеОбороты.КоличествоРасход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыВРозницеОбороты.КоличествоПриход &lt; 0
+					ТОГДА -ТоварыВРозницеОбороты.КоличествоПриход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ
+ИЗ
+	РегистрНакопления.ТоварыВРознице.Обороты({(&amp;НачалоПериода)}, {(&amp;КонецПериода)}, Авто, ) КАК ТоварыВРозницеОбороты
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	ТоварыНаСкладахОбороты.Регистратор,
+	ТоварыНаСкладахОбороты.ПериодДень,
+	ТоварыНаСкладахОбороты.Номенклатура,
+	ВЫБОР
+		КОГДА &amp;ЕстьСкладыВПартияхУпр
+			ТОГДА ТоварыНаСкладахОбороты.Склад
+		ИНАЧЕ НЕОПРЕДЕЛЕНО
+	КОНЕЦ,
+	ТоварыНаСкладахОбороты.ХарактеристикаНоменклатуры,
+	ТоварыНаСкладахОбороты.СерияНоменклатуры,
+	ТоварыНаСкладахОбороты.Качество,
+	0,
+	0,
+	ВЫБОР
+		КОГДА ТоварыНаСкладахОбороты.КоличествоПриход &gt; 0
+			ТОГДА ТоварыНаСкладахОбороты.КоличествоПриход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыНаСкладахОбороты.КоличествоРасход &lt; 0
+					ТОГДА -ТоварыНаСкладахОбороты.КоличествоРасход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ,
+	ВЫБОР
+		КОГДА ТоварыНаСкладахОбороты.КоличествоРасход &gt; 0
+			ТОГДА ТоварыНаСкладахОбороты.КоличествоРасход
+		ИНАЧЕ ВЫБОР
+				КОГДА ТоварыНаСкладахОбороты.КоличествоПриход &lt; 0
+					ТОГДА -ТоварыНаСкладахОбороты.КоличествоПриход
+				ИНАЧЕ 0
+			КОНЕЦ
+	КОНЕЦ
+ИЗ
+	РегистрНакопления.ТоварыНаСкладах.Обороты({(&amp;НачалоПериода)}, {(&amp;КонецПериода)}, Авто, ) КАК ТоварыНаСкладахОбороты</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>РазницаПриход</dataPath>
+		<expression>Показатель1Приход - Показатель2Приход</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Количество</v8:content>
+			</v8:item>
+		</title>
+		<appearance>
+			<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+				<dcscor:parameter>Формат</dcscor:parameter>
+				<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+			</dcscor:item>
+		</appearance>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>0</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Any</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>РазницаРасход</dataPath>
+		<expression>Показатель1Расход - Показатель2Расход</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Количество</v8:content>
+			</v8:item>
+		</title>
+		<appearance>
+			<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+				<dcscor:parameter>Формат</dcscor:parameter>
+				<dcscor:value xsi:type="xs:string">ЧЦ=15; ЧДЦ=3</dcscor:value>
+			</dcscor:item>
+		</appearance>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>0</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Any</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ОдинаковаяРазница</dataPath>
+		<expression>(Показатель1Приход - Показатель2Приход) - (Показатель1Расход - Показатель2Расход)</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Одинаковая разница</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:decimal</v8:Type>
+			<v8:NumberQualifiers>
+				<v8:Digits>0</v8:Digits>
+				<v8:FractionDigits>0</v8:FractionDigits>
+				<v8:AllowedSign>Any</v8:AllowedSign>
+			</v8:NumberQualifiers>
+		</valueType>
+	</calculatedField>
+	<totalField>
+		<dataPath>ОдинаковаяРазница</dataPath>
+		<expression>Сумма(ОдинаковаяРазница)</expression>
+		<group>Качество</group>
+		<group>Номенклатура</group>
+		<group>ПериодДень</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>Склад</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>РазницаПриход</dataPath>
+		<expression>Сумма(РазницаПриход)</expression>
+		<group>Качество</group>
+		<group>Номенклатура</group>
+		<group>ПериодДень</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>Склад</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>РазницаРасход</dataPath>
+		<expression>Сумма(РазницаРасход)</expression>
+		<group>Качество</group>
+		<group>Номенклатура</group>
+		<group>ПериодДень</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>Склад</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>Показатель1Приход</dataPath>
+		<expression>Сумма(Показатель1Приход)</expression>
+		<group>Номенклатура</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>Показатель1Расход</dataPath>
+		<expression>Сумма(Показатель1Расход)</expression>
+		<group>Номенклатура</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>Показатель2Приход</dataPath>
+		<expression>Сумма(Показатель2Приход)</expression>
+		<group>Номенклатура</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<totalField>
+		<dataPath>Показатель2Расход</dataPath>
+		<expression>Сумма(Показатель2Расход)</expression>
+		<group>Номенклатура</group>
+		<group>Регистратор</group>
+		<group>СерияНоменклатуры</group>
+		<group>ХарактеристикаНоменклатуры</group>
+	</totalField>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Конец периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Начало периода</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<parameter>
+		<name>ЕстьСкладыВПартияхУпр</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Есть склады в партиях упр</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:boolean</v8:Type>
+		</valueType>
+		<value xsi:type="xs:boolean">false</value>
+		<useRestriction>true</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьЗаголовок</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Разница партий и товаров на складах</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>ВыводитьОтбор</dcscor:parameter>
+					<dcscor:value xsi:type="dcsset:DataCompositionTextOutputType">Auto</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

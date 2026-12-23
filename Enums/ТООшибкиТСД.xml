@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Enum uuid="dc682e42-7572-4ecf-91a3-d8795f739d3a">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.ТООшибкиТСД" category="Ref">
+				<xr:TypeId>5ca6b4a9-a763-427d-b3b8-76ebf07f7f40</xr:TypeId>
+				<xr:ValueId>30a246ba-e33f-445f-b2ac-0a0bf265e0f7</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.ТООшибкиТСД" category="Manager">
+				<xr:TypeId>e9784b92-7556-49c7-807f-5fb84c8fa16d</xr:TypeId>
+				<xr:ValueId>8a8f3472-495a-4e36-8fc4-3b8c0ce81347</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.ТООшибкиТСД" category="List">
+				<xr:TypeId>eae0a875-de5b-48c7-86f5-0ab6b2896640</xr:TypeId>
+				<xr:ValueId>8c7aef94-bc3d-45ce-afdf-0d6b7939ebbc</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>ТООшибкиТСД</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ТООшибки ТСД</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<UseStandardCommands>true</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>QuickChoice</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="3b430bb8-382d-4785-aada-256ad490d0a5">
+				<Properties>
+					<Name>ОшибкаЗагрузкиСтроки</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ошибка загрузки строки</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Необходимо убедиться, что устройство подключено и корректно настроено.</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="8a2317fa-5c98-497d-a55d-cbd311688610">
+				<Properties>
+					<Name>ОшибкаНеизвестныйТовар</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружен штрихкод неизвестного товара</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Память терминала сбора данных содержит позиции, для которых нет соответствия в информационной базе. Проверьте настройки формата терминала сбора данных и номера таблиц.</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="31f3f6e2-7de0-4687-a029-19eae3c320a2">
+				<Properties>
+					<Name>ОшибкаНетЗаписей</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>В таблице терминала нет данных</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>Данная ошибка возникает при попытке прочитать запись из пустой таблицы терминала.</Comment>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>
